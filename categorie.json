@@ -122,7 +122,7 @@
   ],
   [
    "Cibo e bevande",
-   "Ricette, valori nutrizionali, prodotti e cocktail.",
+   "Ricette, cucina, ingredienti, prodotti alimentari, metadati nutrizionali, bevande e allerte alimentari.",
    "Ricettari, lettori di codici a barre"
   ],
   [
@@ -137,7 +137,7 @@
   ],
   [
    "Mappe e luoghi",
-   "Da indirizzo a coordinate, CAP, paesi e posizione da IP.",
+   "Mappe, geografia, luoghi, turismo, attrazioni, itinerari e punti di interesse.",
    "Cerca negozi, calcolo distanze"
   ],
   [
@@ -222,7 +222,7 @@
   ],
   [
    "Sport e fitness",
-   "Risultati, calendari, statistiche e allenamenti.",
+   "Calcio, risultati sportivi, calendari, statistiche, e-sport e allenamenti.",
    "Classifiche, schede squadra"
   ],
   [
@@ -242,7 +242,7 @@
   ],
   [
    "Trasporti",
-   "Voli, treni, autobus e colonnine.",
+   "Viaggi, aerei, voli, aeroporti, treni, autobus, trasporto pubblico e colonnine.",
    "Orari in tempo reale, mappe di ricarica"
   ],
   [
@@ -257,7 +257,7 @@
   ],
   [
    "Film, serie e video",
-   "Schede, cast, episodi e citazioni.",
+   "Cinema, film, serie TV, programmi, palinsesti, streaming legale e metadati audiovisivi.",
    "Cataloghi, consigli su cosa vedere"
   ],
   [
@@ -394,7 +394,7 @@
   ],
   [
    "Food and drink",
-   "Recipes, nutrition, products and cocktails.",
+   "Recipes, cooking, ingredients, food products, nutrition metadata, drinks and food alerts.",
    "Cookbooks, barcode scanners"
   ],
   [
@@ -409,7 +409,7 @@
   ],
   [
    "Maps and places",
-   "Addresses to coordinates, postcodes, countries and IP location.",
+   "Maps, geography, places, tourism, attractions, itineraries and points of interest.",
    "Store finders, distance maths"
   ],
   [
@@ -494,7 +494,7 @@
   ],
   [
    "Sports and fitness",
-   "Results, fixtures, stats and workouts.",
+   "Football, sports results, fixtures, statistics, esports and workouts.",
    "League tables, team pages"
   ],
   [
@@ -514,7 +514,7 @@
   ],
   [
    "Transport",
-   "Flights, trains, buses and chargers.",
+   "Travel, planes, flights, airports, trains, buses, public transit and chargers.",
    "Live timetables, charging maps"
   ],
   [
@@ -529,7 +529,7 @@
   ],
   [
    "Films, series and video",
-   "Titles, cast, episodes and quotes.",
+   "Cinema, films, TV series, programmes, TV listings, legal streaming and audiovisual metadata.",
    "Catalogues, what-to-watch tips"
   ],
   [

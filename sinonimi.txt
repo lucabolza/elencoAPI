@@ -201,3 +201,9 @@ canada,canadese,canadesi > canada canadesi canadese canadian
 australia,australiano > australia australiani australian
 europa,europeo,europei,europea,ue > europa europei europea europee europe european eu
 africa,africano > africa african
+
+streaming,netflix,primevideo,disneyplus,watchprovider > streaming disponibilita piattaforme vod watch providers
+palinsesto,palinsesti,guidatv,epg,programmitv > palinsesti guide programmi tv schedule listings epg
+turismo,turistico,attrazioni,visita,sightseeing > turismo attrazioni itinerari tourism attractions travel
+ristoranti,ristorante,restaurant > ristoranti restaurant food tourism
+esport,esports,speedrun > esports esport speedrun competitive gaming
