@@ -1,0 +1,28 @@
+name	category	kind	official_documentation	endpoint	method	access	evidence	notes
+France National Access Point for Mobility	48	api	https://doc.transport.data.gouv.fr/outils/outils-disponibles-sur-le-pan/api	https://transport.data.gouv.fr/api/datasets	GET	no_key_documented	documentation	Catalogo nazionale francese dei dati di mobilità, risorse e validazioni. API JSON documentata senza autenticazione né quota; le licenze dipendono dai dataset.
+Coimbra Public Transport NeTEx	48	api	https://dados.gov.pt/pt/datasets/transportes-urbanos-de-coimbra-netex		GET	public_documentation	documentation	Servizi di trasporto urbano di Coimbra, orari e calendari di servizio in formato NeTEx tramite interfaccia pubblica documentata.
+VisitKorea TourAPI English	27	api	https://www.data.go.kr/data/15101753/openapi.do	https://apis.data.go.kr/B551011/EngService2	GET	api_key_free_tier	documentation	Attrazioni turistiche, alloggi, eventi e informazioni sulla Corea del Sud in inglese. API dichiarata gratuita con chiave; condizioni particolari per le immagini.
+South Africa Municipal Money	23	api	https://municipaldata.treasury.gov.za/docs		GET	public_documentation	documentation	Dati finanziari delle amministrazioni municipali sudafricane tramite API JSON pubblica, filtri e aggregazioni.
+Health Canada Recalls and Safety Alerts	24	static_json	https://recalls-rappels.canada.ca/en		GET	public_documentation	documentation	Feed JSON e CSV aggiornati quotidianamente con richiami ufficiali di cibi, prodotti, farmaci e veicoli in Canada; non è un'API di ricerca dinamica.
+Korea SME Business Notices	8	api	https://www.data.go.kr/data/15113297/openapi.do	https://apis.data.go.kr/1421000/mssBizService_v2	GET	api_key_free_tier	documentation	Bandi e annunci ufficiali per le imprese del ministero coreano delle PMI. API REST XML gratuita dichiarata, con chiave e approvazione per produzione.
+New Zealand MetService Open Observations	52	static_feed	https://about.metservice.com/open-access-data		GET	public_documentation	documentation	Feed pubblici di osservazioni meteorologiche selezionate in Nuova Zelanda, gratuiti secondo il gestore e soggetti alle sue condizioni; non include tutte le API commerciali.
+Taiwan TDX	48	candidate	https://tdx.transportdata.tw/pricing		GET	paid_api_access	documentation	Gratis solo modalità visitatore via browser; interfaccia programmatica soggetta ai piani. Non attivare.
+Japan ODPT	48	candidate	https://developer.odpt.org/		GET	registration_required	documentation	Chiave dopo approvazione; condizioni e costi da verificare.
+Mexico INEGI Indicator Bank	28	candidate	https://www.inegi.org.mx/servicios/api-indicadores/		GET	key_required_documented	documentation	Token dopo registrazione; verificare costi; portale INEGI già presente.
+Zaragoza municipal API	28	candidate	https://www.zaragoza.es/sede/portal/datos-abiertos/api		GET	unverified	documentation	Interfacce comunali; verificare quali endpoint sono anonimi.
+UK Apprenticeship Vacancy API	30	candidate	https://www.api.gov.uk/tas/display-vacancy-advert-api/		GET	unverified	documentation	Annunci apprendistato; verificare accesso e condizioni.
+Czech Prague PID	48	candidate	https://pid.cz/o-systemu/opendata/		GET	unverified	documentation	Feed pubblici con licenza CC-BY per download diretti; verifica endpoint Golemio separatamente.
+Denmark Rejseplanen	48	candidate	https://labs.rejseplan.dk/hc/da/articles/21554723926557-Om-API-2-0		GET	unverified	documentation	Pianificazione viaggi: quote, richiesta accesso e termini.
+Uruguay Montevideo	48	candidate	https://api.montevideo.gub.uy/docs/manualdeconexion.pdf		GET	registration_required	documentation	API trasporti con autenticazione; costi non verificati.
+Chile reSTART	28	candidate	https://restart.cl/labs/api-restart		GET	unverified	documentation	Aggregatore dati pubblici; verificare API key, licenze e disponibilità.
+Australia Scamwatch	25	dataset	https://www.scamwatch.gov.au/research-and-resources/scam-statistics		download	unverified	documentation	Dashboard statistiche frodi; non API pubblica accertata.
+NASA OSDR	40	candidate	https://www.nasa.gov/osdr-api/		GET	unverified	documentation	Metadati biologici, verificare accesso specifico e limitazioni.
+EU RASFF	24	candidate	https://food.ec.europa.eu/food-safety/rasff_en			restricted	documentation	Portale pubblico; dettagli soggetti ad accesso; nessuna API anonima confermata.
+Norway Entur	48	already_catalogued	https://developer.entur.no/docs/open-services/journey-planner		POST	public_documentation	documentation	Già presente. Header ET-Client-Name richiesto.
+Finland Digitraffic	48	already_catalogued	https://rata.digitraffic.fi/swagger/		GET	public_documentation	documentation	Già presente.
+Germany Autobahn	48	already_catalogued	https://autobahn.api.bund.dev/		GET	public_documentation	documentation	Già presente.
+Argentina Time Series	28	already_catalogued	https://www.datos.gob.ar/apis/		GET	no_key_documented	documentation	Già presente.
+Brazil IBGE	28	already_catalogued	https://servicodados.ibge.gov.br/api/docs/		GET	public_documentation	documentation	Già presente.
+USGS Earthquakes	16	already_catalogued	https://earthquake.usgs.gov/data/catalog/access/		GET	public_documentation	documentation	Già presente.
+India Government Open Data	28	already_catalogued	https://data.gov.in/		GET	public_documentation	documentation	Già presente.
+US AviationWeather	52	already_catalogued	https://aviationweather.gov/data/api/		GET	public_documentation	documentation	Già presente; nuovo indirizzo di documentazione.

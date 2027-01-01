@@ -83,3 +83,21 @@ therefore contains 35 rows, 15 of which are new catalogue entries. No
 protected content is downloaded or republished. Repeat category-by-category
 research with local-language and registry queries before making any claim
 of comprehensive coverage.
+
+## Regional pass and evidence quality
+
+The 27-row regional inventory adds seven documented services/feeds from
+France, Portugal, South Korea, South Africa, Canada and New Zealand.
+Known duplicates remain in the research inventory, not the catalogue.
+Taiwan TDX is listed separately because the published pricing distinguishes
+free browser visitor access from paid programmatic service. Other unclear
+or conditional sources remain candidates; none was activated.
+
+The generator now maps evidence only by exact name, category and official
+documentation URL. Candidate/registry records do not confer catalogue
+verification. Historical response observations are distinct from nightly
+checks, and static feeds are distinguished as such. `api/v1/quality.json`
+exposes counts and category-level coverage. `api/v1/paid-candidates.json`
+and bilingual paid-inventory pages separate known paid sources. Existing
+legacy entries are not presumed free just because they lack a mapped
+pricing record; no bulk deletion or reclassification was performed.

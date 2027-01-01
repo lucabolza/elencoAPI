@@ -3,6 +3,8 @@
 No external calls. Upstream example responses are not republished here.
 """
 import argparse
+import csv
+from collections import Counter
 import hashlib
 import html
 import json
@@ -18,7 +20,7 @@ AUTH = {"No": "none", "apiKey": "api_key", "OAuth": "oauth"}
 STATES = {"ok": "ok", "giu": "unreachable", "chiave": "authentication_required", "protetta": "limited"}
 MCP = 53
 SOURCE_NOTICE = {
-    "catalogue": "Source attribution is maintained in README.md and licenze/. Individual provenance is not yet mapped.",
+    "catalogue": "Source attribution is maintained in README.md and licenze/. Discovery evidence is mapped for exact matching reviewed entries; legacy provenance remains unmapped.",
     "provider_terms": "Not individually verified. Consult the provider's documentation and terms; no reuse permission is asserted.",
     "upstream_data": "Not included in this export.",
     "sources": [
@@ -63,7 +65,52 @@ def dump(out, path, obj):
     write(out, path, json.dumps(obj, ensure_ascii=False, separators=(",", ":")) + "\n")
 
 
-def records(data, status, categories):
+def discovery_inventory(directory):
+    """Match only exact catalogue identities; candidate rows cannot confer status."""
+    mapped, paid = {}, []
+    valid_kinds = {"api", "static_json", "static_feed"}
+    for path in sorted(directory.glob("*.tsv")):
+        with path.open(encoding="utf-8", newline="") as stream:
+            reader = csv.DictReader(stream, delimiter="\t")
+            required = {"name", "category", "kind", "official_documentation", "access", "evidence"}
+            if not required.issubset(reader.fieldnames or []):
+                continue
+            for row in reader:
+                docs = safe_url(row["official_documentation"])
+                if not docs or not row["category"].isdigit():
+                    continue
+                identity = (int(row["category"]), row["name"], docs)
+                if row["access"] == "paid_api_access":
+                    paid.append({"name": row["name"], "category_id": identity[0], "documentation": docs,
+                                 "access": "paid_api_access", "note": row["notes"], "inventory": path.name})
+                    continue
+                if row["kind"] not in valid_kinds or row["evidence"] not in {"documentation", "response_observed"}:
+                    continue
+                evidence = {"resource_type": row["kind"], "level": row["evidence"], "access": row["access"],
+                            "inventory": path.name}
+                previous = mapped.get(identity)
+                if previous is None or (previous["level"] != "response_observed" and evidence["level"] == "response_observed"):
+                    mapped[identity] = evidence
+    return mapped, paid
+
+
+def quality_summary(items, cats, paid, snapshot):
+    def counts(rows):
+        return {"count": len(rows),
+                "discovery_evidence": dict(Counter(r["discovery_evidence"]["level"] for r in rows)),
+                "resource_types": dict(Counter(r["resource_type"] for r in rows)),
+                "access_evidence": dict(Counter(r["discovery_evidence"]["access"] for r in rows)),
+                "check_types": dict(Counter(r["test"]["kind"] for r in rows)),
+                "successful_endpoint_or_example_checks": sum(r["test"]["kind"] in {"endpoint", "example", "mcp_handshake"} and r["test"]["state"] == "ok" for r in rows)}
+    return {"version": "1", "snapshot": snapshot, **counts(items),
+            "categories": [{"id": i, "category": {"it": cats["it"][i][0], "en": cats["en"][i][0]},
+                            **counts([r for r in items if r["category_id"] == i])} for i in range(len(cats["it"]))],
+            "paid_candidates_separate": len(paid),
+            "notice": "Discovery evidence is not a current uptime check or a licence. Paid-only candidates are excluded from catalogue counts. Unmapped access does not imply free or paid."}
+
+
+def records(data, status, categories, discovery=None):
+    discovery = discovery or {}
     result = []
     seen = set()
     for row in data:
@@ -82,7 +129,8 @@ def records(data, status, categories):
         test_kind = "mcp_handshake" if kind == "mcp" and check else "example" if example else "endpoint" if check else "documentation"
         last = status.get("url", {}).get(tested, [])
         state = STATES.get(last[0], "unknown") if last else "unknown"
-        result.append({"id": ident, "name": name, "category_id": cat, "category": {"it": categories["it"][cat][0], "en": categories["en"][cat][0]}, "kind": kind, "description": {"it": it, "en": en}, "documentation": docs, "auth": AUTH.get(auth, "unknown"), "auth_verified": False, "cors": "reported_yes" if cors else "unknown", "example_available": bool(example), "test": {"kind": test_kind, "state": state, "last_snapshot": status.get("data") if last else None, "latency_ms": last[2] if last and state == "ok" else None}, "provider_license": "unverified", "provenance": "unmapped", "featured": bool(featured)})
+        evidence = discovery.get((cat, name, docs), {"resource_type": "mcp" if kind == "mcp" else "unmapped", "level": "unmapped", "access": "unknown", "inventory": None})
+        result.append({"id": ident, "name": name, "category_id": cat, "category": {"it": categories["it"][cat][0], "en": categories["en"][cat][0]}, "kind": kind, "description": {"it": it, "en": en}, "documentation": docs, "auth": AUTH.get(auth, "unknown"), "auth_verified": False, "cors": "reported_yes" if cors else "unknown", "example_available": bool(example), "test": {"kind": test_kind, "state": state, "last_snapshot": status.get("data") if last else None, "latency_ms": last[2] if last and state == "ok" else None}, "provider_license": "unverified", "provenance": evidence["inventory"] or "unmapped", "resource_type": evidence["resource_type"], "discovery_evidence": evidence, "featured": bool(featured)})
     return result
 
 
@@ -93,9 +141,10 @@ def page(base, path, alternate, lang, title, description, body):
     return f"""<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{esc(title)} | Ronzapi</title><meta name="description" content="{esc(description[:155])}"><link rel="canonical" href="{esc(base+path)}"><link rel="alternate" hreflang="{lang}" href="{esc(base+path)}"><link rel="alternate" hreflang="{other}" href="{esc(base+alternate)}"><link rel="stylesheet" href="{esc(base+'discover/style.css')}"></head><body><header><nav><a href="{esc(home)}"><img src="{esc(base+'logo.svg')}" alt="" width="34" height="34">Ronzapi</a><a href="{esc(home)}">{label}</a><a lang="{other}" href="{esc(base+alternate)}">{other.upper()}</a></nav></header><main>{body}</main><footer><a href="{esc(base+'discover/'+lang+'/index.html')}">Ronzapi · {"Categorie" if lang=="it" else "Categories"}</a> · <a href="{esc(base+'api/v1/sources.json')}">{"Fonti e condizioni" if lang=="it" else "Sources and terms"}</a></footer></body></html>"""
 
 
-def render(out, base, data, status, cats, selection=None):
+def render(out, base, data, status, cats, selection=None, discovery_dir=None):
     base = base.rstrip("/") + "/"
-    items = records(data, status, cats)
+    discovery, paid = discovery_inventory(discovery_dir) if discovery_dir else ({}, [])
+    items = records(data, status, cats, discovery)
     # Choose the initial 200 across categories from positive HTTPS examples.
     eligible = [r for r in items if r["kind"] == "api" and r["test"]["kind"] == "example" and r["test"]["state"] == "ok" and r["documentation"].startswith("https://") and r["description"]["it"] and r["description"]["en"]]
     groups = {}
@@ -132,10 +181,19 @@ def render(out, base, data, status, cats, selection=None):
             links = []
             for r in subset:
                 detail = base + root + r["id"] + ".html" if r["id"] in chosen else r["documentation"]
-                links.append(f'<li><h3><a href="{esc(detail)}">{esc(r["name"])}</a></h3><p>{esc(r["description"][lang])}</p><span class="meta">{esc(r["auth"])} · {esc(r["test"]["kind"])}: {esc(r["test"]["state"])}</span></li>')
+                evidence = r["discovery_evidence"]["level"]
+                labels = {"documentation": ("Documentazione consultata", "Documentation reviewed"), "response_observed": ("Risposta osservata in precedenza", "Response previously observed")}
+                evidence_label = labels.get(evidence, ("", ""))[0 if it else 1]
+                extra = f" · {esc(evidence_label)}" if evidence_label else ""
+                links.append(f'<li><h3><a href="{esc(detail)}">{esc(r["name"])}</a></h3><p>{esc(r["description"][lang])}</p><span class="meta">{esc(r["auth"])} · {esc(r["test"]["kind"])}: {esc(r["test"]["state"])}{extra}</span></li>')
             save(lang, path, altroot+f"category-{i}.html", cat[0], cat[1], f'<h1>{esc(cat[0])}</h1><p>{esc(cat[1])}</p><p>{esc(cat[2])}</p><p class="meta">{len(subset)} {"schede. Accesso e licenze dei fornitori da verificare." if it else "entries. Provider access and terms require verification."}</p><ul class="grid">{"".join(links)}</ul>')
+        paid_path = root + "paid.html"
+        paid_title = "API a pagamento — archivio separato" if it else "Paid APIs — separate inventory"
+        paid_intro = "Solo fonti con accesso API a pagamento documentato. Non fanno parte del conteggio principale, e non sono state acquistate." if it else "Only sources with documented paid API access. They are outside the main count and have not been purchased."
+        paid_links = "".join(f'<li><h3><a href="{esc(r["documentation"])}">{esc(r["name"])}</a></h3><p>{"Accesso API a pagamento" if it else "Paid API access"}</p></li>' for r in paid)
+        save(lang, paid_path, altroot+"paid.html", paid_title, paid_intro, f'<h1>{paid_title}</h1><p>{paid_intro}</p><ul class="grid">{paid_links}</ul>')
         heading = "Categorie di API e dati" if it else "API and data categories"
-        save(lang, root+"index.html", altroot+"index.html", heading, heading, f'<h1>{heading}</h1><p>{len(items)} {"schede del catalogo" if it else "catalogue entries"}</p><ul class="grid">{"".join(catlinks)}</ul>')
+        save(lang, root+"index.html", altroot+"index.html", heading, heading, f'<h1>{heading}</h1><p>{len(items)} {"schede del catalogo" if it else "catalogue entries"}</p><p><a href="{esc(base+paid_path)}">{paid_title}</a></p><ul class="grid">{"".join(catlinks)}</ul>')
         for r in selected:
             title = r["name"]
             notice = "L'esito riguarda l'ultimo esempio osservato; non garantisce disponibilità, gratuità futura o diritto di redistribuzione." if it else "The result refers to the last observed example; it is not a guarantee of availability, future free access or redistribution rights."
@@ -145,8 +203,12 @@ def render(out, base, data, status, cats, selection=None):
     export = {"version": "1", "snapshot": status.get("data"), "count": len(items), "notice": SOURCE_NOTICE["provider_terms"], "items": items}
     dump(out, "api/v1/catalog.json", export)
     dump(out, "api/v1/sources.json", SOURCE_NOTICE)
+    quality = quality_summary(items, cats, paid, status.get("data"))
+    dump(out, "api/v1/quality.json", quality)
+    dump(out, "api/v1/paid-candidates.json", {"version": "1", "count": len(paid), "items": paid,
+         "notice": "Documented paid API access candidates, separate from the main catalogue; no account or subscription acquired."})
     # A lightweight index of IDs and text for offline browsing; no secrets or payloads.
-    index = [{"id": r["id"], "name": r["name"], "category": r["category"], "kind": r["kind"], "auth": r["auth"], "state": r["test"]["state"], "test_kind": r["test"]["kind"], "description": r["description"], "documentation": r["documentation"]} for r in items]
+    index = [{"id": r["id"], "name": r["name"], "category": r["category"], "kind": r["kind"], "auth": r["auth"], "state": r["test"]["state"], "test_kind": r["test"]["kind"], "resource_type": r["resource_type"], "evidence": r["discovery_evidence"]["level"], "access_evidence": r["discovery_evidence"]["access"], "description": r["description"], "documentation": r["documentation"]} for r in items]
     for r in index:
         r["_n"] = normalize(r["name"])
         r["_d"] = normalize(r["description"]["it"]+" "+r["description"]["en"])
@@ -155,7 +217,7 @@ def render(out, base, data, status, cats, selection=None):
     dump(out, "api/v1/index.json", {"version": "1", "snapshot": status.get("data"), "count": len(index), "items": index})
     # Versioned public files work on static hosting without a Worker.
     paths = {}
-    for filename, summary in (("catalog.json", "Full catalogue metadata"), ("index.json", "Search index"), ("sources.json", "Source and terms notice")):
+    for filename, summary in (("catalog.json", "Full catalogue metadata"), ("index.json", "Search index"), ("sources.json", "Source and terms notice"), ("quality.json", "Evidence and category quality summary"), ("paid-candidates.json", "Separate paid API candidates")):
         paths["/api/v1/" + filename] = {"get": {"summary": summary, "responses": {"200": {"description": "JSON document", "content": {"application/json": {"schema": {"type": "object"}}}}}}}
     dump(out, "api/v1/openapi.json", {"openapi": "3.1.0", "info": {"title": "Ronzapi Static Catalogue", "version": "1.0.0", "description": "Read-only catalogue metadata. Provider terms and individual sources remain unverified."}, "servers": [{"url": base.rstrip("/")}], "paths": paths})
     for lang in ("it", "en"):
@@ -164,9 +226,10 @@ def render(out, base, data, status, cats, selection=None):
         alt = f"discover/{'en' if it else 'it'}/api.html"
         title = "API per sviluppatori" if it else "Developer API"
         intro = "Scarica gratuitamente i metadati del catalogo. Non include dati dei fornitori né garantisce condizioni di utilizzo." if it else "Download catalogue metadata for free. Upstream provider data is not included; provider terms are not guaranteed."
-        links = "".join(f'<li><a href="{esc(base+"api/v1/"+f)}">{esc(f)}</a></li>' for f in ("catalog.json", "index.json", "sources.json", "openapi.json"))
+        links = "".join(f'<li><a href="{esc(base+"api/v1/"+f)}">{esc(f)}</a></li>' for f in ("catalog.json", "index.json", "sources.json", "quality.json", "paid-candidates.json", "openapi.json"))
+        paid_info = ("Le API a pagamento documentate sono separate dal catalogo principale; i costi non accertati restano da verificare." if it else "Documented paid API candidates are separate from the main catalogue; unconfirmed costs require review.")
         remote = "La ricerca REST dinamica e il server MCP remoto sono predisposti nel repository; richiedono un ambiente Workers attivo. Il server MCP locale è documentato nel README." if it else "Dynamic REST search and remote MCP are prepared in the repository; they require an active Workers environment. Local MCP is documented in the README."
-        save(lang, path, alt, title, intro, f'<h1>{title}</h1><p>{intro}</p><ul>{links}</ul><p>{remote}</p><p><a href="https://github.com/lucabolza/elencoAPI">GitHub · README</a></p>')
+        save(lang, path, alt, title, intro, f'<h1>{title}</h1><p>{intro}</p><ul>{links}</ul><p>{paid_info}</p><p>{remote}</p><p><a href="https://github.com/lucabolza/elencoAPI">GitHub · README</a></p>')
     # Use the same URLs as the actual static deployment. GitHub Pages project paths
     # cannot publish a host-root robots.txt; this file is effective after migration.
     write(out, "robots.txt", f"User-agent: *\nAllow: /\nSitemap: {base}sitemap.xml\n")
@@ -186,7 +249,7 @@ def main():
     base = urlsplit(args.base)
     if base.scheme != "https" or not base.hostname or base.query or base.fragment or base.username or base.password:
         parser.error("--base must be a public HTTPS base URL")
-    render(Path(args.out), args.base, *[json.loads((ROOT / x).read_text()) for x in ("api.json", "stato.json", "categorie.json")], selection=json.loads((ROOT / "seo_selection.json").read_text()))
+    render(Path(args.out), args.base, *[json.loads((ROOT / x).read_text()) for x in ("api.json", "stato.json", "categorie.json")], selection=json.loads((ROOT / "seo_selection.json").read_text()), discovery_dir=ROOT / "discovery")
 
 
 if __name__ == "__main__":

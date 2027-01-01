@@ -105,3 +105,14 @@ Priorità: catalogo e API pubblici gratuiti, correzioni collaborative,
 donazioni volontarie e in futuro schede sponsorizzate chiaramente
 identificate. Non vendere dati dei provider; nessun piano a pagamento,
 pubblicità o tracciamento viene attivato da questo aggiornamento.
+
+### Qualità e accesso
+
+Il report statico `api/v1/quality.json` distingue l'evidenza di ricerca
+(documentazione, risposta osservata in precedenza, non mappata) dal risultato
+del monitoraggio, e mostra la copertura di ciascuna categoria. I feed statici
+mappati hanno un tipo di risorsa dedicato. Le schede a pagamento documentate
+e non promosse sono separate in `api/v1/paid-candidates.json` e
+`discover/it/paid.html` / `discover/en/paid.html`. Le schede legacy senza
+evidenza di prezzo richiedono ancora revisione; senza chiave non significa
+necessariamente gratuito o redistribuibile.
