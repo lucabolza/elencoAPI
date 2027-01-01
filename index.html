@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Catalogo API gratuite</title>
+<meta name="claude:search" content="Catalogo in italiano di oltre 3.000 API gratuite o con piano gratuito, divise in 53 categorie spiegate. Si cerca per nome, si filtra per API senza chiave, funzionanti o da provare, e si apre la documentazione. Aspetto bianco, nero e rosso in stile orario ferroviario. Directory di API pubbliche, elenco public APIs.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#000,#f4f4f4);--mut:light-dark(#595959,#a8a8a8);--line:light-dark(#d0d0d0,#383838);--red:light-dark(#d9002b,#ff5a73);--slab:#d9002b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,Helvetica,Arial,sans-serif;overflow-x:clip}
+.in{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}
+h1,h2{font-weight:800;font-stretch:112%;line-height:1.05;margin:0;overflow-wrap:anywhere}
+a{color:inherit}p{margin:0}button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--slab);color:#fff;padding-block:28px 24px}
+h1{font-size:clamp(34px,7vw,52px)}header p{margin-top:10px;max-width:60ch}
+#q{width:100%;min-height:52px;margin-top:18px;padding:0 16px;border:0;border-radius:0;background:#fff;color:#000;font-size:18px}
+#q::placeholder{color:#595959}header :focus-visible{outline-color:#000}
+#f{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+#f button{min-height:44px;padding:0 14px;border:2px solid #fff;background:none;color:#fff;cursor:pointer;font-weight:600}
+#f button[aria-pressed=true]{background:#fff;color:#000}
+</style>
+<header><div class="in"><h1>Catalogo API gratuite</h1>
+<p>Cerca un servizio o scegli una categoria. Gratis da usare non vuol dire libera da rivendere: leggi sempre le condizioni.</p>
+<input id="q" type="search" placeholder="Cerca: meteo, calcio, foto…" aria-label="Cerca un'API" autocomplete="off">
+<div id="f" role="group" aria-label="Filtri"><button id="f-nokey" aria-pressed="false">Senza chiave</button><button id="f-su" aria-pressed="false">Funzionanti</button><button id="f-ok" aria-pressed="false">Da provare subito</button></div>
+</div></header>
+<style>
+main{padding-block:24px 48px}
+#cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));column-gap:32px}
+#cats a{display:grid;grid-template-columns:68px 1fr;gap:4px 12px;padding:14px 0;border-top:2px solid var(--ink);text-decoration:none}
+#cats b{font-size:28px;font-weight:800;line-height:1;color:var(--red);font-variant-numeric:tabular-nums}
+#cats strong{font-size:18px;line-height:1.2}#cats span{grid-column:2;color:var(--mut);font-size:15px}
+#cats a:hover strong{text-decoration:underline}
+#back{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+h2{font-size:clamp(28px,5vw,40px);margin-bottom:8px}#d{max-width:65ch}#n{margin:12px 0 16px;color:var(--mut)}
+#l{list-style:none;margin:0;padding:0}
+#l li{display:grid;gap:4px 32px;padding:16px 0;border-top:1px solid var(--line)}
+#l h3{margin:0;font-size:19px;line-height:1.25;overflow-wrap:anywhere}#l small{display:block;font-size:14px;color:var(--mut)}
+#l .a{display:flex;flex-wrap:wrap;gap:0 20px}#l .a a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}#l .t{color:var(--red)}
+@media(min-width:760px){#l li{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) 190px}#l .a{flex-direction:column}}
+#l .s{display:inline-block;margin:4px 0;padding:1px 8px;font-size:14px;font-weight:600;border:2px solid var(--ink)}#l .s.ok{background:var(--ink);color:var(--bg)}#l .s.giu{border-color:var(--red);color:var(--red)}#l .s.protetta{border-style:dashed}
+#m{width:100%;min-height:50px;margin-top:16px;border:0;background:var(--ink);color:var(--bg);font-weight:700;cursor:pointer}
+footer{border-top:2px solid var(--ink);padding-block:24px 40px;font-size:15px}footer p{max-width:70ch;margin-bottom:10px}
+</style>
+<main class="in"><p id="w" role="status">Carico il catalogo…</p>
+<nav id="cats" aria-label="Categorie"></nav>
+<section id="r" hidden><a id="back" href="#inizio">← Tutte le categorie</a><h2 id="h"></h2><p id="d"></p><p id="n" aria-live="polite"></p><ul id="l"></ul><button id="m">Mostra altre</button></section></main>
+<footer><div class="in">
+<p><strong>Accesso.</strong> «Senza chiave» significa che si può chiamare subito. «Serve una chiave» richiede di registrarsi. «Accesso con account» chiede il permesso dell'utente (OAuth).</p>
+<p><strong>Verifica.</strong> <span id="v">Il controllo automatico non è ancora stato eseguito.</span> Per le API con il link «Prova» viene chiamato l'esempio; per le altre si controlla che la pagina del servizio risponda, perché senza chiave non si possono chiamare.</p>
+<p><strong>Gratis.</strong> Alcune API sono gratuite solo entro una quota o per un periodo di prova.</p>
+<p>Fonti: <a href="https://github.com/public-apis/public-apis">public-apis</a> e <a href="https://github.com/public-api-lists/public-api-lists">public-api-lists</a> (licenza MIT), più una selezione di fonti italiane.</p>
+</div></footer>
+<script>{
+const C=[["Italia", "Dati italiani, soprattutto pubblici: statistiche, terremoti, carburanti, appalti, trasporti. Molti arrivano come file da scaricare.", "Cerca distributori economici, avvisi sui bandi, mappe dei terremoti"], ["Animali", "Foto, razze, curiosità e osservazioni di specie.", "App per bambini, quiz, siti di adozioni"], ["Anime e manga", "Schede, personaggi, citazioni e classifiche.", "Liste personali, bot per community"], ["Antivirus e siti pericolosi", "Controllano se un file, un link o un indirizzo IP è segnalato come dannoso.", "Filtro dei link inviati dagli utenti"], ["Arte e design", "Collezioni dei musei, icone, colori e font.", "Gallerie, guide ai musei, strumenti grafici"], ["Accesso utenti", "Login, permessi e gestione degli account già pronti.", "Aggiungere il login a un sito senza scriverlo da zero"], ["Criptovalute e blockchain", "Prezzi, scambi e transazioni su blockchain.", "Grafici dei prezzi, avvisi"], ["Libri", "Cataloghi, copertine, testi liberi e pubblicazioni.", "Librerie personali, ricerca per ISBN"], ["Aziende e lavoro d'ufficio", "Dati aziendali, attività, pagamenti e marketing.", "Gestionali, CRM"], ["Calendari e festività", "Giorni festivi, eventi e calendari.", "Calcolo dei giorni lavorativi, prenotazioni"], ["Archiviazione file", "Caricano, conservano e condividono file.", "Backup, allegati nelle app"], ["Rilascio automatico del software", "Compilano e provano il codice a ogni modifica.", "Pannelli di controllo per sviluppatori"], ["Cambi valuta", "Tassi attuali e storici tra valute.", "Convertitori, e-commerce multi valuta"], ["Controllo dei dati", "Verificano indirizzi, email, numeri e testi.", "Moduli di registrazione più puliti"], ["Strumenti per sviluppatori", "Codice, QR, IP, screenshot, test e automazioni.", "Funzioni pronte da inserire nei progetti"], ["Dizionari", "Definizioni, sinonimi e pronuncia.", "Giochi di parole, app per studiare lingue"], ["Emergenze e disastri", "Eventi naturali e allerte.", "Mappe di rischio, notifiche"], ["Documenti e produttività", "PDF, fogli, note e attività.", "Generare fatture, collegare strumenti d'ufficio"], ["Istruzione", "Scuole, università e materiali didattici.", "Motori di ricerca per corsi"], ["Email", "Invio, ricezione e verifica di indirizzi.", "Notifiche, newsletter, controllo iscrizioni"], ["Umorismo e passatempi", "Battute, meme e frasi a caso.", "Bot divertenti, prime prove con le API"], ["Ambiente ed energia", "Qualità dell'aria, emissioni e clima.", "Indicatori ambientali per città"], ["Eventi e biglietti", "Concerti, spettacoli e incontri.", "Agenda degli eventi locali"], ["Finanza e mercati", "Azioni, bilanci, tassi e conti.", "Grafici e analisi a scopo informativo"], ["Cibo e bevande", "Ricette, valori nutrizionali, prodotti e cocktail.", "Ricettari, lettori di codici a barre"], ["Prevenzione frodi", "Segnalano utenti, numeri o pagamenti sospetti.", "Protezione di registrazioni e ordini"], ["Giochi e fumetti", "Videogiochi, carte, quiz e fumetti.", "Statistiche, quiz, enciclopedie di gioco"], ["Mappe e luoghi", "Da indirizzo a coordinate, CAP, paesi e posizione da IP.", "Cerca negozi, calcolo distanze"], ["Enti pubblici", "Dati aperti di governi e città nel mondo.", "Trasparenza, statistiche civiche"], ["Salute", "Farmaci, epidemie e nutrizione. Solo a scopo informativo.", "Ricerca e divulgazione"], ["Lavoro", "Annunci e dati sul mercato del lavoro.", "Aggregatori di offerte"], ["Intelligenza artificiale", "Testi, immagini, voce e riconoscimento.", "Assistenti, riassunti, classificazione"], ["Musica", "Brani, artisti, album e anteprime.", "Playlist, schede artista"], ["Notizie", "Articoli e titoli da testate di tutto il mondo.", "Rassegna stampa per argomento"], ["Dati aperti e conoscenza", "Enciclopedie, archivi e grandi raccolte libere.", "Arricchire schede con dati affidabili"], ["Progetti open source", "Statistiche e servizi per il software libero.", "Badge e vetrine per i progetti"], ["Brevetti", "Ricerca di brevetti e inventori.", "Monitorare un settore tecnologico"], ["Citazioni e consigli", "Frasi celebri, consigli e pensieri del giorno.", "Frase del giorno, contenuti social"], ["Telefono", "Verifica numeri e operatori.", "Controllo dei contatti"], ["Fotografie", "Banche immagini e ritocco.", "Immagini per blog e siti"], ["Scienza e matematica", "Spazio, natura, articoli scientifici e calcolo.", "Divulgazione, didattica"], ["Sicurezza informatica", "Vulnerabilità, violazioni e dispositivi esposti.", "Controlli sui propri sistemi"], ["Acquisti e prezzi", "Prodotti, offerte e negozi online.", "Confronto prezzi, sincronizzare un negozio"], ["Social e messaggistica", "Bot, post, chat e community.", "Bot Telegram, pubblicazione automatica"], ["Sport e fitness", "Risultati, calendari, statistiche e allenamenti.", "Classifiche, schede squadra"], ["Dati finti per prove", "Utenti, testi e immagini segnaposto.", "Provare un'app senza dati veri"], ["Analisi dei testi", "Traduzione, lingua, tono e correzione.", "Traduttori, moderazione commenti"], ["Spedizioni e tracciamento", "Stato dei pacchi e indirizzi postali.", "Tracciamento ordini"], ["Trasporti", "Voli, treni, autobus e colonnine.", "Orari in tempo reale, mappe di ricarica"], ["Link brevi", "Accorciano indirizzi web e contano i clic.", "Campagne, QR, SMS"], ["Veicoli", "Marche, modelli, telaio e richiami.", "Schede auto"], ["Film, serie e video", "Schede, cast, episodi e citazioni.", "Cataloghi, consigli su cosa vedere"], ["Meteo", "Previsioni, storico e condizioni marine.", "Widget meteo, avvisi"]];
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const slug=s=>'cat-'+s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/-$/,'');
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+let V={};const st=r=>(V[r[7]]||V[r[2]]||[])[0]||'';
+const ST={ok:'Funziona',protetta:'Risponde, ma limita i controlli',giu:'Non risponde'};
+const AUTH={No:'Senza chiave',apiKey:'Serve una chiave',OAuth:'Accesso con account'};
+const S=C.map(c=>slug(c[0])),F={'f-nokey':r=>r[4]=='No','f-su':r=>st(r)=='ok','f-ok':r=>r[7]},on=new Set();
+let D=[],cat=-1,lim=40;
+const Y=Object.fromEntries('calcio:football|soccer,basket:basketball|nba,treni:train|rail,treno:train|rail,voli:flight,aerei:aircraft|aviation,ricette:recipe,vino:wine,birra:beer,cani:dog,gatti:cat,uccelli:bird,traduzione:translat,traduttore:translat,fatture:invoice,fattura:invoice,immagini:image,voce:speech|voice,lavoro:job,prezzi:price,azioni:stock,borsa:stock,terremoti:earthquake,notizie:news,film:movie,libri:book,musica:music,canzoni:song|lyrics,giochi:game,carte:card,scacchi:chess,mappe:map,indirizzi:address,telefono:phone,auto:car|vehicle,targhe:plate,spedizioni:shipping|parcel,pacchi:parcel,partita iva:vat,iva:vat,citazioni:quote,barzellette:joke,spazio:space|nasa,salute:health,farmaci:drug,scuola:school,universita:universit,brevetti:patent,bandi:tender|procurement,voti:rating,colori:color|colour,energia:energy|electricity,sole:sun|solar,mare:marine|ocean|tide,tennis:tennis,foto:photo'.split(',').map(x=>{const[a,b]=x.split(':');return[a,b.split('|').map(t=>new RegExp('\\b'+t))]}));
+const has=(r,x)=>r.s.includes(x)||(Y[x]||[]).some(t=>t.test(r.s));
+const safe=u=>/^https?:\/\//.test(u)?esc(u):'#';
+const pass=r=>[...on].every(k=>F[k](r));
+function draw(){
+ const q=norm($('q').value.trim()),base=D.filter(pass),home=!q&&cat<0;
+ $('cats').hidden=!home;$('r').hidden=home;
+ if(home){const k=C.map(()=>0);base.forEach(r=>k[r[0]]++);
+  $('cats').innerHTML=C.map((c,i)=>[c,i]).filter(x=>k[x[1]]).map(([c,i])=>`<a href="#${S[i]}"><b>${k[i]}</b><strong>${esc(c[0])}</strong><span>${esc(c[1])}</span></a>`).join('');return}
+ const w=q.split(/\s+/).filter(Boolean);
+ let L=base.filter(r=>(cat<0||r[0]==cat)&&w.every(x=>has(r,x)));
+ if(q)L.sort((a,b)=>norm(b[1]).includes(q)-norm(a[1]).includes(q)||b[6]-a[6]);
+ $('h').textContent=cat<0?'Risultati':C[cat][0];
+ $('d').textContent=cat<0?'':C[cat][1]+' Idee: '+C[cat][2].charAt(0).toLowerCase()+C[cat][2].slice(1)+'.';
+ $('n').textContent=L.length?L.length+(L.length==1?' API':' API trovate'):'Nessun risultato. Prova un\'altra parola o togli i filtri.';
+ $('l').innerHTML=L.slice(0,lim).map(r=>`<li><div><h3>${esc(r[1])}</h3>${st(r)?`<span class="s ${st(r)}">${ST[st(r)]}</span>`:''}<small>${AUTH[r[4]]||esc(r[4])}${r[5]?' · usabile dal browser':''}${cat<0?' · '+esc(C[r[0]][0]):''}</small></div><p>${esc(r[3])}</p><div class="a"><a href="${safe(r[2])}" target="_blank" rel="noopener">Documentazione</a>${r[7]?`<a class="t" href="${safe(r[7])}" target="_blank" rel="noopener">Prova</a>`:''}</div></li>`).join('');
+ $('m').hidden=L.length<=lim;
+}
+function route(){cat=S.indexOf(location.hash.slice(1));lim=40;if(D.length){draw();if(cat>=0)$('r').scrollIntoView()}}
+addEventListener('hashchange',()=>{$('q').value='';route()});
+$('back').addEventListener('click',e=>{e.preventDefault();$('q').value='';if(location.hash&&cat>=0)location.hash='inizio';else{cat=-1;draw()}scrollTo(0,0)});
+$('q').addEventListener('input',()=>{lim=40;if(D.length)draw()});
+$('m').addEventListener('click',()=>{lim+=40;draw()});
+for(const k in F)$(k).addEventListener('click',()=>{on.has(k)?on.delete(k):on.add(k);$(k).setAttribute('aria-pressed',on.has(k));lim=40;if(D.length)draw()});
+Promise.all([fetch('api.json').then(r=>{if(!r.ok)throw 0;return r.json()}),fetch('stato.json').then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([j,v])=>{D=j;V=v.url||{};
+ const k={ok:0,protetta:0,giu:0};D.forEach(r=>{if(st(r))k[st(r)]++});$('f-su').hidden=!v.url;
+ if(v.url)$('v').textContent=`Ultimo controllo: ${new Date(v.data).toLocaleString('it-IT',{dateStyle:'long',timeStyle:'short'})}. Su ${D.length} API, ${k.ok} funzionano, ${k.protetta} rispondono ma limitano i controlli automatici e ${k.giu} non rispondono.`;
+ D.forEach(r=>r.s=norm([r[1],r[3],C[r[0]][0],C[r[0]][1]].join(' ')));$('w').hidden=true;route()}).catch(()=>{$('w').textContent='Il catalogo non si è caricato. Ricarica la pagina.'});
+}</script></body></html>

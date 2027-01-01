@@ -1,0 +1,62 @@
+name: Verifica API e pubblica
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: verifica
+  cancel-in-progress: false
+
+jobs:
+  verifica:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    outputs:
+      pagine: ${{ steps.pagine.outputs.attive }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Controlla tutte le API
+        run: python3 verifica.py
+      - name: Salva i risultati
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add stato.json
+          git diff --cached --quiet || git commit -m "Aggiorna lo stato delle API"
+          git pull --rebase origin main
+          git push
+      - name: GitHub Pages è attivo?
+        id: pagine
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh api "repos/${{ github.repository }}/pages" >/dev/null 2>&1; then
+            echo "attive=si" >> "$GITHUB_OUTPUT"
+            mkdir _sito && cp index.html api.json stato.json _sito/
+          else
+            echo "GitHub Pages non è attivo: salto la pubblicazione."
+          fi
+      - if: steps.pagine.outputs.attive == 'si'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _sito
+
+  pubblica:
+    needs: verifica
+    if: needs.verifica.outputs.pagine == 'si'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4
