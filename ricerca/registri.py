@@ -59,7 +59,6 @@ def dateno():return [json.loads(l) for l in get('https://raw.githubusercontent.c
 def brasile():return J('https://www.gov.br/conecta/catalogo/apis.json')
 def italia():return get('https://raw.githubusercontent.com/italia/api-oas-checker/master/README.md','*/*').decode()[:200]
 def libreapi():return J('https://api.publicapis.dev/entries')
-def freepublic():return J('https://www.freepublicapis.com/api/apis?limit=2000&sort=best')
 def uno(f):
     n=f.__name__
     try:
@@ -67,6 +66,6 @@ def uno(f):
     except Exception as e:return n,repr(e)[:160]
 os.makedirs('ricerca/registri',exist_ok=True)
 with ThreadPoolExecutor(12) as g:
-    for r in g.map(uno,[wikidata,mcp,olanda,ukgov,francia,re3data,smartapi,biotools,gbfs,gtfs,stac,erddap,oparl,socrata,cataloghi,dateno,brasile,freepublic]):print(*r,flush=True)
+    for r in g.map(uno,[wikidata,mcp,olanda,ukgov,francia,re3data,smartapi,biotools,gbfs,gtfs,stac,erddap,oparl,socrata,cataloghi,dateno,brasile]):print(*r,flush=True)
 # seconda prova
 # terza
