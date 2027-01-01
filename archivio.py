@@ -56,6 +56,12 @@ def varint(ids):
 def leggi(cartella):
     csv.field_size_limit(10 ** 7)
     visti, per_host, righe = set(), Counter(), []
+    extra = QUI / "extra.tsv.gz"
+    if extra.exists():  # voci raccolte e provate da noi: prima i dati, in fondo i server per assistenti IA
+        for l in gzip.open(extra, "rt", encoding="utf-8"):
+            u, t, s, c, k, f = l.rstrip("\n").split("\t")
+            visti.add(hashlib.blake2b(u.encode(), digest_size=8).digest()); h = re.sub(r"^https?://([^/:?]+).*", r"\1", u); per_host[h] += 1
+            righe.append(((3 + len(righe) / 1e5 if f == "mcp" else .3) + math.log2(per_host[h]) / 3, "\t".join([u, t, s, c, k, f])))
     for f in sorted(glob.glob(cartella + "/*.csv.gz")):
         for r in csv.DictReader(gzip.open(f, "rt", encoding="utf-8")):
             u = r["url"]; k = hashlib.blake2b(u.encode(), digest_size=8).digest()
@@ -103,7 +109,7 @@ if __name__ == "__main__":
         (fuori / "i" / f"{p}.bin").write_bytes(gzip.compress(json.dumps(testa, ensure_ascii=False, separators=(",", ":")).encode() + b"\n" + bytes(corpo), 6, mtime=0))
     info = {"n": n, "blocco": BLOCCO, "parti": PARTI, "paesi": dict(paesi.most_common()), "categorie": dict(categorie.most_common()), "formati": dict(formati.most_common())}
     if len(sys.argv) > 3:
-        campione = random.sample(righe, int(sys.argv[3]))
+        campione = random.sample([l for l in righe if not l.endswith("\tmcp")], int(sys.argv[3]))
         with ThreadPoolExecutor(64) as g:
             vive = sum(g.map(prova, [l.split("\t")[0] for l in campione]))
         info.update(campione=len(campione), vive=vive, data=datetime.now(timezone.utc).isoformat(timespec="seconds")); print("campione", vive, "su", len(campione))

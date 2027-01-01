@@ -16,6 +16,7 @@ Le API gratuite che ronzano ancora: un catalogo in italiano e inglese, controlla
 - `motore.js` e `sinonimi.txt`: la ricerca. Per insegnarle una parola nuova basta una riga `parole cercate > parole equivalenti` in `sinonimi.txt`.
 - `tor.json` e `tor.py`: la scheda «Dark web», solo servizi legali con gestore noto, controllati passando dalla rete Tor (`stato_tor.json`).
 - `archivio.py` e `pacchetti.txt`: l'archivio mondiale, oltre 4 milioni di indirizzi di [AgentPopulation](https://agentpopulation.com) (CC BY 4.0), trasformati in file statici cercabili. Si crea durante la pubblicazione e non sta nel repository.
+- `extra.tsv.gz`: voci aggiunte all'archivio dopo averle provate una per una. Fonti: [Dateno](https://github.com/commondataio/dataportals-registry) (MIT), [Wikidata](https://www.wikidata.org) (CC0), [Mobility Database](https://mobilitydatabase.org), [GBFS](https://github.com/MobilityData/gbfs), re3data, registro MCP ufficiale, registri delle API di Francia e Regno Unito.
 - `voti.py`: legge i voti lasciati nelle issue, scrive `voti.json` e chiude le issue. Un voto per utente e per scheda.
 - `.github/workflows/verifica.yml`: esegue tutto ogni notte e pubblica il sito.
 

@@ -57,7 +57,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: _archivio
-          key: archivio-${{ hashFiles('archivio.py', 'pacchetti.txt') }}
+          key: archivio-${{ hashFiles('archivio.py', 'pacchetti.txt', 'extra.tsv.gz') }}
       - name: Crea l'archivio mondiale
         if: steps.archivio.outputs.cache-hit != 'true'
         run: |
