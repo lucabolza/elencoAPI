@@ -1,18 +1,18 @@
-name: Registri
+name: Prova registri
 on:
   push:
     branches: [ricerca-esempi]
-    paths: ["ricerca/registri.py"]
+    paths: ["ricerca/prova.py"]
 permissions:
   contents: write
 jobs:
   scarica:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
         with: {ref: ricerca-esempi}
-      - run: python3 -u ricerca/registri.py | tee ricerca/registri_esito.txt
+      - run: python3 -u ricerca/prova.py | tee ricerca/prova_esito.txt
       - run: |
           find ricerca/registri -size +45M -exec gzip -9 {} +
           git config user.name "github-actions[bot]"
