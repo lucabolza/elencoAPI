@@ -7,7 +7,7 @@ Per ogni indirizzo salva [esito, dettaglio, millisecondi, storia]:
   giu       non risponde, non esiste più o dà errore
 La storia contiene gli ultimi 30 esiti, una lettera ciascuno: o, c, p, g.
 """
-import json, ssl, sys, threading, time, urllib.error, urllib.request
+import json, re, ssl, sys, threading, time, urllib.error, urllib.request
 from netguard import urlopen
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
@@ -18,9 +18,22 @@ from urllib.parse import urlparse
 QUI = Path(__file__).parent
 AGENTE = "Mozilla/5.0 (compatible; Ronzapi/1.0; +https://github.com/lucabolza/elencoAPI)"
 PROTETTA = {401, 402, 403, 405, 406, 407, 409, 412, 418, 421, 425, 429, 451, 503, 999}
-CHIAVE = {401}
+CHIAVE = re.compile(rb"api[ _-]?key|access[ _-]?key|map_key|consumerkey|\bkey\b|(?<!unexpected )token|authenticat|authoriz", re.I)
 MCP = 53  # categoria dei server per assistenti IA
 _host, _blocco = {}, threading.Lock()
+
+
+def chiede_chiave(errore):
+    """401 chiede sempre una chiave; 400, 403 e 422 solo se la risposta (non una pagina web) lo dice."""
+    if errore.code == 401:
+        return True
+    if errore.code not in (400, 403, 422):
+        return False
+    try:
+        corpo = errore.read(3000)
+    except Exception:
+        return False
+    return not corpo.lstrip().lower().startswith((b"<!doctype html", b"<html")) and bool(CHIAVE.search(corpo))
 
 
 def prova(url, tipo):
@@ -50,7 +63,7 @@ def prova(url, tipo):
                             return "giu", "errore applicativo", ms
                 return "ok", r.status, ms
         except urllib.error.HTTPError as e:
-            if tipo == "chiave" and e.code in CHIAVE:
+            if tipo == "chiave" and chiede_chiave(e):
                 return "chiave", e.code, 0
             return ("protetta" if e.code in PROTETTA else "giu"), e.code, 0
         except Exception as e:
@@ -113,18 +126,25 @@ def main():
     voci.update({r[7]: "esempio" for r in righe if r[7]})
     file = QUI / "stato.json"
     prima = json.loads(file.read_text(encoding="utf-8"))["url"] if file.exists() else {}
+    nuove = "--nuove" in sys.argv  # pubblicazione rapida: solo gli indirizzi mai controllati
+    if nuove:
+        tenute = {u: prima[u] for u in voci if u in prima}
+        voci = {u: t for u, t in voci.items() if u not in prima}
     with ThreadPoolExecutor(48) as gruppo:
         risultati = dict(gruppo.map(controlla, sorted(voci.items())))
     conteggio = Counter(e[0] for e in risultati.values())
     print(len(voci), dict(conteggio))
-    if conteggio["giu"] > len(voci) * 0.6:
+    if not nuove and conteggio["giu"] > len(voci) * 0.6:
         sys.exit("Troppi errori: probabile problema di rete, stato.json non aggiornato.")
-    url = {}
+    url = tenute if nuove else {}
     for u, (esito, dettaglio, ms) in risultati.items():
         vecchia = prima.get(u, [])
         storia = vecchia[3] if len(vecchia) > 3 else ""
         url[u] = [esito, dettaglio, ms, (storia + esito[0])[-30:]]
-    dati = {"data": datetime.now(timezone.utc).isoformat(timespec="seconds"), "url": url}
+    data = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    if nuove and file.exists():
+        data = json.loads(file.read_text(encoding="utf-8"))["data"]
+    dati = {"data": data, "url": url}
     righe_json = ",\n".join(f"{json.dumps(k, ensure_ascii=False)}:{json.dumps(v, ensure_ascii=False)}" for k, v in url.items())
     file.write_text('{"data":' + json.dumps(dati["data"]) + ',"url":{\n' + righe_json + "\n}}\n", encoding="utf-8")
 

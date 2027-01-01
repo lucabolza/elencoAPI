@@ -58,6 +58,12 @@ class AuditTests(unittest.TestCase):
             with patch("verifica.urlopen", side_effect=urllib.error.HTTPError("https://example.com", code, "", {}, None)):
                 self.assertEqual(verifica.prova("https://example.com", "chiave")[0], expected)
 
+    def test_missing_key_body(self):
+        for code, body, expected in [(403, b'{"message":"API key is missing"}', "chiave"), (400, b"Invalid MAP_KEY.", "chiave"),
+                                     (403, b"<!DOCTYPE html><p>token</p>", "protetta"), (400, b'{"error":"bad date"}', "giu"), (403, b'{"message":"Forbidden"}', "protetta")]:
+            with self.subTest(body=body), patch("verifica.urlopen", side_effect=urllib.error.HTTPError("https://example.com", code, "", {}, io.BytesIO(body))):
+                self.assertEqual(verifica.prova("https://example.com", "chiave")[0], expected)
+
     def test_mcp(self):
         valid = b'{"jsonrpc":"2.0","id":1,"result":{"serverInfo":{"name":"example"},"protocolVersion":"2025-06-18"}}'
         self.assertTrue(verifica.mcp_response_valid(valid))

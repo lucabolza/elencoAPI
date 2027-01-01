@@ -27,13 +27,14 @@ h1{font-size:clamp(33px,6.5vw,52px);max-width:15ch;margin-top:22px}header p{marg
 nav.schede{display:flex;gap:2px 4px;flex-wrap:wrap;margin-inline:-4px;margin-top:20px}nav.schede a{display:inline-flex;align-items:center;min-height:44px;padding:0 min(12px,2.3vw);border-radius:12px;font-weight:700;text-decoration:none}nav.schede a[aria-current=page]{background:#241a06;color:#fff}nav.schede a:not([aria-current]){text-decoration:underline;text-underline-offset:4px}
 #q{width:100%;min-height:56px;margin-top:18px;padding:0 20px;border:3px solid #241a06;border-radius:28px;background:#fff;color:#241a06;font-size:18px}#q::placeholder{color:#665a40}
 .f{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.f button,.f select{min-height:44px;padding:0 15px;border:2px solid #241a06;border-radius:22px;background:#ffe083;color:#241a06;font-weight:600}.f button[aria-pressed=true]{background:#241a06;color:#fff}
+@media(max-width:700px){.f{flex-wrap:nowrap;gap:6px;overflow-x:auto;margin-inline:-16px;padding:3px 16px;scrollbar-width:none}.f>*{flex:none;padding-inline:12px!important}.f::-webkit-scrollbar{display:none}}
 </style>
 <header><svg class="favo" viewBox="0 0 420 330" aria-hidden="true"><g fill="#ffb800"><path d="M300 10l52 30v60l-52 30-52-30V40z"/><path d="M360 114l52 30v60l-52 30-52-30v-60z" fill="#f5a300"/><path d="M420 10l52 30v60l-52 30-52-30V40z"/><path d="M240 114l52 30v60l-52 30-52-30v-60z" fill="#ffd95c"/><path d="M420 218l52 30v60l-52 30-52-30v-60z" fill="#ffb800"/></g></svg>
 <div class="in"><img class="ape" src="@@icona@@" alt=""><div class="top"><img src="@@icona@@" alt=""><b>Ronzapi</b><a id="lingua" href="@@altra@@" hreflang="@@altralang@@" lang="@@altralang@@">@@altranome@@</a></div>
 <h1>@@h1@@</h1><p>@@sotto@@</p>
-<nav class="schede" aria-label="@@sezioni@@"><a href="#tutte" id="t-api" aria-current="page">@@s_api@@</a><a href="#cat-server-per-assistenti-ia" id="t-mcp">@@s_mcp@@</a><a href="#archivio" id="t-ar">@@s_ar@@</a><a href="#dark-web" id="t-dw">@@s_dw@@</a><a href="discover/@@lang@@/free.html">@@gratuito@@</a><a href="discover/@@lang@@/paid.html">@@pagati@@</a></nav>
+<nav class="schede" aria-label="@@sezioni@@"><a href="#tutte" id="t-api" aria-current="page">@@s_api@@</a><a href="#cat-server-per-assistenti-ia" id="t-mcp">@@s_mcp@@</a><a href="#archivio" id="t-ar">@@s_ar@@</a><a href="#dark-web" id="t-dw">@@s_dw@@</a></nav>
 <input id="q" type="search" placeholder="@@segnaposto@@" aria-label="@@cercalabel@@" autocomplete="off">
-<div class="f" role="group" aria-label="@@filtri@@"><button id="f-su" aria-pressed="false">@@f_su@@</button><button id="f-nokey" aria-pressed="false">@@f_nokey@@</button><button id="f-ok" aria-pressed="false">@@f_ok@@</button><button id="f-rare" aria-pressed="false">@@f_rare@@</button><button id="f-pref" aria-pressed="false">@@f_pref@@</button><select id="f-price" aria-label="@@prezzo_all@@"><option value="all">@@prezzo_all@@</option><option value="reviewed">@@gratuito@@</option><option value="free_access">@@prezzo_access@@</option><option value="free_tier">@@prezzo_tier@@</option><option value="noncommercial">@@prezzo_nc@@</option><option value="development_only">@@prezzo_dev@@</option><option value="unknown">@@prezzo_unknown@@</option></select><button id="caso">@@caso@@</button></div>
+<div class="f" role="group" aria-label="@@filtri@@"><button id="f-su" aria-pressed="false">@@f_su@@</button><button id="f-nokey" aria-pressed="false">@@f_nokey@@</button><button id="f-ok" aria-pressed="false">@@f_ok@@</button><button id="f-rare" aria-pressed="false">@@f_rare@@</button><button id="f-pref" aria-pressed="false">@@f_pref@@</button><select id="f-price" aria-label="@@prezzo_all@@"><option value="all">@@prezzo_all@@</option><option value="reviewed">@@gratuito@@</option><option value="free_access">@@prezzo_access@@</option><option value="free_tier">@@prezzo_tier@@</option><option value="noncommercial">@@prezzo_nc@@</option><option value="development_only">@@prezzo_dev@@</option></select><button id="caso">@@caso@@</button></div>
 </div></header>
 <style>
 main{padding-block:24px 48px}
@@ -80,7 +81,7 @@ footer{background:#241a06;color:#fff3d2;padding-block:32px 44px;font-size:15px}f
 <p id="aria" class="nota" hidden>@@ar_ia@@</p>
 <div class="su"><p id="arn" role="status"></p><select id="arpa" aria-label="@@ar_pa@@"></select></div><ul id="arl" class="l"></ul><button id="arm" class="piu" hidden>@@altre@@</button><p style="margin-top:22px;color:var(--mut)">@@ar_f@@</p></section>
 <section id="dw" hidden><h2>@@dw_h@@</h2><p>@@dw_p@@</p><div class="avviso"><p><strong>@@dw_a1t@@</strong> @@dw_a1@@</p><p><strong>@@dw_a2t@@</strong> @@dw_a2@@</p></div><p id="dwn" role="status"></p><div id="dwl"></div><p style="margin-top:22px;color:var(--mut)">@@dw_f@@</p></section></main>
-<footer><div class="in"><p><a href="discover/@@lang@@/index.html">@@scopri@@</a> · <a href="discover/@@lang@@/api.html">API / MCP</a></p><p><strong>@@f1t@@</strong><span id="v">@@f1v@@</span> @@f1@@</p><p><strong>@@f2t@@</strong>@@f2@@</p><p><strong>@@f3t@@</strong>@@f3@@</p></div></footer>
+<footer><div class="in"><p><a href="discover/@@lang@@/index.html">@@scopri@@</a> · <a href="discover/@@lang@@/free.html">@@gratuito@@</a> · <a href="discover/@@lang@@/paid.html">@@pagati@@</a> · <a href="discover/@@lang@@/api.html">API / MCP</a></p><p><strong>@@f1t@@</strong><span id="v">@@f1v@@</span> @@f1@@</p><p><strong>@@f2t@@</strong>@@f2@@</p><p><strong>@@f3t@@</strong>@@f3@@</p></div></footer>
 <script>@@motore@@</script>
 <script>{
 const SINONIMI=@@sin@@;
@@ -89,7 +90,7 @@ const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#
 const S=@@slug@@,PRICES=@@prezzi@@;
 const price=r=>PRICES[r[0]+'|'+r[1]+'|'+r[2]];
 const priceText={free_access:EN?'Free access':'Accesso gratuito',free_tier:EN?'Free tier':'Quota gratuita',noncommercial:EN?'Free non-commercial only':'Gratis solo non commerciale',development_only:EN?'Free development only':'Solo sviluppo gratuito'};
-const priceBadge=r=>{const p=price(r);return p&&priceText[p.pricing]?`<a href="${safe(p.source)}" target="_blank" rel="noopener">${priceText[p.pricing]}</a>`:`<span>${EN?'Pricing unreviewed':'Prezzo da verificare'}</span>`};
+const priceBadge=r=>{const p=price(r);return p&&priceText[p.pricing]?`<a href="${safe(p.source)}" target="_blank" rel="noopener">${priceText[p.pricing]}</a>`:''};
 const fmt=n=>n.toLocaleString(L.loc),safe=u=>/^https?:\/\//.test(u)?esc(u):'#';
 const CE=@@catsen@@,CI=@@catsit@@;
 let D=[],V={},E=null,cat=-1,lim=30,ar=false,scelte=new Set(),pref=new Set();try{pref=new Set(JSON.parse(localStorage.getItem('ronzapi-preferite')||'[]'))}catch{}
@@ -97,12 +98,11 @@ const id=r=>r[1]+'|'+r[2],S0=u=>u&&V[u]?V[u][0]:'',EST=r=>r[0]==0&&[r[7],r[9],r[
 const F={'f-su':r=>['ok','viva','sito','chiave'].includes(st(r)),'f-nokey':r=>r[4]=='No','f-ok':r=>r[7]&&st(r)=='ok','f-rare':r=>r[6]==2,'f-pref':r=>pref.has(id(r))},on=new Set();
 let M=null,VT={},TOR=null;
 const MCP=53;
-const affid=r=>{const h=rec(r)[3]||'';return h.length>4?Math.round(100*[...h].filter(c=>c=='o').length/h.length):null};
 let evid=null;const lum=t=>{const e=esc(t);return evid?e.replace(/[\p{L}\p{N}]+/gu,w=>evid.has(M.norma(w))?`<mark>${w}</mark>`:w):e};
 const media=k=>VT[k]?`<span>★ ${VT[k][0].toLocaleString(L.loc)} (${fmt(VT[k][1])} ${VT[k][1]==1?L.voto1:L.voti})</span>`:'';
 const vota=(nome,k)=>`<div class="voto" role="group" aria-label="${esc(L.vota+' '+nome)}">${[1,2,3,4,5].map(n=>`<a href="https://github.com/lucabolza/elencoAPI/issues/new?title=${encodeURIComponent(L.votot+' '+n+'/5: '+nome)}&body=${encodeURIComponent(L.votob+'\n\nscheda: '+k)}" target="_blank" rel="noopener" aria-label="${n} ${L.su5}">${n}★</a>`).join('')}<p>${L.votoi}</p></div>`;
-function riga(r){const s=st(r),v=rec(r),a=affid(r);return `<li data-i="${r.i}"><div class="t"><h3>${lum(r[1])}</h3><button class="st" data-a="pref" aria-pressed="${pref.has(id(r))}" aria-label="${esc(L.pref+' '+r[1])}">${pref.has(id(r))?'♥':'♡'}</button></div>
-<div class="m">${s?`<span class="s ${s}">${L.st[s]}</span>`:''}<span>${L.auth[r[4]]||esc(r[4]||(EN?'Access unknown':'Accesso da verificare'))}</span>${priceBadge(r)}${r[7]&&s=='ok'&&v[2]?`<span>${fmt(v[2])} ms</span>`:''}${a!=null?`<span>${L.aff} ${a}%</span>`:''}${r[5]?`<span>${L.browser}</span>`:''}${media(r[2])}${cat<0?`<span>${esc(C[r[0]][0])}</span>`:''}</div>
+function riga(r){const s=st(r),v=rec(r);return `<li data-i="${r.i}"><div class="t"><h3>${lum(r[1])}</h3><button class="st" data-a="pref" aria-pressed="${pref.has(id(r))}" aria-label="${esc(L.pref+' '+r[1])}">${pref.has(id(r))?'♥':'♡'}</button></div>
+<div class="m">${s?`<span class="s ${s}">${L.st[s]}</span>`:''}${r[4]?`<span>${L.auth[r[4]]||esc(r[4])}</span>`:''}${priceBadge(r)}${r[7]&&s=='ok'&&v[2]?`<span>${fmt(v[2])} ms</span>`:''}${r[5]?`<span>${L.browser}</span>`:''}${media(r[2])}${cat<0?`<span>${esc(C[r[0]][0])}</span>`:''}</div>
 <p>${lum(r[D0])}</p>${r[0]==MCP?`<code class="u">${esc(r[9])}</code>`:''}<div class="a">${r[0]==MCP?`<button class="p" data-a="cmcp">${L.copiai}</button>`:''}${r[7]?`<button class="p" data-a="cod" aria-expanded="false">${L.codice}</button><a href="${safe(r[7])}" target="_blank" rel="noopener">${L.prova}</a>`:''}<a href="${safe(r[2])}" target="_blank" rel="noopener">${L.doc}</a><a href="https://github.com/lucabolza/elencoAPI/issues/new?title=${encodeURIComponent(L.segn+': '+r[1])}" target="_blank" rel="noopener">${L.segnala}</a><button data-a="vota" aria-expanded="false">${L.vota}</button></div></li>`}
 const ling={curl:u=>`curl '${u.replace(/'/g,"%27")}'`,JavaScript:u=>`const r = await fetch(${JSON.stringify(u)});\nconst data = await r.json();\nconsole.log(data);`,Python:u=>`import requests\n\nr = requests.get(${JSON.stringify(u)}, timeout=10)\nr.raise_for_status()\nprint(r.json())`,Java:u=>`var client = java.net.http.HttpClient.newHttpClient();\nvar req = java.net.http.HttpRequest.newBuilder(\n    java.net.URI.create(${JSON.stringify(u)})).build();\nvar res = client.send(req,\n    java.net.http.HttpResponse.BodyHandlers.ofString());\nSystem.out.println(res.body());`,PHP:u=>`<?php\n$json = file_get_contents('${u.replace(/'/g,"%27")}');\nprint_r(json_decode($json, true));`};
 let scelto='curl';try{scelto=localStorage.getItem('ronzapi-codice')||'curl'}catch{}
@@ -156,7 +156,7 @@ const scheda=async i=>{const n=Math.floor(i/AI.blocco);if(!blocchiTesto.has(n))b
 const nomePaese=c=>{if(!c)return L.mondo;if(c=='EU')return L.eu;try{return new Intl.DisplayNames([L.loc],{type:'region'}).of(c)}catch{return c}};
 async function disegnaAr(mantieni){const giro=++agiro;if(!mantieni)alim=30;
  try{if(!AI){$('arn').textContent=L.carico;AI=await fetch('archivio/info.json').then(r=>{if(!r.ok)throw 0;return r.json()})}}catch{$('arn').textContent=L.arno;return}
- $('arp').textContent=L.arp.replace('#',fmt(AI.n))+(AI.campione?' '+L.arc.replace('#',fmt(AI.campione)).replace('%',Math.round(100*AI.vive/AI.campione)):'');
+ $('arp').textContent=L.arp.replace('#',fmt(AI.n));
  $('arc').innerHTML=Object.entries(AI.categorie).filter(x=>x[1]>99).map(([k,n])=>`<button data-k="${esc(k)}" aria-pressed="${ak.has(k)}">${esc(L.acat[k]||k)} <small>${fmt(n)}</small></button>`).join('');
  if(!$('arpa').options.length)$('arpa').innerHTML=`<option value="">${L.tuttip}</option>`+Object.entries(AI.paesi).filter(x=>x[0]&&x[1]>49).map(([c,n])=>[nomePaese(c),c,n]).sort((a,b)=>a[0].localeCompare(b[0])).map(x=>`<option value="${esc(x[1])}">${esc(x[0])} (${fmt(x[2])})</option>`).join('');
  $('aria').hidden=!ak.has('AI servers');$('arpa').value=ap;const g=$('q').value.trim(),t=g?M.termini(g):{paesi:[],gruppi:[]},paesi=ap?[ap]:t.paesi;$('arn').textContent=L.carico;
@@ -191,7 +191,7 @@ Promise.all([fetch('api.json').then(r=>{if(!r.ok)throw 0;return r.json()}),fetch
  D=j;V=v.url||{};D.forEach((r,i)=>{r.i=i});M=creaMotore(D,CI.map((c,i)=>({it:c[0],dit:c[1],en:CE[i][0],den:CE[i][1]})),SINONIMI);$('q').value=new URLSearchParams(location.search).get('q')||'';
  const k={ok:0,viva:0,sito:0,chiave:0,protetta:0,estero:0,es:0,giu:0};D.forEach(r=>{if(st(r))k[st(r)]++});
  if(v.url){$('v').textContent=L.ultimo+' '+new Date(v.data).toLocaleString(L.loc,{dateStyle:'long',timeStyle:'short'})+'.';
- $('num').innerHTML=[[D.length,L.n1],[k.ok,L.n2],[k.viva+k.chiave,L.n3],[k.giu,L.n4]].map(x=>`<span><b>${fmt(x[0])}</b>${x[1]}</span>`).join('')}
+ $('num').innerHTML=[[D.length,L.n1],[k.ok,L.n2],[k.viva+k.chiave,L.n3]].map(x=>`<span><b>${fmt(x[0])}</b>${x[1]}</span>`).join('')}
  $('w').hidden=true;route()}).catch(()=>{$('w').textContent=L.errore});
 }</script></body></html>
 

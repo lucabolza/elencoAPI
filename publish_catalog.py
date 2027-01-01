@@ -95,6 +95,17 @@ def discovery_inventory(directory):
     return mapped, paid
 
 
+def card_meta(r, it):
+    """Accesso ed esito in parole semplici; niente sigle tecniche nelle pagine per i visitatori."""
+    access = {"none": ("Senza chiave", "No key"), "api_key": ("Serve una chiave", "Needs a key"), "oauth": ("Accesso con account", "Account sign-in")}.get(r["auth"])
+    parts = [access[0 if it else 1]] if access else []
+    if r["test"]["state"] == "ok" and r["test"]["kind"] == "example":
+        parts.append("Funziona" if it else "Works")
+    elif r["test"]["state"] == "unreachable":
+        parts.append("Non risponde" if it else "Not responding")
+    return " · ".join(parts)
+
+
 def quality_summary(items, cats, paid, snapshot):
     def counts(rows):
         return {"count": len(rows),
@@ -194,7 +205,7 @@ def render(out, base, data, status, cats, selection=None, discovery_dir=None):
                 price = r["pricing"]
                 if price["pricing"] in price_labels:
                     extra += f' · <a href="{esc(price["source"])}">{price_labels[price["pricing"]][0 if it else 1]}</a>' 
-                links.append(f'<li><h3><a href="{esc(detail)}">{esc(r["name"])}</a></h3><p>{esc(r["description"][lang])}</p><span class="meta">{esc(r["auth"])} · {esc(r["test"]["kind"])}: {esc(r["test"]["state"])}{extra}</span></li>')
+                links.append(f'<li><h3><a href="{esc(detail)}">{esc(r["name"])}</a></h3><p>{esc(r["description"][lang])}</p><span class="meta">{esc(card_meta(r, it))}{extra}</span></li>')
             save(lang, path, altroot+f"category-{i}.html", cat[0], cat[1], f'<h1>{esc(cat[0])}</h1><p>{esc(cat[1])}</p><p>{esc(cat[2])}</p><p class="meta">{len(subset)} {"schede. Accesso e licenze dei fornitori da verificare." if it else "entries. Provider access and terms require verification."}</p><ul class="grid">{"".join(links)}</ul>')
         paid_path = root + "paid.html"
         paid_title = "API a pagamento — archivio separato" if it else "Paid APIs — separate inventory"
@@ -215,8 +226,7 @@ def render(out, base, data, status, cats, selection=None, discovery_dir=None):
                 notes = f'<p>{esc(p["notes"])}</p>' if it else ""
                 cards.append(f'<li><h3><a href="{esc(r["documentation"])}">{esc(r["name"])}</a></h3><p>{esc(r["description"][lang])}</p>{notes}<p class="meta">{esc(r["category"][lang])} · <a href="{esc(p["source"])}">{"Fonte ufficiale" if it else "Official source"}</a> · {esc(p["reviewed"])}</p></li>')
             sections.append(f'<h2>{label[0 if it else 1]} ({len(subset)})</h2><ul class="grid">{"".join(cards)}</ul>')
-        unknown_text = f'{len(items)-len(reviewed)} ' + ("schede non ancora revisionate per il prezzo." if it else "entries not yet reviewed for pricing.")
-        save(lang, free_path, altroot+"free.html", free_title, free_intro, f'<h1>{free_title}</h1><p>{free_intro}</p><p>{unknown_text}</p><p><a href="{esc(base+paid_path)}">{paid_title}</a></p>{"".join(sections)}')
+        save(lang, free_path, altroot+"free.html", free_title, free_intro, f'<h1>{free_title}</h1><p>{free_intro}</p><p><a href="{esc(base+paid_path)}">{paid_title}</a></p>{"".join(sections)}')
         heading = "Categorie di API e dati" if it else "API and data categories"
         save(lang, root+"index.html", altroot+"index.html", heading, heading, f'<h1>{heading}</h1><p>{len(items)} {"schede del catalogo" if it else "catalogue entries"}</p><p><a href="{esc(base+free_path)}">{free_title}</a> · <a href="{esc(base+paid_path)}">{paid_title}</a></p><ul class="grid">{"".join(catlinks)}</ul>')
         for r in selected:

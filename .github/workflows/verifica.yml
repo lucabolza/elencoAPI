@@ -77,9 +77,10 @@ jobs:
           sudo systemctl restart tor
           for i in $(seq 30); do curl -s --max-time 10 --socks5-hostname 127.0.0.1:9050 https://check.torproject.org/api/ip | grep -q '"IsTor":true' && break; sleep 4; done
           python3 -u tor.py
-      - name: Usa l’ultimo stato verificato per il rilascio rapido
+      - name: Controlla solo le API nuove per il rilascio rapido
         if: github.event_name == 'push'
         run: |
+          python3 -u verifica.py --nuove
           python3 -c 'import json; s=json.load(open("stato.json")); print("Ultimo controllo API:", s.get("data"))'
       - name: Recupera l'archivio mondiale già pronto
         id: archivio
