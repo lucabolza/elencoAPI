@@ -51,7 +51,9 @@ applicativi evidenti dalle pagine di documentazione. Le risposte JSON brevi
 sono analizzate; le risposte grandi e di altri formati restano test di
 raggiungibilità, non una validazione completa dello schema o della licenza.
 Un 429 è un limite, non una prova di autenticazione richiesta.
-La percentuale mostrata è la quota di controlli positivi, non uno SLA.
+Un 400, 403 o 422 vale «serve la chiave» solo se la risposta dice che la
+chiave manca. Dopo un push si controllano solo gli indirizzi mai provati
+(`verifica.py --nuove`); il controllo completo gira ogni notte.
 I server MCP sono verificati soltanto per handshake: non costituisce una
 verifica di sicurezza o di autorizzazione a invocare strumenti.
 
