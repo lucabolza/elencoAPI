@@ -1,0 +1,436 @@
+Axolotl|https://theaxolotlapi.netlify.app/
+Cataas|https://cataas.com/cat?json=true
+Dog API|https://dogapi.dog/api/v2/facts
+Dog Facts|https://dukengn.github.io/Dog-facts-API/
+FishWatch|https://www.fishwatch.gov/api/species
+MeowFacts|https://meowfacts.herokuapp.com/
+RandomDog|https://random.dog/woof.json
+RandomDuck|https://random-d.uk/api/v2/random
+RandomFox|https://randomfox.ca/floof/
+Shibe.Online|https://shibe.online/api/shibes?count=1
+xeno-canto|https://xeno-canto.org/api/2/recordings?query=cnt:italy
+HTTP Cat|https://http.cat/200.json
+AnimeChan|https://animechan.io/api/v1/quotes/random
+Jikan|https://api.jikan.moe/v4/anime/1
+Studio Ghibli|https://ghibliapi.vercel.app/films?limit=1
+NekosBest|https://nekos.best/api/v2/endpoints
+Waifu.im|https://api.waifu.im/tags
+Waifu.pics|https://api.waifu.pics/sfw/waifu
+Trace Moe|https://api.trace.moe/me
+Kitsu|https://kitsu.io/api/edge/anime?page[limit]=1
+MangaDex|https://api.mangadex.org/manga?limit=1
+Shikimori|https://shikimori.one/api/animes?limit=1
+Art Institute of Chicago|https://api.artic.edu/api/v1/artworks?limit=1
+Iconify|https://api.iconify.design/collections
+EmojiHub|https://emojihub.yurace.pro/api/random
+The Color API|https://www.thecolorapi.com/id?hex=24B1E0
+Icon Horse|https://icon.horse/icon/github.com
+xColors|https://x-colors.yurace.pro/api/random
+CoinCap|https://api.coincap.io/v2/assets?limit=1
+Coinpaprika|https://api.coinpaprika.com/v1/tickers/btc-bitcoin
+Coinlore|https://api.coinlore.net/api/ticker/?id=90
+CoinDesk|https://api.coindesk.com/v1/bpi/currentprice.json
+CryptingUp|https://cryptingup.com/api/markets?size=1
+DefiLlama|https://api.llama.fi/v2/chains
+DexPaprika|https://api.dexpaprika.com/networks
+Mempool|https://mempool.space/api/v1/fees/recommended
+MercadoBitcoin|https://www.mercadobitcoin.net/api/BTC/ticker/
+Gemini|https://api.gemini.com/v1/pubticker/btcusd
+Nexchange|https://api.n.exchange/en/api/v1/currency/
+Kraken|https://api.kraken.com/0/public/Ticker?pair=XBTEUR
+Bitfinex|https://api-pub.bitfinex.com/v2/ticker/tBTCUSD
+Bitmex|https://www.bitmex.com/api/v1/instrument?symbol=XBTUSD&count=1
+BitPanda|https://api.bitpanda.com/v1/ticker
+Coinbase|https://api.coinbase.com/v2/prices/BTC-EUR/spot
+Coinbase Pro|https://api.exchange.coinbase.com/products/BTC-EUR/ticker
+Binance|https://api.binance.com/api/v3/ticker/price?symbol=BTCEUR
+Bybit|https://api.bybit.com/v5/market/tickers?category=spot&symbol=BTCUSDT
+KuCoin|https://api.kucoin.com/api/v1/market/orderbook/level1?symbol=BTC-USDT
+Gateio|https://api.gateio.ws/api/v4/spot/tickers?currency_pair=BTC_USDT
+OKEx|https://www.okx.com/api/v5/market/ticker?instId=BTC-USDT
+Poloniex|https://api.poloniex.com/markets/BTC_USDT/price
+WhiteBIT|https://whitebit.com/api/v4/public/time
+Huobi|https://api.huobi.pro/market/detail/merged?symbol=btcusdt
+Blockchain|https://blockchain.info/ticker
+Blockscout|https://eth.blockscout.com/api/v2/stats
+VALR|https://api.valr.com/v1/public/BTCZAR/marketsummary
+Indodax|https://indodax.com/api/ticker/btcidr
+BtcTurk|https://api.btcturk.com/api/v2/ticker?pairSymbol=BTCUSDT
+Mexc|https://api.mexc.com/api/v3/ticker/price?symbol=BTCUSDT
+CoinDCX|https://api.coindcx.com/exchange/ticker
+SoChain|https://chain.so/api/v3/network_info/BTC
+CryptoCompare|https://min-api.cryptocompare.com/data/price?fsym=BTC&tsyms=EUR
+Open Library|https://openlibrary.org/search.json?q=pinocchio&limit=1
+Google Books|https://www.googleapis.com/books/v1/volumes?q=pinocchio&maxResults=1
+Gutendex|https://gutendex.com/books/500/
+Crossref Metadata Search|https://api.crossref.org/works?query=climate&rows=1
+Bible-api|https://bible-api.com/john%203:16
+PoetryDB|https://poetrydb.org/author
+Quran Cloud|https://api.alquran.cloud/v1/ayah/262
+Wolne Lektury|https://wolnelektury.pl/api/authors/
+Wizard World|https://wizard-world-api.herokuapp.com/Houses
+Harry Potter API|https://hp-api.onrender.com/api/characters/house/gryffindor
+Domainsdb.info|https://api.domainsdb.info/v1/domains/search?domain=facebook&zone=com
+Byabbe|https://byabbe.se/on-this-day/1/1/events.json
+Church Calendar|http://calapi.inadiutorium.cz/api/v0/en/calendars/default/today
+Czech Namedays Calendar|https://svatky.adresa.info/json
+Hebrew Calendar|https://www.hebcal.com/hebcal?v=1&cfg=json&year=now&month=1&maj=on
+LectServe|https://lectserve.com/today
+OpenHolidays API|https://openholidaysapi.org/PublicHolidays?countryIsoCode=IT&languageIsoCode=IT&validFrom=2027-01-01&validTo=2027-12-31
+UK Bank Holidays|https://www.gov.uk/bank-holidays.json
+Russian Calendar|https://isdayoff.ru/20270101
+Namedays Calendar|https://nameday.abalin.net/api/V2/today
+Bank of Russia|https://www.cbr-xml-daily.ru/daily_json.js
+Economia.Awesome|https://economia.awesomeapi.com.br/json/last/EUR-BRL
+National Bank of Poland|https://api.nbp.pl/api/exchangerates/rates/a/eur/?format=json
+Currency-api|https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/eur.min.json
+ExchangeRate-API|https://open.er-api.com/v6/latest/EUR
+VATComply.com|https://api.vatcomply.com/rates
+ratesapi|https://api.ratesapi.io/api/latest
+Postman Echo|https://postman-echo.com/get?prova=1
+PurgoMalum|https://www.purgomalum.com/service/json?text=hello
+24 Pull Requests|https://24pullrequests.com/projects.json
+APIs.guru|https://api.apis.guru/v2/metrics.json
+Bored|https://bored-api.appbrewery.com/random
+CDNJS|https://api.cdnjs.com/libraries/jquery?fields=name,version
+Cloudflare Trace|https://www.cloudflare.com/cdn-cgi/trace
+Codeberg|https://codeberg.org/api/v1/version
+crates.io|https://crates.io/api/v1/crates/serde
+DigitalOcean Status|https://status.digitalocean.com/api/v2/status.json
+DuckDuckGo|https://api.duckduckgo.com/?q=roma&format=json
+EndOfLife.date|https://endoflife.date/api/java.json
+Genderize.io|https://api.genderize.io/?name=marco
+Nationalize.io|https://api.nationalize.io/?name=marco
+Go Module Proxy|https://proxy.golang.org/github.com/gin-gonic/gin/@latest
+GoQR|https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=ciao
+Hex|https://hex.pm/api/packages/phoenix
+Hipsum|https://hipsum.co/api/?type=hipster-centric&sentences=1
+Homebrew Formulae|https://formulae.brew.sh/api/formula/wget.json
+Httpbin|https://httpbin.org/get
+Icanhazip|https://icanhazip.com/
+IPinfo|https://ipinfo.io/8.8.8.8/json
+jsDelivr|https://data.jsdelivr.com/v1/packages/npm/jquery
+KONTESTS|https://kontests.net/api/v1/codeforces
+License-API|https://licenseapi.herokuapp.com/licenses/mit
+npm Registry|https://registry.npmjs.org/express/latest
+NuGet|https://api.nuget.org/v3-flatcontainer/newtonsoft.json/index.json
+Packagist|https://repo.packagist.org/p2/monolog/monolog.json
+RubyGems|https://rubygems.org/api/v1/gems/rails.json
+Open VSX|https://open-vsx.org/api/redhat/java
+QuickChart|https://quickchart.io/chart?c={type:%27bar%27,data:{labels:[%27A%27,%27B%27],datasets:[{data:[3,5]}]}}
+Quotable|https://api.quotable.io/random
+ReqRes|https://reqres.in/api/users/2
+StackExchange|https://api.stackexchange.com/2.3/questions?pagesize=1&site=stackoverflow
+W3C Validator|https://validator.w3.org/nu/?out=json&doc=https://example.com
+Wandbox|https://wandbox.org/api/list.json
+Codeforces|https://codeforces.com/api/contest.list?gym=false
+Docker Hub|https://hub.docker.com/v2/repositories/library/nginx/
+Gitlab|https://gitlab.com/api/v4/projects?per_page=1
+Bitbucket|https://api.bitbucket.org/2.0/repositories?pagelen=1
+Google PageSpeed Insights|https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url=https://example.com
+Free Dictionary|https://api.dictionaryapi.dev/api/v2/entries/en/sun
+Wiktionary|https://en.wiktionary.org/api/rest_v1/page/definition/sun
+Disify|https://www.disify.com/api/email/test@example.com
+EVA|https://api.eva.pingutil.com/email?email=test@example.com
+mail.tm|https://api.mail.tm/domains
+mail.gw|https://api.mail.gw/domains
+Corporate Buzz Words|https://corporatebs-generator.sameerkumar.website/
+Excuser|https://excuser-three.vercel.app/v1/excuse
+Imgflip|https://api.imgflip.com/get_memes
+Random Useless Facts|https://uselessfacts.jsph.pl/api/v2/facts/random
+Techy|https://techy-api.vercel.app/api/json
+chucknorris.io|https://api.chucknorris.io/jokes/random
+PotterDB|https://api.potterdb.com/v1/potions?page[size]=1
+Luchtmeetnet|https://api.luchtmeetnet.nl/open_api/stations?page=1
+PVGIS|https://re.jrc.ec.europa.eu/api/v5_3/PVcalc?lat=41.9&lon=12.5&peakpower=1&loss=14&outputformat=json
+Open-Meteo Marine|https://marine-api.open-meteo.com/v1/marine?latitude=41.7&longitude=12.2&hourly=wave_height&forecast_days=1
+Open-Meteo Ensemble|https://ensemble-api.open-meteo.com/v1/ensemble?latitude=41.9&longitude=12.5&hourly=temperature_2m&models=icon_seamless&forecast_days=1
+UK Carbon Intensity|https://api.carbonintensity.org.uk/intensity
+Website Carbon|https://api.websitecarbon.com/data?bytes=500000&green=1
+Danish data service Energi|https://api.energidataservice.dk/dataset/CO2Emis?limit=1
+GrünstromIndex|https://api.corrently.io/v2.0/gsi/prediction?zip=10115
+National Grid ESO|https://api.neso.energy/api/3/action/package_list
+sensor.community|https://data.sensor.community/airrohr/v1/filter/country=IT
+Binlist|https://lookup.binlist.net/45717360
+Econdb|https://www.econdb.com/api/series/CPIIT/?format=json
+Fed Treasury|https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v2/accounting/od/debt_to_penny?page[size]=1&sort=-record_date
+Indian Mutual Fund|https://api.mfapi.in/mf/118550/latest
+Razorpay IFSC|https://ifsc.razorpay.com/HDFC0CAGSBK
+SEC EDGAR Data|https://data.sec.gov/api/xbrl/companyconcept/CIK0000320193/us-gaap/AccountsPayableCurrent.json
+Alpha Vantage|https://www.alphavantage.co/query?function=GLOBAL_QUOTE&symbol=IBM&apikey=demo
+Twelve Data|https://api.twelvedata.com/price?symbol=AAPL&apikey=demo
+EOD Historical Data|https://eodhd.com/api/real-time/AAPL.US?api_token=demo&fmt=json
+Coffee|https://coffee.alexflipnote.dev/random.json
+Foodish|https://foodish-api.com/api/
+Fruityvice|https://www.fruityvice.com/api/fruit/banana
+Open Brewery DB|https://api.openbrewerydb.org/v1/breweries?per_page=1
+PunkAPI|https://punkapi.online/v3/beers/1
+TheMealDB|https://www.themealdb.com/api/json/v1/1/random.php
+TheCocktailDB|https://www.thecocktaildb.com/api/json/v1/1/random.php
+TacoFancy|http://taco-randomizer.herokuapp.com/random/
+WhiskyHunter|https://whiskyhunter.net/api/auctions_info/?format=json
+AmiiboAPI|https://www.amiiboapi.com/api/amiibo/?name=mario
+Chess.com|https://api.chess.com/pub/player/hikaru
+Lichess|https://lichess.org/api/puzzle/daily
+CheapShark|https://www.cheapshark.com/api/1.0/deals?pageSize=1
+Crafatar|https://crafatar.com/avatars/853c80ef3c3749fdaa49938b674adae6
+Deck of Cards|https://deckofcardsapi.com/api/deck/new/shuffle/?deck_count=1
+Digimon Information|https://digi-api.com/api/v1/digimon/1
+Disney|https://api.disneyapi.dev/character/308
+Dungeons and Dragons|https://www.dnd5eapi.co/api/2014/spells/fireball
+Dungeons and Dragons (Alternate)|https://api.open5e.com/v1/monsters/?limit=1
+Final Fantasy XIV|https://v2.xivapi.com/api/sheet/Item/1675?fields=Name
+FFXIV Collect|https://ffxivcollect.com/api/mounts?limit=1
+FreeToGame|https://www.freetogame.com/api/game?id=452
+GamerPower|https://www.gamerpower.com/api/giveaway?id=525
+Geek-Jokes|https://geek-jokes.sameerkumar.website/api?format=json
+Genshin Impact|https://genshin.jmp.blue/characters/amber
+Hyrule Compendium|https://botw-compendium.herokuapp.com/api/v3/compendium/entry/1
+Jokes|https://official-joke-api.appspot.com/random_joke
+Magic The Gathering|https://api.magicthegathering.io/v1/cards?pageSize=1
+Minecraft Server Status|https://api.mcsrvstat.us/3/mc.hypixel.net
+MMO Games|https://www.mmobomb.com/api1/game?id=452
+Monster Hunter World|https://mhw-db.com/monsters/1
+PlayerDB|https://playerdb.co/api/player/minecraft/notch
+Pokéapi|https://pokeapi.co/api/v2/pokemon/pikachu
+Pokémon TCG|https://api.pokemontcg.io/v2/cards?pageSize=1
+Rick and Morty|https://rickandmortyapi.com/api/character/1
+Scryfall|https://api.scryfall.com/cards/named?exact=Black+Lotus
+TCGdex|https://api.tcgdex.net/v2/it/cards/swsh3-136
+Traveller Map|https://travellermap.com/api/credits?sx=-4&sy=-1&hx=18&hy=21
+Tronald Dump|https://api.tronalddump.io/random/quote
+Universalis|https://universalis.app/api/v2/worlds
+Valorant (non-official)|https://valorant-api.com/v1/agents?language=it-IT&isPlayableCharacter=true
+When is next MCU film|https://www.whenisthenextmcufilm.com/api
+xkcd|https://xkcd.com/info.0.json
+Yu-Gi-Oh!|https://db.ygoprodeck.com/api/v7/cardinfo.php?name=Dark%20Magician&language=it
+Dota 2|https://api.opendota.com/api/heroes
+Guild Wars 2|https://api.guildwars2.com/v2/colors/10
+Battle.net|https://oauth.battle.net/.well-known/openid-configuration
+PUBG|https://api.pubg.com/status
+adresse.data.gouv.fr|https://api-adresse.data.gouv.fr/search/?q=8+bd+du+port&limit=1
+Country|https://api.country.is/8.8.8.8
+GeoJS|https://get.geojs.io/v1/ip/geo/8.8.8.8.json
+GeoApi|https://geo.api.gouv.fr/communes?nom=Nantes&limit=1
+IBGE|https://servicodados.ibge.gov.br/api/v1/localidades/estados/33
+ip-api|http://ip-api.com/json/8.8.8.8
+IP 2 Country|https://api.ip2country.info/ip?8.8.8.8
+ipapi.co|https://ipapi.co/8.8.8.8/json/
+ipwhois|https://ipwho.is/8.8.8.8
+Nominatim|https://nominatim.openstreetmap.org/search?q=Colosseo,Roma&format=json&limit=1
+Open Topo Data|https://api.opentopodata.org/v1/eudem25m?locations=45.83,6.86
+OpenPLZ API|https://openplzapi.org/de/Localities?postalCode=13403
+Postcodes.io|https://api.postcodes.io/postcodes/SW1A1AA
+REST Countries|https://restcountries.com/v3.1/alpha/it?fields=name,capital,currencies
+ViaCep|https://viacep.com.br/ws/01001000/json/
+Pinball Map|https://pinballmap.com/api/v1/regions.json
+HelloSalut|https://hellosalut.stefanbohacek.dev/?lang=it
+IPGEO|https://api.techniknews.net/ipgeo/8.8.8.8
+GeoDB Cities|http://geodb-free-service.wirefreethought.com/v1/geo/cities?limit=1
+Brazil|https://brasilapi.com.br/api/feriados/v1/2027
+Autobahn API|https://verkehr.autobahn.de/o/autobahn/
+Brazilian Chamber of Deputies Open Data|https://dadosabertos.camara.leg.br/api/v2/partidos?itens=1
+Census.gov|https://api.census.gov/data.json
+Data USA|https://api.datausa.io/tesseract/cubes
+FBI Wanted|https://api.fbi.gov/wanted/v1/list?pageSize=1
+Federal Register|https://www.federalregister.gov/api/v1/documents.json?per_page=1
+USAspending.gov|https://api.usaspending.gov/api/v2/references/toptier_agencies/
+Open Government, Canada|https://open.canada.ca/data/api/3/action/package_search?rows=1
+Open Government, Ireland|https://data.gov.ie/api/3/action/package_search?rows=1
+Open Government, Italy|https://www.dati.gov.it/opendata/api/3/action/package_search?rows=1
+Open Government, UK|https://data.gov.uk/api/3/action/package_search?rows=1
+Open Government, Netherlands|https://data.overheid.nl/data/api/3/action/package_search?rows=1
+Open Government, Australia|https://data.gov.au/data/api/3/action/package_search?rows=1
+Open Government, Switzerland|https://ckan.opendata.swiss/api/3/action/package_search?rows=1
+Open Government, Austria|https://www.data.gv.at/katalog/api/3/action/package_search?rows=1
+Open Government, Spain|https://datos.gob.es/apidata/catalog/dataset.json?_pageSize=1
+Open Government, Germany|https://www.govdata.de/ckan/api/3/action/package_search?rows=1
+Open Government, Norway|https://data.norge.no/api/datasets
+Open Government, France|https://www.data.gouv.fr/api/1/datasets/?page_size=1
+Open Government, Romania|https://data.gov.ro/api/3/action/package_search?rows=1
+Open Government, Argentina|https://datos.gob.ar/api/3/action/package_search?rows=1
+Open Government, Singapore|https://api.data.gov.sg/v1/environment/air-temperature
+City, Bologna Opendata|https://opendata.comune.bologna.it/api/explore/v2.1/catalog/datasets?limit=1
+City, Helsinki|https://hri.fi/data/api/3/action/package_search?rows=1
+City, Toronto Open Data|https://ckan0.cf.opendata.inter.prod-toronto.ca/api/3/action/package_search?rows=1
+City, New York Open Data|https://data.cityofnewyork.us/resource/erm2-nwe9.json?$limit=1
+City, Nantes Open Data|https://data.nantesmetropole.fr/api/explore/v2.1/catalog/datasets?limit=1
+OpenCoesione|https://opencoesione.gov.it/it/api/progetti.json?page_size=1
+Open Data Hub Alto Adige|https://tourism.opendatahub.com/v1/Weather?language=it
+ISTAT|https://esploradati.istat.it/SDMXWS/rest/dataflow/IT1/22_289
+Open Disease|https://disease.sh/v3/covid-19/countries/italy
+openFDA|https://api.fda.gov/drug/label.json?limit=1
+Healthcare.gov|https://www.healthcare.gov/api/glossary.json
+DailyMed|https://dailymed.nlm.nih.gov/dailymed/services/v2/drugnames.json?pagesize=1
+RxNorm|https://rxnav.nlm.nih.gov/REST/drugs.json?name=aspirin
+Makeup|https://makeup-api.herokuapp.com/api/v1/products.json?brand=dior&product_type=mascara
+NPPES|https://npiregistry.cms.hhs.gov/api/?version=2.1&city=baltimore&limit=1
+Arbeitnow|https://www.arbeitnow.com/api/job-board-api
+RemoteOK|https://remoteok.com/api
+Himalayas|https://himalayas.app/jobs/api?limit=1
+Jobicy|https://jobicy.com/api/v2/remote-jobs?count=1
+The Muse|https://www.themuse.com/api/public/jobs?page=1
+OpenRouter|https://openrouter.ai/api/v1/models
+Hugging Face|https://huggingface.co/api/models?limit=1
+Genrenator|https://binaryjazz.us/wp-json/genrenator/v1/genre/
+MusicBrainz|https://musicbrainz.org/ws/2/artist?query=mina&limit=1&fmt=json
+Radio Browser|https://de1.api.radio-browser.info/json/stations/bycountrycodeexact/IT?limit=1
+ListenBrainz|https://api.listenbrainz.org/1/stats/sitewide/artists?count=1
+Deezer|https://api.deezer.com/search?q=battisti&limit=1
+Openwhyd|https://openwhyd.org/hot?format=json&limit=1
+Songlink / Odesli|https://api.song.link/v1-alpha.1/links?url=spotify:track:0Jcij1eWd5bDMU5iPbxe2i
+Mixcloud|https://api.mixcloud.com/spartacus/
+TheAudioDB|https://www.theaudiodb.com/api/v1/json/2/search.php?s=coldplay
+Discogs|https://api.discogs.com/releases/249504
+Spaceflight News|https://api.spaceflightnewsapi.net/v4/articles/?limit=1
+Chronicling America|https://www.loc.gov/collections/chronicling-america/?fo=json&c=1
+OkSurf|https://ok.surf/api/v1/cors/news-section-names
+The Guardian|https://content.guardianapis.com/search?q=italy&page-size=1&api-key=test
+Archive.org|https://archive.org/advancedsearch.php?q=pinocchio&fl[]=identifier&rows=1&output=json
+Wikipedia|https://it.wikipedia.org/api/rest_v1/page/summary/Roma
+Wikidata|https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Roma&language=it&format=json&limit=1
+Microlink.io|https://api.microlink.io/?url=https://example.com
+Nobel Prize|https://api.nobelprize.org/2.1/laureates?limit=1
+Universities List|http://universities.hipolabs.com/search?country=Italy&limit=1
+Callook.info|https://callook.info/W1AW/json
+Teleport|https://api.teleport.org/api/urban_areas/
+Tranco|https://tranco-list.eu/api/ranks/domain/wikipedia.org
+openAFRICA|https://open.africa/api/3/action/package_search?rows=1
+Datamuse|https://api.datamuse.com/words?ml=sun&max=3
+Shields|https://img.shields.io/badge/stato-attivo-green.json
+Creative Commons Catalog|https://api.openverse.org/v1/images/?q=rome&page_size=1
+Evil Insult Generator|https://evilinsult.com/generate_insult.php?lang=it&type=json
+Zen Quotes|https://zenquotes.io/api/random
+icanhazdadjoke|https://icanhazdadjoke.com/slack
+kanye.rest|https://api.kanye.rest/
+Forismatic|http://api.forismatic.com/api/1.0/?method=getQuote&format=json&lang=en
+Quote Garden|https://quote-garden.onrender.com/api/v3/quotes/random
+Riddles API|https://riddles-api.vercel.app/random
+Stoicism Quote|https://stoic-quotes.com/api/quote
+Meme|https://meme-api.com/gimme/wholesomememes
+Dev.to|https://dev.to/api/articles?per_page=1
+Lorem Picsum|https://picsum.photos/id/237/info
+Wallhaven|https://wallhaven.cc/api/v1/w/94x38z
+ReSmush.it|http://api.resmush.it/ws.php?img=https://http.cat/images/200.jpg
+arXiv|https://export.arxiv.org/api/query?search_query=all:electron&max_results=1
+iNaturalist|https://api.inaturalist.org/v1/taxa?q=lupo&locale=it&per_page=1
+ISRO|https://isro.vercel.app/api/spacecrafts
+ITIS|https://www.itis.gov/ITISWebService/jsonservice/searchByScientificName?srchKey=Canis%20lupus
+Launch Library 2|https://ll.thespacedevs.com/2.3.0/launches/upcoming/?limit=1&mode=list
+Newton|https://newton.vercel.app/api/v2/derive/x%5E2
+NASA|https://api.nasa.gov/planetary/apod?api_key=DEMO_KEY
+Open Notify|http://api.open-notify.org/iss-now.json
+OpenAlex|https://api.openalex.org/works?search=climate&per-page=1
+SpaceX|https://api.spacexdata.com/v4/launches/latest
+TLE|https://tle.ivanstanojevic.me/api/tle/25544
+Unpaywall|https://api.unpaywall.org/v2/10.1038/nature12373?email=info@openalex.org
+USGS Earthquake Hazards Program|https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&limit=1
+USGS Water Services|https://waterservices.usgs.gov/nwis/iv/?format=json&sites=01646500&parameterCd=00060
+World Bank|https://api.worldbank.org/v2/country/IT/indicator/SP.POP.TOTL?format=json&per_page=1
+Solar System OpenData|https://api.le-systeme-solaire.net/rest/bodies/terre
+MathJS|https://api.mathjs.org/v4/?expr=2*(7-3)
+DataCite|https://api.datacite.org/dois?page[size]=1
+Europe PMC|https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=malaria&format=json&pageSize=1
+KEGG|https://rest.kegg.jp/get/C00022
+MyGene.info|https://mygene.info/v3/gene/1017?fields=name,symbol
+NCBI E-utilities|https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=malaria&retmax=1&retmode=json
+OBIS|https://api.obis.org/v3/statistics
+WoRMS|https://www.marinespecies.org/rest/AphiaRecordByAphiaID/127160
+RCSB PDB|https://data.rcsb.org/rest/v1/core/entry/4HHB
+Semantic Scholar|https://api.semanticscholar.org/graph/v1/paper/649def34f8be52c8b66281af98ae884c09aef38b?fields=title,year
+Macrostrat|https://macrostrat.org/api/v2/units?lat=43&lng=-89&response=short
+isEven (humor)|https://api.isevenapi.xyz/api/iseven/6/
+inspirehep.net|https://inspirehep.net/api/literature?size=1&fields=titles
+Paleobiology Database|https://paleobiodb.org/data1.2/taxa/single.json?name=Dascillidae
+Harvard Dataverse|https://dataverse.harvard.edu/api/info/version
+iDigBio|https://search.idigbio.org/v2/search/records?limit=1
+Times Adder|https://api.timesadder.com/
+EPSS|https://api.first.org/data/v1/epss?cve=CVE-2021-44228
+FilterLists|https://api.filterlists.com/languages
+National Vulnerability Database|https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2021-44228
+OSV|https://api.osv.dev/v1/vulns/GHSA-jfh8-c2jp-5v3q
+CISA Known Exploited Vulnerabilities|https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json
+SSL Labs|https://api.ssllabs.com/api/v3/info
+Shodan InternetDB|https://internetdb.shodan.io/1.1.1.1
+UK Police|https://data.police.uk/api/forces
+Bluesky|https://public.api.bsky.app/xrpc/app.bsky.actor.getProfile?actor=bsky.app
+Lemmy|https://lemmy.world/api/v3/site
+4chan|https://a.4cdn.org/boards.json
+Lanyard|https://api.lanyard.rest/v1/users/94490510688792576
+Telegraph|https://api.telegra.ph/getPage/Sample-Page-12-15
+City Bikes|http://api.citybik.es/v2/networks/bikemi
+OpenF1|https://api.openf1.org/v1/sessions?session_key=9158
+Ergast F1|https://api.jolpi.ca/ergast/f1/current/next.json
+OpenLigaDB|https://api.openligadb.de/getavailableteams/bl1/2024
+Squiggle|https://api.squiggle.com.au/?q=teams
+TheSportsDB|https://www.thesportsdb.com/api/v1/json/3/searchteams.php?t=Juventus
+MLB Records and Stats|https://statsapi.mlb.com/api/v1/teams/147
+NHL Records and Stats|https://records.nhl.com/site/api/franchise
+Wger|https://wger.de/api/v2/exercise/?limit=1
+DummyJSON|https://dummyjson.com/products/1
+Bacon Ipsum|https://baconipsum.com/api/?type=meat-and-filler&sentences=1
+Dicebear Avatars|https://api.dicebear.com/9.x/pixel-art/svg?seed=luca
+FakerAPI|https://fakerapi.it/api/v2/persons?_quantity=1&_locale=it_IT
+FakeStoreAPI|https://fakestoreapi.com/products/1
+ItsThisForThat|https://itsthisforthat.com/api.php?json
+Loripsum|https://loripsum.net/api/1/short/plaintext
+RandomUser|https://randomuser.me/api/?nat=it&results=1
+RoboHash|https://robohash.org/elencoapi
+Random Data|https://random-data-api.com/api/v2/beers
+UUID Generator|https://www.uuidtools.com/api/generate/v1
+What The Commit|https://whatthecommit.com/index.txt
+Yes No|https://yesno.wtf/api
+Spanish random names|https://random-names-api.herokuapp.com/random
+LibreTranslate|https://libretranslate.com/languages
+PostalPinCode|https://api.postalpincode.in/pincode/110001
+ADS-B Exchange|https://api.adsb.lol/v2/lat/41.8/lon/12.25/dist/25
+AviationAPI|https://api.aviationapi.com/v1/airports?apt=KAVL
+OpenSky Network|https://opensky-network.org/api/states/all?lamin=41.5&lomin=12&lamax=42&lomax=12.8
+Swiss Public Transport|https://transport.opendata.ch/v1/locations?query=Lugano
+REFUGE Restrooms|https://www.refugerestrooms.org/api/v1/restrooms.json?per_page=1
+Transport for Belgium|https://api.irail.be/stations/?format=json
+Transport for London, England|https://api.tfl.gov.uk/Line/Mode/tube/Status
+Transport for Berlin, Germany|https://v6.vbb.transport.rest/locations?query=alexanderplatz&results=1
+transport.rest|https://v6.db.transport.rest/locations?query=berlin&results=1
+Transport for Norway|https://api.entur.io/geocoder/v1/autocomplete?text=Oslo&size=1
+Transport for Grenoble, France|https://data.mobilites-m.fr/api/routers/default/index/routes
+Velib metropolis, Paris, France|https://opendata.paris.fr/api/explore/v2.1/catalog/datasets/velib-disponibilite-en-temps-reel/records?limit=1
+Transport for Philadelphia, US|https://www3.septa.org/api/TrainView/index.php
+Tankerkoenig|https://creativecommons.tankerkoenig.de/json/prices.php?ids=24a381e3-0d72-416d-bfd8-b2f65f6e5802&apikey=00000000-0000-0000-0000-000000000002
+Community Transit|https://transit.land/api/v2/rest/feeds
+Brazilian Vehicles and Prices|https://parallelum.com.br/fipe/api/v1/carros/marcas
+FuelEconomy|https://www.fueleconomy.gov/ws/rest/fuelprices
+An API of Ice And Fire|https://anapioficeandfire.com/api/characters/583
+Bob's Burgers|https://bobsburgers-api.herokuapp.com/characters/1
+Breaking Bad Quotes|https://api.breakingbadquotes.xyz/v1/quotes
+Game of Thrones Quotes|https://api.gameofthronesquotes.xyz/v1/random
+Lucifer Quotes|https://lucifer-quotes.vercel.app/api/quotes
+Owen Wilson Wow|https://owen-wilson-wow-api.onrender.com/wows/random
+Ron Swanson Quotes|https://ron-swanson-quotes.herokuapp.com/v2/quotes
+South Park Quotes|https://southparkquotes.onrender.com/v1/quotes
+STAPI|https://stapi.co/api/v1/rest/character?uid=CHMA0000215045
+Stranger Things Quotes|https://strangerthingsquotes.vercel.app/api/quotes
+SWAPI|https://swapi.info/api/people/1
+Star Wars Images|https://akabab.github.io/starwars-api/api/id/1.json
+ThronesApi|https://thronesapi.com/api/v2/Characters/1
+TVMaze|https://api.tvmaze.com/search/shows?q=gomorra
+Final Space|https://finalspaceapi.com/api/v0/character/1
+7Timer!|https://www.7timer.info/bin/api.pl?lon=12.5&lat=41.9&product=civil&output=json
+AviationWeather|https://aviationweather.gov/api/data/metar?ids=LIRF&format=json
+DWD API|https://dwd.api.proxy.bund.dev/v30/stationOverviewExtended?stationIds=10865
+Hong Kong Obervatory|https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=rhrread&lang=en
+IPMA|https://api.ipma.pt/open-data/forecast/meteorology/cities/daily/1110600.json
+Meteorologisk Institutt|https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=41.9&lon=12.5
+NASA POWER|https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=T2M&community=RE&longitude=12.5&latitude=41.9&format=JSON
+NOAA CO-OPS|https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?date=latest&station=8454000&product=water_temperature&units=metric&time_zone=gmt&format=json
+openSenseMap|https://api.opensensemap.org/stats
+RainViewer|https://api.rainviewer.com/public/weather-maps.json
+US Weather|https://api.weather.gov/points/38.8894,-77.0352
+Weather Hacks|https://weather.tsukumijima.net/api/forecast/city/400040
+weather-api|https://goweather.herokuapp.com/weather/Rome
+wttr.in|https://wttr.in/Roma?format=j1
+AQICN|https://api.waqi.info/feed/shanghai/?token=demo
+Wayback|https://archive.org/wayback/available?url=example.com
+OpenSanctions|https://data.opensanctions.org/datasets/latest/index.json
+Open Collective|https://opencollective.com/webpack.json
+Zippopotam.us|https://api.zippopotam.us/it/10015

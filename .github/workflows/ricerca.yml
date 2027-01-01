@@ -1,0 +1,19 @@
+name: Ricerca esempi
+on:
+  push:
+    branches: [ricerca-esempi]
+    paths: ["ricerca/cerca.py", "ricerca/candidati.txt", ".github/workflows/ricerca.yml"]
+permissions:
+  contents: write
+jobs:
+  cerca:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: ricerca-esempi}
+      - run: python3 ricerca/cerca.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ricerca/trovati.json && git commit -m "Esempi trovati" && git push
