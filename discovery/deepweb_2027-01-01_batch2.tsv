@@ -1,0 +1,18 @@
+name	category	kind	official_documentation	endpoint	method	access	evidence	notes
+UK Historic Hansard	28	api	https://api.parliament.uk/historic-hansard/api	https://api.parliament.uk/historic-hansard/sittings/2002/apr/16.js	GET	no_key_observed	response_observed	JSON di una seduta osservato tramite ricerca; non copiare il testo dei dibattiti.
+Finna	7	api	https://www.kiwi.fi/spaces/Finna/pages/53839699/Finna%2BAPI%2BTerms%2Bof%2BUse	https://api.finna.fi/v1/search?lookfor=history&limit=1	GET	no_key_documented	documentation	Metadati CC0, risorse collegate con proprie licenze; nessuna chiave richiesta.
+StatBank Denmark	28	api	https://www.dst.dk/en/Statistik/hjaelp-til-statistikbanken/api	https://api.statbank.dk/v1/subjects?lang=en	GET	no_key_documented	documentation	Dati CC BY 4.0, riferimento alla fonte obbligatorio.
+Statistics Finland PX-Web	28	api	https://stat.fi/en/services/statistical-data-services/open-data-and-interfaces	https://pxdata.stat.fi/pxweb/api/v1/en/StatFin/	GET	no_key_documented	documentation	Accesso pubblico e gratuito documentato, CC BY 4.0.
+Malaysia Open Data Catalogue	28	api	https://developer.data.gov.my/static-api/data-catalogue.en	https://api.data.gov.my/data-catalogue?id=fuelprice&limit=1	GET	no_key_documented	documentation	Nessun token secondo https://developer.data.gov.my/quickstart; limiti di richiesta.
+Hong Kong Monetary Authority Open API	23	api	https://apidocs.hkma.gov.hk/documentation/		UNKNOWN	no_key_documented	documentation	Nessuna registrazione e nessun costo secondo https://apidocs.hkma.gov.hk/abouthkmasapi/.
+Brazil Federal Senate Open Data	28	api	https://legis.senado.leg.br/dadosabertos/api-docs/swagger-ui/index.html		UNKNOWN	no_key_documented	documentation	API legislativa pubblica senza autenticazione.
+EU Publications Office CELLAR	34	api	https://op.europa.eu/en/web/cellar/cellar-data/metadata/knowledge-graph	https://publications.europa.eu/webapi/rdf/sparql	GET	no_key_documented	documentation	Interfaccia SPARQL pubblica; licenze dei documenti da verificare.
+National Library of Norway	7	api	https://api.nb.no/	https://api.nb.no/catalog/v1/items	GET	unknown	documentation	Catalogo e contenuti digitalizzati; accesso e diritti da verificare.
+National Diet Library Japan	7	api	https://ndlsearch.ndl.go.jp/en/help/api		UNKNOWN	conditional	documentation	Richiesta preventiva in alcuni casi, in particolare uso commerciale.
+National Library Statistics South Korea	28	api	https://www.mcst.go.kr/libsta/board/statapi		UNKNOWN	unknown	documentation	Statistiche per tipologia di biblioteca; verificare modalità di accesso.
+National Library of Korea	7	api	https://www.nl.go.kr/NL/contents/N31101010000.do		UNKNOWN	api_key_documented	documentation	Chiave necessaria.
+Chile Congress Linked Open Data	28	api	https://datos.bcn.cl/es/endpoint-sparql/index_html		UNKNOWN	unknown	documentation	Grafi RDF della biblioteca congressuale.
+Mexico INEGI Indicator Bank	28	api	https://en.www.inegi.org.mx/servicios/api_indicadores.html		UNKNOWN	api_key_documented	documentation	Token necessario, condizioni da verificare; distinta dal portale generale INEGI.
+US National Archives Catalog	7	api	https://www.archives.gov/research/catalog/help/api		UNKNOWN	unknown	documentation	Archivio nazionale, metadati e record digitali; verificare registrazione.
+EEA Air Quality Download	21	api	https://www.eea.europa.eu/en/datahub/datahubitem-view/778ef9f5-6293-4846-badd-56a29c70880d		UNKNOWN	unknown	documentation	Misure europee di qualità dell'aria in Parquet; evitare grandi download.
+Copernicus Climate Data Store	21	api	https://climate.copernicus.eu/climate-data-store		UNKNOWN	conditional	documentation	Dati dichiarati gratuiti, verificare account e condizioni specifiche dei dataset.
