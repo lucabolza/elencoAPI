@@ -1,3 +1,4 @@
+import {playground} from "./playground.mjs";
 import catalog from "./generated-catalog.mjs";
 import index from "./generated-index.mjs";
 import {handler,warmSearch} from "./worker.mjs";
@@ -6,6 +7,7 @@ const serve=handler(async name=>name==="catalog"?catalog:index);
 const origin="https://lucabolza.github.io/elencoAPI/";
 export default {async fetch(request){
   const u=new URL(request.url);
+  if(u.pathname==="/playground" && request.method==="GET")return playground();
   const response=await serve(request);
   if(response)return response;
   if(u.pathname==="/")return Response.redirect(origin,302);

@@ -20,6 +20,7 @@ site = Path(sys.argv[1] if len(sys.argv)>1 else "_sito").resolve()
 subprocess.run([sys.executable,str(ROOT/"prepare.py"),str(site)],check=True)
 modules = {
     "preview.mjs": (ROOT/"preview.mjs").read_bytes(),
+    "playground.mjs": (ROOT/"playground.mjs").read_bytes(),
     "worker.mjs": (ROOT/"worker.mjs").read_text().replace('"../motore.js"','"./motore.mjs"').encode(),
     "motore.mjs": (ROOT.parent/"motore.js").read_text().replace("if (typeof module != 'undefined') module.exports = creaMotore;","export default creaMotore;").encode(),
     **{f"generated-{name}.mjs": (ROOT/f"generated-{name}.mjs").read_bytes() for name in ("catalog","index")},

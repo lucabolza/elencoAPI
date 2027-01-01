@@ -1,3 +1,7 @@
 category	name	documentation	data_license	source	reviewed	notes
 48	OurAirports — airport datasets	https://ourairports.com/data/	Public domain	https://ourairports.com/about.html	2027-01-02	Provider declares downloadable airport data public domain; no guarantee of accuracy.
 29	FoodData Central	https://fdc.nal.usda.gov/	CC0-1.0	https://fdc.nal.usda.gov/api-guide/	2027-01-02	USDA declares underlying FoodData Central data CC0; API authentication and terms remain separate.
+51	TVMaze	http://www.tvmaze.com/api	CC BY-SA	https://www.tvmaze.com/api	2027-01-02	Public API: attribution and share-alike required; premium terms differ.
+34	Wikidata	https://www.wikidata.org/w/api.php?action=help	CC0-1.0	https://www.wikidata.org/wiki/Wikidata:Licensing	2027-01-02	Only structured data; text in other namespaces is CC BY-SA 4.0.
+27	OpenStreetMap	http://wiki.openstreetmap.org/wiki/API	ODbL-1.0	https://www.openstreetmap.org/copyright	2027-01-02	OSM data requires attribution and applicable share-alike; API usage policy separate.
+27	Nominatim	https://nominatim.org/release-docs/latest/api/Overview/	ODbL-1.0	https://www.openstreetmap.org/copyright	2027-01-02	Underlying OSM data; public Nominatim instance has separate restrictive usage policy.
