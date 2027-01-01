@@ -4189,5 +4189,8 @@
 [34, "Metaculus", "https://www.metaculus.com/api/", "Cosa prevedono migliaia di persone sul futuro", "No", "", 2, "https://www.metaculus.com/api2/questions/?limit=1", "What thousands of people predict about the future", ""],
 [29, "Nextstrain", "https://docs.nextstrain.org/", "L'albero genealogico dei virus mentre mutano", "No", "", 2, "https://nextstrain.org/charon/getAvailable", "The family tree of viruses as they mutate", ""],
 [46, "Glottolog", "https://glottolog.org/", "Le lingue del mondo e le loro famiglie, anche estinte", "No", "", 2, "https://glottolog.org/resource/languoid/id/stan1293.json", "The world's languages and their families, extinct ones too", ""],
-[46, "WALS", "https://wals.info/", "In quante lingue il verbo viene prima del soggetto, e dove", "No", "", 2, "https://wals.info/feature/81A.geojson", "How many languages put the verb before the subject, and where", ""]
+[46, "WALS", "https://wals.info/", "In quante lingue il verbo viene prima del soggetto, e dove", "No", "", 2, "https://wals.info/feature/81A.geojson", "How many languages put the verb before the subject, and where", ""],
+[21, "EMODnet Bathymetry", "https://rest.emodnet-bathymetry.eu/", "Profondità e topografia dei fondali europei tramite coordinate geografiche. Condizioni di riuso da verificare.", "No", "", 0, "", "European seabed depth and topography queried by geographic coordinates. Check reuse terms.", ""],
+[40, "Reactome Content Service", "https://reactome.org/dev/content-service/", "Percorsi e processi biologici, proteine e interazioni molecolari.", "No", "", 0, "https://reactome.org/ContentService/data/database/version", "Biological pathways, proteins and molecular interactions.", ""],
+[14, "Debian Sources", "https://sources.debian.org/doc/api/", "Ricerca di pacchetti sorgente Debian, versioni e file tramite API JSON.", "No", "", 0, "https://sources.debian.org/api/ping/", "Search Debian source packages, versions and files via JSON API.", ""]
 ]
