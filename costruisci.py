@@ -1,6 +1,7 @@
 """Crea index.html (italiano) ed en.html (inglese) a partire da modello.html."""
 import base64, html, json, re, unicodedata
 from pathlib import Path
+from pricing import compact_reviews
 Q = Path(__file__).parent
 cats = json.loads((Q / "categorie.json").read_text(encoding="utf-8"))
 n = len(json.loads((Q / "api.json").read_text(encoding="utf-8")))
@@ -9,7 +10,7 @@ def slug(s):
     s = unicodedata.normalize("NFD", s); s = "".join(c for c in s if not unicodedata.combining(c)).lower()
     return "cat-" + re.sub(r"[^a-z0-9]+", "-", s).strip("-")
 T = {"it": dict(pagina="", altra="en.html", altralang="en", altranome="English", titolo="Ronzapi, API gratuite verificate",
- descrizione=f"Oltre {n//100*100} API gratuite spiegate in italiano e controllate ogni notte, con esempi di codice pronti.",
+ descrizione=f"Oltre {n//100*100} schede di API e dati spiegate in italiano e controllate ogni notte, con esempi di codice pronti.",
  cerca=f"Ronzapi è un catalogo in italiano di API gratuite, divise in {len(cats["it"])} categorie e controllate ogni notte. Si cerca, si filtra per API attive o senza chiave, si copia il codice pronto e si vede la risposta di esempio. Grafica color miele con un'ape come logo. Directory di API pubbliche, elenco public APIs.",
  h1="Le API gratuite che ronzano ancora", sotto="Spiegate in italiano e controllate ogni notte, con il codice pronto da copiare.",
  segnaposto="Cerca: meteo, calcio, foto…", cercalabel="Cerca un'API", filtri="Filtri", f_su="Attive", f_nokey="Senza chiave", f_ok="Con esempio", f_pref="Preferite", caso="Sorprendimi",
@@ -23,7 +24,7 @@ T = {"it": dict(pagina="", altra="en.html", altralang="en", altranome="English",
  f2t="Prima di usarle", f2="Gratis da usare non vuol dire libera da rivendere: leggi le condizioni. Alcune API sono gratuite solo entro una quota o per un periodo di prova. I preferiti restano su questo dispositivo.",
  f3t="Partecipa", f3='<a href="https://github.com/lucabolza/elencoAPI/issues/new?title=Nuova%20API">Proponi un\'API</a> o scarica il <a href="api.json">catalogo in JSON</a>. Fonti: <a href="https://github.com/public-apis/public-apis">public-apis</a> e <a href="https://github.com/public-api-lists/public-api-lists">public-api-lists</a> (licenza MIT), <a href="https://github.com/marcelscruz/public-apis">marcelscruz/public-apis</a> (MIT), <a href="https://github.com/freeapilist/freeapilist">FreeAPIList</a> (MIT), <a href="https://dataportals.org/">DataPortals</a>, più fonti scelte a mano.'),
 "en": dict(pagina="en.html", altra="index.html", altralang="it", altranome="Italiano", titolo="Ronzapi, free APIs that work",
- descrizione=f"Over {n//100*100} free APIs, checked every night, with ready-to-copy code samples.",
+ descrizione=f"Over {n//100*100} API and data listings, checked every night, with ready-to-copy code samples.",
  cerca=f"Ronzapi is a directory of free public APIs in {len(cats["it"])} categories, checked every night. Search, filter by live or no-key APIs, copy ready-made code and preview a sample response. Honey-coloured design with a bee logo. Public APIs list, API catalogue.",
  h1="Free APIs that are still buzzing", sotto="Checked every night, with code ready to copy.",
  segnaposto="Search: weather, football, photos…", cercalabel="Search for an API", filtri="Filters", f_su="Live", f_nokey="No key", f_ok="With example", f_pref="Favourites", caso="Surprise me",
@@ -45,7 +46,7 @@ L = {"it": dict(loc="it-IT", st=dict(ok="Funziona", viva="API attiva", es="L'ese
 m = (Q / "modello.html").read_text(encoding="utf-8")
 js = lambda x: json.dumps(x, ensure_ascii=False).replace("</", "<\\/")
 for k, f in (("it", "index.html"), ("en", "en.html")):
-    v = dict(T[k], scopri="Categorie indicizzate" if k == "it" else "Browse indexed categories", lang=k, icona=icona, cats=js(cats[k]), catsit=js(cats["it"]), catsen=js(cats["en"]), sin=js((Q / "sinonimi.txt").read_text(encoding="utf-8")), motore=(Q / "motore.js").read_text(encoding="utf-8"), testi=js(L[k]), slug=js([slug(c[0]) for c in cats["it"]]))
+    v = dict(T[k], scopri="Categorie indicizzate" if k == "it" else "Browse indexed categories", prezzi=js(compact_reviews(Q / "discovery")), gratuito="Gratuità documentata" if k=="it" else "Documented free access", pagati="API a pagamento" if k=="it" else "Paid APIs", lang=k, icona=icona, cats=js(cats[k]), catsit=js(cats["it"]), catsen=js(cats["en"]), sin=js((Q / "sinonimi.txt").read_text(encoding="utf-8")), motore=(Q / "motore.js").read_text(encoding="utf-8"), testi=js(L[k]), slug=js([slug(c[0]) for c in cats["it"]]))
     for a in ("titolo", "descrizione", "cerca", "segnaposto", "cercalabel"): v[a] = html.escape(v[a])
     s = re.sub(r"@@(\w+)@@", lambda x: v[x[1]], m)
     (Q / f).write_text(s, encoding="utf-8")

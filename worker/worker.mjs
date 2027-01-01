@@ -20,6 +20,8 @@ function bounded(v, name, fallback, max) {
 export function search(index, args={}) {
   if (!plain(args)) throw new InputError("Invalid arguments");
   const q = norm(text(args.q ?? "", "q")), category = norm(text(args.category ?? "", "category"));
+  const price = text(args.pricing ?? "", "pricing", 30);
+  if (price && !["unknown","free_access","free_tier","noncommercial"].includes(price)) throw new InputError("Invalid pricing");
   const auth = text(args.auth ?? "", "auth", 30), kind = text(args.kind ?? "", "kind", 10), state = text(args.state ?? "", "state", 30);
   if (auth && !["none","api_key","oauth","unknown"].includes(auth)) throw new InputError("Invalid auth");
   if (kind && !["api","mcp"].includes(kind)) throw new InputError("Invalid kind");
@@ -30,7 +32,7 @@ export function search(index, args={}) {
   const tokens = q.split(/\s+/).filter(Boolean).slice(0,12);
   const found = [];
   for (const r of index.items) {
-    if ((auth && r.auth!==auth) || (kind && r.kind!==kind) || (state && r.state!==state)) continue;
+    if ((price && (r.pricing ?? "unknown")!==price) || (auth && r.auth!==auth) || (kind && r.kind!==kind) || (state && r.state!==state)) continue;
     const cats = r._c ?? norm(r.category.it+" "+r.category.en);
     if (category && !cats.includes(category)) continue;
     const name=r._n ?? norm(r.name), desc=r._d ?? norm(r.description.it+" "+r.description.en);
@@ -43,7 +45,7 @@ export function search(index, args={}) {
   found.sort((a,b)=>b[0]-a[0]);
   return {snapshot:index.snapshot,total:found.length,offset,limit,items:found.slice(offset,offset+limit).map(x=>{const {_n,_d,_c,...entry}=x[1];return entry;}),notice:"Reported access and recorded checks are not a guarantee of free usage, licensing or security. No provider data is returned."};
 }
-const properties={q:{type:"string",maxLength:200},category:{type:"string",maxLength:200},auth:{enum:["none","api_key","oauth","unknown"]},kind:{enum:["api","mcp"]},state:{enum:["ok","unreachable","authentication_required","limited","unknown"]},limit:{type:"integer",minimum:1,maximum:50},offset:{type:"integer",minimum:0,maximum:10000}};
+const properties={q:{type:"string",maxLength:200},category:{type:"string",maxLength:200},auth:{enum:["none","api_key","oauth","unknown"]},kind:{enum:["api","mcp"]},pricing:{enum:["unknown","free_access","free_tier","noncommercial"]},state:{enum:["ok","unreachable","authentication_required","limited","unknown"]},limit:{type:"integer",minimum:1,maximum:50},offset:{type:"integer",minimum:0,maximum:10000}};
 const readOnly={readOnlyHint:true,destructiveHint:false,idempotentHint:true,openWorldHint:false};
 const schema=(p,required=[])=>({type:"object",properties:p,required,additionalProperties:false});
 const tools=[
@@ -51,7 +53,7 @@ const tools=[
   {name:"get_api_details",description:"Get reported access, documentation, and recorded check status by catalogue ID.",inputSchema:schema({id:{type:"string",maxLength:100}},["id"]),annotations:readOnly},
   {name:"find_free_apis",description:"Find entries reported to require no API key. Pricing and provider terms are not verified.",inputSchema:schema({q:properties.q,category:properties.category,limit:properties.limit,offset:properties.offset}),annotations:readOnly},
   {name:"check_api_status",description:"Return recorded check, without making any network request to the provider.",inputSchema:schema({id:{type:"string",maxLength:100}},["id"]),annotations:readOnly},
-  {name:"search_mcp_servers",description:"Search the curated MCP catalogue (not the whole worldwide archive). Handshake is not a security review.",inputSchema:schema({q:properties.q,limit:properties.limit,offset:properties.offset}),annotations:readOnly}
+  {name:"search_mcp_servers",description:"Search the curated MCP catalogue (not the whole worldwide archive). Handshake is not a security review.",inputSchema:schema({q:properties.q,pricing:properties.pricing,limit:properties.limit,offset:properties.offset}),annotations:readOnly}
 ];
 async function lookup(load,id) {
   const clean=text(id,"id",100);

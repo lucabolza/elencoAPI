@@ -1,0 +1,17 @@
+name	category	kind	official_documentation	endpoint	method	access	evidence	notes
+Urban Institute Education Data Portal	18	api	https://educationdata.urban.org/documentation/		GET	public_documentation	documentation	Statistiche aggregate di scuole e università USA, API JSON pubblica. Licenza ODC Attribution 1.0; rispettare le condizioni.
+GEOFON FDSN Event	16	api	https://geofon.gfz.de/waveform/webservices/fdsnws.php		GET	public_documentation	documentation	Catalogo di eventi sismici del GFZ tramite FDSN, QuakeML e testo; consultare condizioni dei singoli dati.
+NASA FIRMS Fire Data	16	api	https://firms.modaps.eosdis.nasa.gov/api/area		GET	api_key_free_tier	documentation	Dati satellitari su anomalie termiche e incendi. MAP_KEY gratuita richiesta; limiti di servizio documentati.
+GitHub Actions Workflow Runs	11	api	https://docs.github.com/en/rest/actions/workflow-runs		GET	no_key_documented	documentation	Metadati dei workflow e delle esecuzioni GitHub Actions. Letture pubbliche selezionate senza autenticazione; operazioni private richiedono autorizzazione.
+WeatherAPI.com	52	api	https://www.weatherapi.com/docs/		GET	api_key_free_tier	documentation	Meteo mondiale, qualità dell'aria e previsioni con chiave; piano gratuito dichiarato di 100.000 chiamate/mese, funzionalità limitate.
+Microsoft Learn MCP	53	mcp	https://learn.microsoft.com/en-us/training/support/mcp	https://learn.microsoft.com/api/mcp	POST	no_key_documented	documentation	Server MCP Microsoft per interrogare documentazione tecnica pubblica; servizio dichiarato gratuito senza autenticazione. Verificare condizioni e strumenti prima del collegamento.
+Paris cultural events	22	existing_platform	https://opendata.paris.fr/explore/assets/que-faire-a-paris-/api/		GET	public_documentation	documentation	Dataset del portale Parisdata già catalogato; non duplicare il servizio.
+GLEIF LEI	23	already_catalogued	https://www.gleif.org/en/about/open-data		GET	public_documentation	documentation	Identificativi di persone giuridiche; già presente.
+US OFAC SLS	25	dataset	https://ofac.treasury.gov/sanctions-list-service/		download	public_documentation	documentation	Liste pubbliche sanzioni; non un'API di verifica frodi accertata; non copiare dati personali.
+WIPO PATENTSCOPE	36	candidate	https://www.wipo.int/en/web/patentscope/data/index		POST	conditional	documentation	Servizio programmatico limitato/condizionale; non attivare.
+DHL Unified Tracking	47	candidate	https://developer.dhl.com/api-reference/shipment-tracking		GET	registration_required	documentation	Chiave e condizioni di accesso; gratuità non accertata.
+GitLab Releases	11	already_catalogued	https://docs.gitlab.com/api/releases/		GET	conditional	documentation	GitLab API già presente; non duplicare.
+MET Norway	52	already_catalogued	https://docs.api.met.no/doc/FAQ.html		GET	no_key_documented	documentation	Già presente. Attribuzione e User-Agent richiesti.
+UK public sector API catalogue	28	registry	https://www.api.gov.uk/			public_documentation	documentation	Registro; non contare come API individuale.
+Edamam nutrition	24	candidate	https://developer.edamam.com/edamam-nutrition-api		GET	paid_api_access	documentation	Piano prepagato con prova di 10 giorni; scheda originale archiviata separatamente.
+Edamam recipes	24	candidate	https://developer.edamam.com/edamam-recipe-api		GET	paid_api_access	documentation	Piano prepagato con prova di 10 giorni; scheda originale archiviata separatamente.

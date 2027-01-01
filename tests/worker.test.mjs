@@ -47,3 +47,14 @@ test("MCP protocol errors and origin",async()=>{
  const n=await call(new Request("https://ronzapi.example/mcp",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({jsonrpc:"2.0",method:"notifications/initialized"})}));assert.equal(n.status,202);
  const large=await call(rpcRequest("ping",{a:"x".repeat(17000)}));assert.equal(large.status,413);
 });
+
+test("documented pricing search and MCP",async()=>{
+ const matches=search(index,{pricing:"free_tier"});
+ assert.ok(matches.total>=2);
+ assert.ok(matches.items.every(x=>x.pricing==="free_tier"));
+ assert.throws(()=>search(index,{pricing:"unverified-word"}));
+ const rest=await (await call(new Request("https://ronzapi.example/api/v1/search?pricing=noncommercial"))).json();
+ assert.ok(rest.total>0);assert.ok(rest.items.every(x=>x.pricing==="noncommercial"));
+ const res=await rpc({jsonrpc:"2.0",id:2,method:"tools/call",params:{name:"search_apis",arguments:{pricing:"free_tier"}}},load);
+ assert.ok(res.result.structuredContent.items.every(x=>x.pricing==="free_tier"));
+});
