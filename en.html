@@ -34,7 +34,7 @@ nav.schede{display:flex;gap:2px 4px;flex-wrap:wrap;margin-inline:-4px;margin-top
 <h1>Find the APIs you need</h1><p>Checked every night, with code ready to copy.</p>
 <nav class="schede" aria-label="Sections"><a href="#tutte" id="t-api" aria-current="page">Catalogue</a><a href="#cat-server-per-assistenti-ia" id="t-mcp">For AI</a><a href="#archivio" id="t-ar">Archive</a><a href="#dark-web" id="t-dw">Dark web</a></nav>
 <input id="q" type="search" placeholder="Search: weather, football, photos…" aria-label="Search for an API" autocomplete="off">
-<div class="f" role="group" aria-label="Filters"><button id="f-su" aria-pressed="false">Live</button><button id="f-nokey" aria-pressed="false">No key</button><button id="f-ok" aria-pressed="false">With example</button><button id="f-rare" aria-pressed="false">Rare finds</button><button id="f-pref" aria-pressed="false">Favourites</button><select id="f-price" aria-label="All pricing"><option value="all">All pricing</option><option value="reviewed">Documented free access</option><option value="free_access">Free access</option><option value="free_tier">Free tier</option><option value="noncommercial">Free non-commercial</option><option value="development_only">Free development only</option></select><button id="caso">Surprise me</button></div>
+<button id="mobile-filters" type="button" aria-expanded="false" aria-controls="filters-panel"></button><div id="filters-panel" class="f" role="group" aria-label="Filters"><button id="f-su" aria-pressed="false">Live</button><button id="f-nokey" aria-pressed="false">No key</button><button id="f-ok" aria-pressed="false">With example</button><button id="f-rare" aria-pressed="false">Rare finds</button><button id="f-pref" aria-pressed="false">Favourites</button><select id="f-price" aria-label="All pricing"><option value="all">All pricing</option><option value="reviewed">Documented free access</option><option value="free_access">Free access</option><option value="free_tier">Free tier</option><option value="noncommercial">Free non-commercial</option><option value="development_only">Free development only</option></select><button id="caso">Surprise me</button></div>
 </div></header>
 <style>
 main{padding-block:24px 48px}
@@ -68,12 +68,68 @@ pre{margin:0;padding:14px;border-radius:12px;background:#241a06;color:#fff3d2;ov
 .piu{width:100%;min-height:52px;margin-top:16px;border:0;border-radius:26px;background:var(--ink);color:var(--bg);font-weight:700}
 footer{background:#241a06;color:#fff3d2;padding-block:32px 44px;font-size:15px}footer .in{display:grid;gap:12px 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}footer strong{display:block;font:600 18px/1.3 Fredoka,system-ui,sans-serif;color:var(--miele)}footer p{max-width:60ch}
 #cmp{margin:12px 0;padding:16px;border:2px solid var(--line);border-radius:16px;background:var(--card)}#cmp h2{margin:0 0 8px}#cmp .scroll{overflow:auto}#cmp table{width:100%;border-collapse:collapse;min-width:420px}#cmp th,#cmp td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}#cmp button{min-height:44px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:4px 12px;color:var(--ink)}#cmp [data-remove]{display:block;margin-top:8px}.a button[aria-pressed=true]{background:var(--miele);color:#241a06}
+/* Mobile: preserve every action while avoiding off-screen filters and cards. */
+#mobile-filters,#compare-dock{display:none}
+#cmp .scroll{overscroll-behavior-inline:contain;scrollbar-width:thin}
+#cmp th:first-child{position:sticky;left:0;background:var(--card);z-index:1}
+#cmp th:not(:first-child),#cmp td:not(:first-child){min-width:132px;overflow-wrap:anywhere}
+#cmp [data-remove]{display:block;margin-top:8px}
+.a button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+@media(max-width:700px){
+  .in{padding-inline:16px}
+  header{padding-block:12px 16px}
+  header .in{display:flex;flex-direction:column}
+  .top{order:0}.top img{width:42px;height:42px}.top b{font-size:24px}
+  .top a{min-height:44px;padding-inline:13px}
+  header h1{order:1;font-size:clamp(28px,7.6vw,36px);margin-top:16px;max-width:18ch}
+  header p{order:2;font-size:15px;margin-top:6px;max-width:36ch;line-height:1.35}
+  #q{order:3;min-height:50px;margin-top:14px;padding-inline:14px;font-size:16px;border-width:2px}
+  nav.schede{order:4;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:9px 0 0}
+  nav.schede a{justify-content:center;text-align:center;padding:5px 3px;line-height:1.15;font-size:13px;overflow-wrap:anywhere}
+  #mobile-filters{display:flex;order:5;align-items:center;justify-content:space-between;margin-top:8px;min-height:44px;padding:8px 14px;border:2px solid #241a06;border-radius:12px;background:#ffe083;color:#241a06;font-weight:700}
+  #mobile-filters::after{content:'+';font-size:21px;line-height:1}
+  #mobile-filters[aria-expanded=true]::after{content:'−'}
+  #filters-panel{order:6;display:grid;grid-template-columns:1fr 1fr;gap:7px;overflow:visible;margin:8px 0 0;padding:0}
+  #filters-panel:not(.open){display:none}
+  #filters-panel>*{min-width:0;white-space:normal;padding:6px 9px!important;line-height:1.15;font-size:14px}
+  #filters-panel select{grid-column:1/-1;width:100%}
+  main{padding-block:14px 32px}
+  #num{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:12px;font-size:12px;line-height:1.25}
+  #num span{padding:9px 7px;background:var(--card);border:1px solid var(--line);border-radius:11px}
+  #num b{display:block;font-size:21px;margin:0 0 3px}
+  #prova{gap:6px;margin-bottom:13px}#prova span{flex-basis:100%}#prova button{font-size:13px;padding:4px 10px;min-height:44px}
+  #ra{padding:14px 12px;margin-bottom:13px;border-radius:16px}#ra h2{font-size:25px}#ra p{font-size:14px}
+  #ral{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}#ral button{padding:10px;font-size:13px;line-height:1.35;overflow-wrap:anywhere}
+  #cats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  #cats a{grid-template-columns:34px minmax(0,1fr);gap:3px 7px;padding:10px 8px;border-radius:13px}
+  #cats b{width:34px;height:39px;font-size:14px;grid-row:1}
+  #cats strong{font-size:15px;align-self:center;overflow-wrap:anywhere}
+  #cats span{grid-column:1/-1;font-size:12px;line-height:1.35}
+  #sc{margin-bottom:12px}
+  #l>li,ul.l>li{padding:12px;border-radius:14px}#l h3{font-size:20px}
+  .m{font-size:13px;gap:4px 8px}
+  .a{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .a>*{justify-content:center;text-align:center;padding:6px 8px;line-height:1.2;font-size:13px;overflow-wrap:anywhere}
+  .x .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.x .g button{padding:5px;font-size:12px}
+  pre{font-size:12px;max-width:100%;padding:10px}
+  #cmp{padding:12px;scroll-margin-top:12px}
+  #cmp table{min-width:0;width:max-content;max-width:none}
+  #cmp th:first-child{min-width:105px;max-width:105px;overflow-wrap:anywhere}
+  #cmp td,#cmp th{font-size:13px;padding:7px}
+  #cmp h2{font-size:25px}#cmp p{font-size:13px}#cmp .scroll{margin:8px -2px;border:1px solid var(--line);border-radius:8px}
+  #compare-dock:not([hidden]){display:flex;position:fixed;z-index:5;bottom:0;left:0;right:0;gap:8px;padding:8px 16px calc(8px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line);box-shadow:0 -4px 20px #0002}
+  #compare-dock button{min-height:48px;border:1px solid var(--line);border-radius:12px;font-weight:700;background:var(--card);padding:4px 12px}
+  #compare-jump{flex:1;background:var(--miele)!important;color:#241a06}
+  body:has(#compare-dock:not([hidden])){padding-bottom:calc(65px + env(safe-area-inset-bottom))}
+  footer{padding-block:22px;font-size:14px}footer p{overflow-wrap:anywhere}
+}
+@media(max-width:350px){#cats{grid-template-columns:1fr}#ral{grid-template-columns:1fr}#num b{font-size:19px}}
 </style>
 <main class="in"><p id="w" role="status">Loading the catalogue…</p><div id="num"></div>
 <div id="prova" hidden><span>Try typing:</span><button>trains no key</button><button>cat photos</button><button>weather in Rome</button></div>
 <section id="ra" hidden><h2>Rare finds</h2><p>Real, free APIs you would not expect.</p><div id="ral"></div><button id="raa">See all</button><button id="rac">Four more</button></section>
 <details id="sc" hidden><summary>Choose categories <span id="scn"></span></summary><div class="scelte" role="group" aria-label="Categories"></div><button id="scx">Clear all</button></details>
-<section id="cmp" hidden aria-live="polite"></section>
+<section id="cmp" hidden aria-live="polite"></section><div id="compare-dock" hidden><button type="button" id="compare-jump"></button><button type="button" id="compare-reset"></button></div>
 <nav id="cats" aria-label="Categories"></nav>
 <section id="r" hidden><a id="back" href="#inizio">← All categories</a><h2 id="h"></h2><p id="d"></p>
 <div id="capito"></div>
@@ -226,14 +282,27 @@ const id=r=>r[1]+'|'+r[2],S0=u=>u&&V[u]?V[u][0]:'',EST=r=>r[0]==0&&[r[7],r[9],r[
 const F={'f-su':r=>['ok','viva','sito','chiave'].includes(st(r)),'f-nokey':r=>r[4]=='No','f-ok':r=>r[7]&&st(r)=='ok','f-rare':r=>r[6]==2,'f-pref':r=>pref.has(id(r))},on=new Set();
 let M=null,VT={},TOR=null;
 const compared=new Set();
+const mobileFilters=$('mobile-filters'),filterPanel=$('filters-panel');
+function refreshFilterLabel(){
+ const count=on.size+($('f-price').value!=='all'?1:0);
+ mobileFilters.textContent=(EN?'Filters':'Filtri')+(count?' ('+count+')':'');
+}
+mobileFilters.addEventListener('click',()=>{const open=filterPanel.classList.toggle('open');mobileFilters.setAttribute('aria-expanded',open);});
+refreshFilterLabel();
+filterPanel.addEventListener('click',()=>queueMicrotask(refreshFilterLabel));
+filterPanel.addEventListener('change',()=>queueMicrotask(refreshFilterLabel));
+$('compare-jump').addEventListener('click',()=>{$('cmp').scrollIntoView({block:'start'});$('cmp').querySelector('h2')?.focus({preventScroll:true})});
+$('compare-reset').addEventListener('click',()=>{compared.clear();renderCompare();syncCompareButtons()});
+function syncCompareButtons(){document.querySelectorAll('#l [data-a="compare"]').forEach(b=>{const r=D[+b.closest('li').dataset.i],selected=compared.has(id(r));b.setAttribute('aria-pressed',selected);b.disabled=!selected&&compared.size>=4;});}
+
 const CMP={title:EN?"Compare APIs":"Confronta API",add:EN?"Compare":"Confronta",remove:EN?"Remove":"Rimuovi",clear:EN?"Clear comparison":"Svuota confronto",limit:EN?"Choose up to 4 APIs":"Scegli fino a 4 API",unknown:EN?"Not verified":"Non verificato",notice:EN?"Recorded metadata only. Free access does not imply commercial or redistribution rights.":"Metadati registrati: la gratuità non implica uso commerciale o diritto di redistribuzione."};
 function renderCompare(){
- const rows=D.filter(r=>compared.has(id(r)));$('cmp').hidden=!rows.length;
+ const rows=[...compared].map(k=>D.find(r=>id(r)===k)).filter(Boolean);$('cmp').hidden=!rows.length;$('compare-dock').hidden=!rows.length;$('compare-jump').textContent=CMP.title+' ('+rows.length+'/4)';$('compare-reset').textContent=EN?'Clear':'Svuota';
  if(!rows.length){$('cmp').textContent='';return}
  const fields=[[EN?'Access':'Accesso',r=>L.auth[r[4]]||CMP.unknown],[EN?'Price':'Prezzo',r=>priceText[price(r)?.pricing]||CMP.unknown],[EN?'Status':'Stato',r=>L.st[st(r)]||CMP.unknown],[EN?'Response time':'Tempo risposta',r=>st(r)==='ok'&&r[7]&&rec(r)[2]?fmt(rec(r)[2])+' ms':CMP.unknown],[EN?'Browser access':'Accesso browser',r=>r[5]?L.browser:CMP.unknown],[EN?'Provider licence':'Licenza fornitore',r=>CMP.unknown]];
- $('cmp').innerHTML='<h2>'+CMP.title+' ('+rows.length+'/4)</h2><p>'+CMP.limit+'</p><div class="scroll"><table><thead><tr><th scope="col">'+(EN?'Criterion':'Criterio')+'</th>'+rows.map(r=>'<th scope="col"><a href="'+safe(r[2])+'" target="_blank" rel="noopener">'+esc(r[1])+'</a><button type="button" data-remove="'+r.i+'">'+CMP.remove+'</button></th>').join('')+'</tr></thead><tbody>'+fields.map(([n,f])=>'<tr><th scope="row">'+esc(n)+'</th>'+rows.map(r=>'<td>'+esc(f(r))+'</td>').join('')+'</tr>').join('')+'</tbody></table></div><p>'+CMP.notice+'</p><button type="button" data-clear="1">'+CMP.clear+'</button>';
+ $('cmp').innerHTML='<h2 tabindex="-1">'+CMP.title+' ('+rows.length+'/4)</h2><p>'+CMP.limit+'</p><div class="scroll"><table><thead><tr><th scope="col">'+(EN?'Criterion':'Criterio')+'</th>'+rows.map(r=>'<th scope="col"><a href="'+safe(r[2])+'" target="_blank" rel="noopener">'+esc(r[1])+'</a><button type="button" data-remove="'+r.i+'">'+CMP.remove+'</button></th>').join('')+'</tr></thead><tbody>'+fields.map(([n,f])=>'<tr><th scope="row">'+esc(n)+'</th>'+rows.map(r=>'<td>'+esc(f(r))+'</td>').join('')+'</tr>').join('')+'</tbody></table></div><p>'+CMP.notice+'</p><button type="button" data-clear="1">'+CMP.clear+'</button>';
 }
-$('cmp').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.clear)compared.clear();else if(b.dataset.remove!==undefined)compared.delete(id(D[+b.dataset.remove]));renderCompare();draw()});
+$('cmp').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.clear)compared.clear();else if(b.dataset.remove!==undefined)compared.delete(id(D[+b.dataset.remove]));renderCompare();syncCompareButtons()});
 
 const MCP=53;
 let evid=null;const lum=t=>{const e=esc(t);return evid?e.replace(/[\p{L}\p{N}]+/gu,w=>evid.has(M.norma(w))?`<mark>${w}</mark>`:w):e};
@@ -251,7 +320,7 @@ async function apri(li,r,b){const g=li.querySelector('.x');if(g){g.remove();b.se
  const dis=()=>{d.innerHTML=`<div><div class="g">${Object.keys(ling).map(k=>`<button data-l="${k}" aria-pressed="${k==scelto}">${k}</button>`).join('')}</div><pre style="margin-top:8px">${esc(testo(r[7],scelto,e.f||'json'))}</pre><div class="a"><button data-c="1">${L.copia}</button></div></div>${e.t?`<div><h4 style="min-height:44px;display:flex;align-items:center">${L.risposta}</h4><pre style="margin-top:8px">${esc(e.t)}</pre></div>`:''}`};
  dis();d.addEventListener('click',async v=>{const k=v.target.dataset;if(k.l){scelto=k.l;try{localStorage.setItem('ronzapi-codice',scelto)}catch{}dis()}if(k.c){try{await navigator.clipboard.writeText(testo(r[7],scelto,e.f||'json'));v.target.textContent=L.copiato}catch{v.target.textContent=L.nocopia}}});li.append(d)}
 const INT={nokey:'f-nokey',su:'f-su',ok:'f-ok'};let no=new Set(),ult='';
-function draw(){const g=$('q').value.trim();if(g!=ult){no=new Set();ult=g}const e=g?M.cerca(g):null,q=e&&!e.vuota?g:'',att=new Set(on);
+function draw(){refreshFilterLabel();const g=$('q').value.trim();if(g!=ult){no=new Set();ult=g}const e=g?M.cerca(g):null,q=e&&!e.vuota?g:'',att=new Set(on);
  const int=e?e.intenti.filter(k=>!no.has(k)):[];int.forEach(k=>INT[k]&&att.add(INT[k]));
  const pc=$('f-price').value, priceMatch=r=>pc==='all'||(pc==='reviewed'?Boolean(priceText[price(r)?.pricing]):(price(r)?.pricing||'unknown')===pc);
  const base=D.filter(r=>priceMatch(r)&&[...att].every(k=>F[k](r))&&(!int.includes('cors')||r[5])),home=pc==='all'&&!g&&cat<0&&!on.has('f-pref')&&!on.has('f-rare')&&!tor&&!ar&&!scelte.size;
@@ -323,7 +392,7 @@ let att=0;$('q').addEventListener('input',()=>{clearTimeout(att);att=setTimeout(
 $('caso').addEventListener('click',()=>{let A=D.filter(r=>F['f-ok'](r)&&(cat<0||r[0]==cat));const Z=A.filter(r=>r[6]==2);if(Z.length>9)A=Z;if(!A.length)return;const r=A[Math.floor(Math.random()*A.length)];cat=-1;tor=ar=false;scelte.clear();$('q').value=r[1];lim=30;draw();$('r').scrollIntoView()});
 $('f-price').addEventListener('change',()=>{lim=30;if(D.length)draw()});
 for(const k in F)$(k).addEventListener('click',()=>{on.has(k)?on.delete(k):on.add(k);$(k).setAttribute('aria-pressed',on.has(k));lim=30;if(D.length)draw()});
-$('l').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const li=b.closest('li'),r=D[li.dataset.i];if(b.dataset.a=='compare'){if(compared.has(id(r)))compared.delete(id(r));else if(compared.size<4)compared.add(id(r));renderCompare();draw();return}if(b.dataset.a=='cod')return apri(li,r,b);if(b.dataset.a=='cmcp')return copia(r[9],b);if(b.dataset.a=='vota')return mostraVoto(li,b,r[1],r[2]);
+$('l').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const li=b.closest('li'),r=D[li.dataset.i];if(b.dataset.a=='compare'){if(compared.has(id(r)))compared.delete(id(r));else if(compared.size<4)compared.add(id(r));renderCompare();syncCompareButtons();return}if(b.dataset.a=='cod')return apri(li,r,b);if(b.dataset.a=='cmcp')return copia(r[9],b);if(b.dataset.a=='vota')return mostraVoto(li,b,r[1],r[2]);
  const k=id(r);pref.has(k)?pref.delete(k):pref.add(k);b.setAttribute('aria-pressed',pref.has(k));b.textContent=pref.has(k)?'♥':'♡';try{localStorage.setItem('ronzapi-preferite',JSON.stringify([...pref]))}catch{}});
 Promise.all([fetch('api.json').then(r=>{if(!r.ok)throw 0;return r.json()}),fetch('stato.json').then(r=>r.ok?r.json():{}).catch(()=>({})),fetch('voti.json').then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([j,v,vt])=>{VT=vt;
  D=j;V=v.url||{};D.forEach((r,i)=>{r.i=i});M=creaMotore(D,CI.map((c,i)=>({it:c[0],dit:c[1],en:CE[i][0],den:CE[i][1]})),SINONIMI);$('q').value=new URLSearchParams(location.search).get('q')||'';
