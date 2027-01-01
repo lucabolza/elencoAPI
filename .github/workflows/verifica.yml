@@ -25,6 +25,8 @@ jobs:
       pagine: ${{ steps.pagine.outputs.attive }}
     steps:
       - uses: actions/checkout@v4
+      - name: Test offline
+        run: python3 -m unittest discover -s tests -v
       - name: Crea le pagine
         run: python3 costruisci.py
       - name: Raccoglie le risposte di esempio mancanti
@@ -57,7 +59,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: _archivio
-          key: archivio-${{ hashFiles('archivio.py', 'pacchetti.txt', 'extra.tsv.gz') }}
+          key: archivio-${{ hashFiles('archivio.py', 'netguard.py', 'pacchetti.txt', 'extra.tsv.gz') }}
       - name: Crea l'archivio mondiale
         if: steps.archivio.outputs.cache-hit != 'true'
         run: |
@@ -73,7 +75,7 @@ jobs:
         run: |
           if gh api "repos/${{ github.repository }}/pages" >/dev/null 2>&1; then
             echo "attive=si" >> "$GITHUB_OUTPUT"
-            mkdir _sito && cp index.html en.html api.json stato.json esempi.json tor.json stato_tor.json voti.json logo.svg sitemap.xml _sito/ && cp -r _archivio _sito/archivio
+            mkdir _sito && cp index.html en.html api.json stato.json esempi.json tor.json stato_tor.json voti.json logo.svg sitemap.xml _sito/ && cp -r _archivio _sito/archivio && cp -r licenze _sito/licenze
           else
             echo "GitHub Pages non è attivo: salto la pubblicazione."
           fi
@@ -92,3 +94,4 @@ jobs:
     steps:
       - id: deploy
         uses: actions/deploy-pages@v4
+

@@ -2,6 +2,7 @@
 import json, os, re, threading, time, urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed, TimeoutError as Scaduto
 from pathlib import Path
+from netguard import urlopen
 from urllib.parse import urlparse
 
 QUI = Path(__file__).parent
@@ -29,7 +30,7 @@ def prendi(url):
     with turno:
         fine = time.time() + 25; b = b""
         q = urllib.request.Request(url, headers={"User-Agent": AGENTE, "Accept": "*/*"})
-        with urllib.request.urlopen(q, timeout=15) as r:
+        with urlopen(q, timeout=15) as r:
             tipo = r.headers.get("Content-Type", "").lower()
             while len(b) < 4_000_000 and time.time() < fine:
                 x = r.read1(65536)
@@ -68,3 +69,4 @@ if __name__ == "__main__":
     file.write_text("{\n" + ",\n".join(f"{json.dumps(u, ensure_ascii=False)}:{json.dumps(v, ensure_ascii=False)}" for u, v in sorted(dati.items())) + "\n}\n", encoding="utf-8")
     print(len(dati), "risposte su", len(tutti), "- non riuscite:", errori, flush=True)
     os._exit(0)
+

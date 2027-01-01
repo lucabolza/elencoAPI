@@ -10,7 +10,7 @@ QUI = Path(__file__).parent
 def prova(voce):
     url = voce[6] or voce[2]
     for _ in range(3):
-        r = subprocess.run(["curl", "-sSLk", "--max-time", "60", "--socks5-hostname", "127.0.0.1:9050", "-H", "Accept: application/dns-json, application/json, text/html",
+        r = subprocess.run(["curl", "-sSL", "--proto", "=http,https", "--proto-redir", "=http,https", "--max-time", "60", "--socks5-hostname", "127.0.0.1:9050", "-H", "Accept: application/dns-json, application/json, text/html",
                             "-A", "Mozilla/5.0 (compatible; Ronzapi/1.0)", "-o", "/dev/null", "-w", "%{http_code} %{time_total}", "--", url], capture_output=True, text=True)
         codice, tempo = (r.stdout.split() + ["0", "0"])[:2]
         if codice != "000":
@@ -34,3 +34,4 @@ if __name__ == "__main__":
     dati = {"data": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "url": {u: [s, c, ms, ((prima.get(u) or ["", 0, 0, ""])[3] + s[0])[-30:]] for u, s, c, ms in esiti}}
     file.write_text(json.dumps(dati, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
