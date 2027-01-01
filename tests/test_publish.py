@@ -76,6 +76,9 @@ class PublishTests(unittest.TestCase):
             self.assertIn("https://example.com/pricing",free)
             self.assertNotIn("https://other.example/doc",free)
             self.assertIn("Free plan with limits (1)",(out/"discover/en/free.html").read_text())
+            review.write_text(header+record.replace("free_tier","development_only"))
+            publish_catalog.render(out,"https://catalog.example/",rows,{},cats,discovery_dir=inv)
+            self.assertIn("Solo sviluppo e test gratuiti (1)",(out/"discover/it/free.html").read_text())
             review.write_text(header+record.replace("https://example.com/pricing","http://example.com/pricing"))
             with self.assertRaises(ValueError):
                 publish_catalog.render(out,"https://catalog.example/",rows,{},cats,discovery_dir=inv)

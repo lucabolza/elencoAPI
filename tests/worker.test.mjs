@@ -58,3 +58,10 @@ test("documented pricing search and MCP",async()=>{
  const res=await rpc({jsonrpc:"2.0",id:2,method:"tools/call",params:{name:"search_apis",arguments:{pricing:"free_tier"}}},load);
  assert.ok(res.result.structuredContent.items.every(x=>x.pricing==="free_tier"));
 });
+test("development-only resources are distinguishable from ordinary free tiers",()=>{
+ const dev=search(index,{pricing:"development_only"});
+ assert.ok(dev.items.some(x=>x.name==="TheMealDB"));
+ assert.ok(dev.items.some(x=>x.name==="TheCocktailDB"));
+ assert.ok(dev.items.every(x=>x.pricing==="development_only"));
+ assert.ok(search(index,{pricing:"free_tier",limit:50}).items.every(x=>x.pricing!=="development_only"));
+});

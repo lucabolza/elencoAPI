@@ -190,7 +190,7 @@ def render(out, base, data, status, cats, selection=None, discovery_dir=None):
                 labels = {"documentation": ("Documentazione consultata", "Documentation reviewed"), "response_observed": ("Risposta osservata in precedenza", "Response previously observed")}
                 evidence_label = labels.get(evidence, ("", ""))[0 if it else 1]
                 extra = f" · {esc(evidence_label)}" if evidence_label else ""
-                price_labels = {"free_access": ("Gratuità documentata", "Documented free access"), "free_tier": ("Quota gratuita", "Free tier"), "noncommercial": ("Gratuito non commerciale", "Free non-commercial")}
+                price_labels = {"free_access": ("Gratuità documentata", "Documented free access"), "free_tier": ("Quota gratuita", "Free tier"), "noncommercial": ("Gratuito non commerciale", "Free non-commercial"), "development_only": ("Solo sviluppo gratuito", "Free development only")}
                 price = r["pricing"]
                 if price["pricing"] in price_labels:
                     extra += f' · <a href="{esc(price["source"])}">{price_labels[price["pricing"]][0 if it else 1]}</a>' 
@@ -204,7 +204,7 @@ def render(out, base, data, status, cats, selection=None, discovery_dir=None):
         free_path = root + "free.html"
         free_title = "API con accesso gratuito documentato" if it else "APIs with documented free access"
         free_intro = ("Schede con una fonte ufficiale verificata per il prezzo. Le quote, i termini commerciali e la redistribuzione sono distinti; nessuna garanzia di gratuità futura." if it else "Entries with a reviewed official pricing source. Quotas, commercial terms and redistribution are separate; future free access is not guaranteed.")
-        labels = {"free_access": ("Accesso gratuito", "Free access"), "free_tier": ("Piano gratuito con limiti", "Free plan with limits"), "noncommercial": ("Gratuito per uso non commerciale", "Free for non-commercial use")}
+        labels = {"free_access": ("Accesso gratuito", "Free access"), "free_tier": ("Piano gratuito con limiti", "Free plan with limits"), "noncommercial": ("Gratuito per uso non commerciale", "Free for non-commercial use"), "development_only": ("Solo sviluppo e test gratuiti", "Free development and testing only")}
         sections = []
         reviewed = [r for r in items if r["pricing"]["pricing"] in labels]
         for kind, label in labels.items():

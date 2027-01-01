@@ -21,7 +21,7 @@ export function search(index, args={}) {
   if (!plain(args)) throw new InputError("Invalid arguments");
   const q = norm(text(args.q ?? "", "q")), category = norm(text(args.category ?? "", "category"));
   const price = text(args.pricing ?? "", "pricing", 30);
-  if (price && !["unknown","free_access","free_tier","noncommercial"].includes(price)) throw new InputError("Invalid pricing");
+  if (price && !["unknown","free_access","free_tier","noncommercial","development_only"].includes(price)) throw new InputError("Invalid pricing");
   const auth = text(args.auth ?? "", "auth", 30), kind = text(args.kind ?? "", "kind", 10), state = text(args.state ?? "", "state", 30);
   if (auth && !["none","api_key","oauth","unknown"].includes(auth)) throw new InputError("Invalid auth");
   if (kind && !["api","mcp"].includes(kind)) throw new InputError("Invalid kind");
@@ -45,7 +45,7 @@ export function search(index, args={}) {
   found.sort((a,b)=>b[0]-a[0]);
   return {snapshot:index.snapshot,total:found.length,offset,limit,items:found.slice(offset,offset+limit).map(x=>{const {_n,_d,_c,...entry}=x[1];return entry;}),notice:"Reported access and recorded checks are not a guarantee of free usage, licensing or security. No provider data is returned."};
 }
-const properties={q:{type:"string",maxLength:200},category:{type:"string",maxLength:200},auth:{enum:["none","api_key","oauth","unknown"]},kind:{enum:["api","mcp"]},pricing:{enum:["unknown","free_access","free_tier","noncommercial"]},state:{enum:["ok","unreachable","authentication_required","limited","unknown"]},limit:{type:"integer",minimum:1,maximum:50},offset:{type:"integer",minimum:0,maximum:10000}};
+const properties={q:{type:"string",maxLength:200},category:{type:"string",maxLength:200},auth:{enum:["none","api_key","oauth","unknown"]},kind:{enum:["api","mcp"]},pricing:{enum:["unknown","free_access","free_tier","noncommercial","development_only"]},state:{enum:["ok","unreachable","authentication_required","limited","unknown"]},limit:{type:"integer",minimum:1,maximum:50},offset:{type:"integer",minimum:0,maximum:10000}};
 const readOnly={readOnlyHint:true,destructiveHint:false,idempotentHint:true,openWorldHint:false};
 const schema=(p,required=[])=>({type:"object",properties:p,required,additionalProperties:false});
 const tools=[
