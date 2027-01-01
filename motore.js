@@ -76,7 +76,20 @@ function creaMotore(righe, categorie, testoSinonimi) {
     }
     return best;
   };
+  const PAESI = { italia: 'IT', francia: 'FR', germania: 'DE', spagna: 'ES', inghilterra: 'GB', america: 'US', svizzera: 'CH', austria: 'AT', portogallo: 'PT', olanda: 'NL', belgio: 'BE', svezia: 'SE', norvegia: 'NO', danimarca: 'DK', finlandia: 'FI', polonia: 'PL', grecia: 'GR', turchia: 'TR', ucraina: 'UA', russia: 'RU', giappone: 'JP', cina: 'CN', corea: 'KR', india: 'IN', brasile: 'BR', argentina: 'AR', messico: 'MX', canada: 'CA', australia: 'AU', europa: 'EU' };
+  const CODICE = {}; for (const r of testoSinonimi.split('# paesi')[1].split('\n')) { const [a, b] = r.split('>'), k = a.split(',')[0].trim(); if (PAESI[k]) for (const x of [...a.trim().split(','), ...b.trim().split(/\s+/)]) CODICE[x] ||= PAESI[k] }
+  const prepara = domanda => { let q = ' ' + parole(domanda).join(' ') + ' '; for (const [, re] of INTENTI) q = q.replace(re, ' '); for (const [a, b] of FRASI) q = q.replace(new RegExp(' ' + a + ' ', 'g'), ' ' + b + ' '); return [...new Set(q.split(' ').filter(x => x.length > 1 && !VUOTE.has(x)))] };
   return {
+    // per l'archivio: parole da cercare, con le equivalenti, e paesi nominati
+    termini(domanda) {
+      const paesi = [], gruppi = [];
+      for (const w of prepara(domanda).slice(0, 8)) {
+        if (CODICE[w] && w != 'us') { paesi.push(CODICE[w]); continue }
+        let x = w, s = SIN[w] || (w.length > 3 && SINR[radice(w)]); if (!s && !IDX.has(w)) { const y = correggi(w); if (y && SIN[y]) s = SIN[y] }
+        gruppi.push([...new Set([x, ...(s || [])].map(radice))]);
+      }
+      return { paesi: [...new Set(paesi)], gruppi };
+    },
     norma, cerca(domanda) {
       let q = ' ' + parole(domanda).join(' ') + ' '; const intenti = [], correzioni = [], mostra = new Set();
       for (const [k, re] of INTENTI) { re.lastIndex = 0; if (re.test(q)) { q = q.replace(re, ' '); intenti.push(k) } }

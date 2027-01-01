@@ -114,6 +114,7 @@ chimica,molecole,chemistry > chimica molecole chemical chemistry compounds
 dna,genetica,geni,biologia > geni genetica gene genes genome biology proteine
 matematica,calcoli,calcolatrice,math > matematica calcoli math calculator
 farmaci,farmaco,medicine,medicinali,drug > farmaci farmaco medicinali drug drugs medicine
+farmacia,farmacie,pharmacy > farmacie farmacia pharmacy pharmacies pharmacie
 salute,medico,malattie,ospedale,ospedali,health > salute sanitari malattie health medical disease hospital
 covid,coronavirus,vaccini > covid coronavirus vaccini vaccine
 scuola,scuole,universita,school > scuole scuola universita university school schools

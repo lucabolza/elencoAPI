@@ -20,7 +20,7 @@ concurrency:
 jobs:
   verifica:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 75
     outputs:
       pagine: ${{ steps.pagine.outputs.attive }}
     steps:
@@ -52,6 +52,20 @@ jobs:
           git diff --cached --quiet || git commit -m "Aggiorna lo stato delle API"
           git pull --rebase origin main
           git push
+      - name: Recupera l'archivio mondiale già pronto
+        id: archivio
+        uses: actions/cache@v4
+        with:
+          path: _archivio
+          key: archivio-${{ hashFiles('archivio.py', 'pacchetti.txt') }}
+      - name: Crea l'archivio mondiale
+        if: steps.archivio.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p _pacchetti
+          xargs -a pacchetti.txt -P 6 -I{} sh -c 'curl -fsSL --retry 3 -o "_pacchetti/$(basename "{}")" "{}"'
+          python3 -u archivio.py _pacchetti _archivio 1500
+          rm -rf _pacchetti
+          du -sh _archivio
       - name: GitHub Pages è attivo?
         id: pagine
         env:
@@ -59,7 +73,7 @@ jobs:
         run: |
           if gh api "repos/${{ github.repository }}/pages" >/dev/null 2>&1; then
             echo "attive=si" >> "$GITHUB_OUTPUT"
-            mkdir _sito && cp index.html en.html api.json stato.json esempi.json tor.json stato_tor.json voti.json logo.svg sitemap.xml _sito/
+            mkdir _sito && cp index.html en.html api.json stato.json esempi.json tor.json stato_tor.json voti.json logo.svg sitemap.xml _sito/ && cp -r _archivio _sito/archivio
           else
             echo "GitHub Pages non è attivo: salto la pubblicazione."
           fi
