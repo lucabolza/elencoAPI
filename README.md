@@ -116,3 +116,11 @@ e non promosse sono separate in `api/v1/paid-candidates.json` e
 `discover/it/paid.html` / `discover/en/paid.html`. Le schede legacy senza
 evidenza di prezzo richiedono ancora revisione; senza chiave non significa
 necessariamente gratuito o redistribuibile.
+
+Il filtro della homepage distingue accesso gratuito documentato, piano
+gratuito con limiti e gratuità non commerciale. La fonte e la data di
+revisione sono in `discovery/pricing_reviews.tsv` e nel catalogo JSON.
+Le voci non revisionate rimangono `unknown`, non vengono dichiarate gratuite.
+Il server REST/MCP predisposto accetta `pricing=free_access`, `free_tier`,
+`noncommercial` o `unknown` nella ricerca; il tool legacy `find_free_apis`
+continua a indicare soltanto l'assenza di chiave dichiarata.

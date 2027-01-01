@@ -1,0 +1,26 @@
+[
+  [
+    24,
+    "Edamam nutrition",
+    "https://developer.edamam.com/edamam-docs-nutrition-api",
+    "Analisi nutrizionale",
+    "apiKey",
+    "",
+    0,
+    "",
+    "Nutrition Analysis",
+    ""
+  ],
+  [
+    24,
+    "Edamam recipes",
+    "https://developer.edamam.com/edamam-docs-recipe-api",
+    "Ricerca di ricette",
+    "apiKey",
+    "",
+    0,
+    "",
+    "Recipe Search",
+    "https://api.edamam.com/api/recipes/v2"
+  ]
+]

@@ -1,0 +1,21 @@
+category	name	documentation	pricing	source	reviewed	notes
+5	Auth0	https://auth0.com	free_tier	https://auth0.com/faq	2027-01-01	25.000 MAU nel piano gratuito dichiarato.
+51	TVMaze	http://www.tvmaze.com/api	free_tier	https://www.tvmaze.com/api/plans	2027-01-01	API pubblica gratuita, 20 chiamate/10 secondi per IP; CC BY-SA.
+51	TMDb	https://www.themoviedb.org/documentation/api	noncommercial	https://developer.themoviedb.org/docs/faq	2027-01-01	API gratuita solo per uso non commerciale con attribuzione; commerciale su licenza.
+51	Open Movie Database	http://www.omdbapi.com/	noncommercial	https://www.omdbapi.com/apikey.aspx	2027-01-01	1.000 richieste/giorno con chiave gratuita; contenuti CC BY-NC 4.0.
+21	Open-Meteo	https://open-meteo.com/	noncommercial	https://open-meteo.com/en/pricing	2027-01-01	Endpoint ospitato gratuito per uso non commerciale; auto-hosting e licenza dati sono distinti.
+21	Open-Meteo Marine	https://open-meteo.com/en/docs/marine-weather-api	noncommercial	https://open-meteo.com/en/pricing	2027-01-01	Endpoint ospitato gratuito per uso non commerciale.
+52	Open-Meteo Air Quality	https://open-meteo.com/en/docs/air-quality-api	noncommercial	https://open-meteo.com/en/pricing	2027-01-01	Endpoint ospitato gratuito per uso non commerciale.
+52	Open-Meteo Flood	https://open-meteo.com/en/docs/flood-api	noncommercial	https://open-meteo.com/en/pricing	2027-01-01	Endpoint ospitato gratuito per uso non commerciale.
+52	Open-Meteo Ensemble	https://open-meteo.com/en/docs/ensemble-api	noncommercial	https://open-meteo.com/en/pricing	2027-01-01	Endpoint ospitato gratuito per uso non commerciale.
+44	Football-Data	https://www.football-data.org	free_tier	https://docs.football-data.org/general/v4/policies.html	2027-01-01	10 richieste/minuto con piano gratuito registrato; copertura da verificare.
+44	Sportmonks Football	https://docs.sportmonks.com/football/	free_tier	https://www.sportmonks.com/football-api/free-plan/	2027-01-01	4 campionati nel piano gratuito, 2 a rotazione; non garantisce Serie A.
+44	TheSportsDB	https://www.thesportsdb.com/api.php	free_tier	https://www.thesportsdb.com/api.php	2027-01-01	Accesso gratuito limitato a 30 richieste/minuto e limiti per endpoint; produzione dedicata a pagamento.
+48	apilayer aviationstack	https://aviationstack.com/	free_tier	https://aviationstack.com/pricing	2027-01-01	100 chiamate/mese nel piano gratuito; caratteristiche e uso commerciale da verificare.
+48	Amadeus for Developers	https://developers.amadeus.com/self-service	free_tier	https://admin.developers.amadeus.com/self-service/apis-docs/guides/developer-guides/faq/	2027-01-01	Quota mensile gratuita, eccedenze in produzione fatturate.
+24	Spoonacular	https://spoonacular.com/food-api	free_tier	https://spoonacular.com/application/frontend/downloads/spoonacular-food-api.pdf	2027-01-01	50 punti/giorno nel piano gratuito documentato; condizioni commerciali dipendono dal piano.
+27	Open Topo Data	https://www.opentopodata.org	free_tier	https://www.opentopodata.org/	2027-01-01	1000 chiamate/giorno e 1/secondo; licenze dei dataset distinte.
+52	Meteorologisk Institutt	https://api.met.no/weatherapi/documentation	free_access	https://docs.api.met.no/doc/FAQ.html	2027-01-01	Gratuita con CC BY 4.0, identificare User-Agent e rispettare fair use.
+16	NASA FIRMS Fire Data	https://firms.modaps.eosdis.nasa.gov/api/area	free_access	https://firms.modaps.eosdis.nasa.gov/api/map_key/	2027-01-01	MAP_KEY gratuita; quote e condizioni del servizio.
+52	WeatherAPI.com	https://www.weatherapi.com/docs/	free_tier	https://www.weatherapi.com/pricing	2027-01-01	100.000 chiamate/mese con piano gratuito.
+53	Microsoft Learn MCP	https://learn.microsoft.com/en-us/training/support/mcp	free_access	https://learn.microsoft.com/en-us/training/support/mcp	2027-01-01	Accesso pubblico senza autenticazione dichiarato gratuito.

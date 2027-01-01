@@ -54,6 +54,26 @@ class PublishTests(unittest.TestCase):
             quality=json.loads((out/"api/v1/quality.json").read_text())
             self.assertEqual(quality["discovery_evidence"],{"documentation":1,"unmapped":1})
             self.assertEqual(quality["successful_endpoint_or_example_checks"],0)
+    def test_pricing_review_exact_identity(self):
+        cats={"it":[["Test","Descrizione","Idea"]],"en":[["Test","Description","Idea"]]}
+        rows=[[0,"Same","https://example.com/doc","test","No","",0,"","Description",""],
+              [0,"Same","https://other.example/doc","test","No","",0,"","Description",""]]
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td)
+            inv=root/"discovery"; inv.mkdir()
+            review=inv/"pricing_reviews.tsv"
+            header="category\tname\tdocumentation\tpricing\tsource\treviewed\tnotes\n"
+            record="0\tSame\thttps://example.com/doc\tfree_tier\thttps://example.com/pricing\t2027-01-01\t100/day\n"
+            review.write_text(header+record)
+            out=root/"out"
+            result=publish_catalog.render(out,"https://catalog.example/",rows,{},cats,discovery_dir=inv)
+            self.assertEqual(result["items"][0]["pricing"]["pricing"],"free_tier")
+            self.assertEqual(result["items"][1]["pricing"]["pricing"],"unknown")
+            index=json.loads((out/"api/v1/index.json").read_text())
+            self.assertEqual([r["pricing"] for r in index["items"]],["free_tier","unknown"])
+            review.write_text(header+record.replace("https://example.com/pricing","http://example.com/pricing"))
+            with self.assertRaises(ValueError):
+                publish_catalog.render(out,"https://catalog.example/",rows,{},cats,discovery_dir=inv)
     def test_pinned_connection(self):
         public=(socket.AF_INET,socket.SOCK_STREAM,6,"",("93.184.216.34",443))
         private=(socket.AF_INET,socket.SOCK_STREAM,6,"",("127.0.0.1",443))

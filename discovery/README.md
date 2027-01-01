@@ -101,3 +101,13 @@ exposes counts and category-level coverage. `api/v1/paid-candidates.json`
 and bilingual paid-inventory pages separate known paid sources. Existing
 legacy entries are not presumed free just because they lack a mapped
 pricing record; no bulk deletion or reclassification was performed.
+
+## Underrepresented categories and reviewed pricing (2027-01-01)
+
+Six documented entries were added; two Edamam products with only paid
+plans and time-limited trial access were moved to the paid inventory. Their
+original rows are preserved in `paid_legacy_2027-01-01.json`. The reviewed
+pricing inventory records exact catalogue identities, official pricing
+sources, date and usage limitations. Unreviewed entries are explicitly
+unknown. Documentary evidence does not imply a successful call or a
+redistribution licence. No keys, subscriptions or paid API calls were used.

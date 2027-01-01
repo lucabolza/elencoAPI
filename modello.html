@@ -31,9 +31,9 @@ nav.schede{display:flex;gap:2px 4px;flex-wrap:wrap;margin-inline:-4px;margin-top
 <header><svg class="favo" viewBox="0 0 420 330" aria-hidden="true"><g fill="#ffb800"><path d="M300 10l52 30v60l-52 30-52-30V40z"/><path d="M360 114l52 30v60l-52 30-52-30v-60z" fill="#f5a300"/><path d="M420 10l52 30v60l-52 30-52-30V40z"/><path d="M240 114l52 30v60l-52 30-52-30v-60z" fill="#ffd95c"/><path d="M420 218l52 30v60l-52 30-52-30v-60z" fill="#ffb800"/></g></svg>
 <div class="in"><img class="ape" src="@@icona@@" alt=""><div class="top"><img src="@@icona@@" alt=""><b>Ronzapi</b><a id="lingua" href="@@altra@@" hreflang="@@altralang@@" lang="@@altralang@@">@@altranome@@</a></div>
 <h1>@@h1@@</h1><p>@@sotto@@</p>
-<nav class="schede" aria-label="@@sezioni@@"><a href="#tutte" id="t-api" aria-current="page">@@s_api@@</a><a href="#cat-server-per-assistenti-ia" id="t-mcp">@@s_mcp@@</a><a href="#archivio" id="t-ar">@@s_ar@@</a><a href="#dark-web" id="t-dw">@@s_dw@@</a></nav>
+<nav class="schede" aria-label="@@sezioni@@"><a href="#tutte" id="t-api" aria-current="page">@@s_api@@</a><a href="#cat-server-per-assistenti-ia" id="t-mcp">@@s_mcp@@</a><a href="#archivio" id="t-ar">@@s_ar@@</a><a href="#dark-web" id="t-dw">@@s_dw@@</a><a href="discover/@@lang@@/paid.html">@@pagati@@</a></nav>
 <input id="q" type="search" placeholder="@@segnaposto@@" aria-label="@@cercalabel@@" autocomplete="off">
-<div class="f" role="group" aria-label="@@filtri@@"><button id="f-su" aria-pressed="false">@@f_su@@</button><button id="f-nokey" aria-pressed="false">@@f_nokey@@</button><button id="f-ok" aria-pressed="false">@@f_ok@@</button><button id="f-rare" aria-pressed="false">@@f_rare@@</button><button id="f-pref" aria-pressed="false">@@f_pref@@</button><button id="caso">@@caso@@</button></div>
+<div class="f" role="group" aria-label="@@filtri@@"><button id="f-su" aria-pressed="false">@@f_su@@</button><button id="f-nokey" aria-pressed="false">@@f_nokey@@</button><button id="f-ok" aria-pressed="false">@@f_ok@@</button><button id="f-rare" aria-pressed="false">@@f_rare@@</button><button id="f-pref" aria-pressed="false">@@f_pref@@</button><button id="f-free" aria-pressed="false">@@gratuito@@</button><button id="caso">@@caso@@</button></div>
 </div></header>
 <style>
 main{padding-block:24px 48px}
@@ -86,12 +86,15 @@ footer{background:#241a06;color:#fff3d2;padding-block:32px 44px;font-size:15px}f
 const SINONIMI=@@sin@@;
 const C=@@cats@@,L=@@testi@@,EN=document.documentElement.lang=='en',D0=EN?8:3;
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const S=@@slug@@;
+const S=@@slug@@,PRICES=@@prezzi@@;
+const price=r=>PRICES[r[0]+'|'+r[1]+'|'+r[2]];
+const priceText={free_access:EN?'Free access':'Accesso gratuito',free_tier:EN?'Free tier':'Quota gratuita',noncommercial:EN?'Free non-commercial only':'Gratis solo non commerciale'};
+const priceBadge=r=>{const p=price(r);return p&&priceText[p.pricing]?`<a href="${safe(p.source)}" target="_blank" rel="noopener">${priceText[p.pricing]}</a>`:''};
 const fmt=n=>n.toLocaleString(L.loc),safe=u=>/^https?:\/\//.test(u)?esc(u):'#';
 const CE=@@catsen@@,CI=@@catsit@@;
 let D=[],V={},E=null,cat=-1,lim=30,ar=false,scelte=new Set(),pref=new Set();try{pref=new Set(JSON.parse(localStorage.getItem('ronzapi-preferite')||'[]'))}catch{}
 const id=r=>r[1]+'|'+r[2],S0=u=>u&&V[u]?V[u][0]:'',EST=r=>r[0]==0&&[r[7],r[9],r[2]].some(u=>u&&V[u]&&V[u][0]=='giu'&&['timeout','connessione'].includes(V[u][1])),st=r=>{const x=sb(r);return (x=='giu'||x=='es')&&EST(r)?'estero':x},sb=r=>{const d=S0(r[2]);if(r[7]){const e=S0(r[7]);return e=='giu'?(d=='giu'?'giu':'es'):e}const k=S0(r[9]);return k=='ok'?'viva':k=='chiave'?k:d=='ok'?'sito':d},rec=r=>V[r[7]||(['viva','chiave'].includes(st(r))?r[9]:r[2])]||[];
-const F={'f-su':r=>['ok','viva','sito','chiave'].includes(st(r)),'f-nokey':r=>r[4]=='No','f-ok':r=>r[7]&&st(r)=='ok','f-rare':r=>r[6]==2,'f-pref':r=>pref.has(id(r))},on=new Set();
+const F={'f-su':r=>['ok','viva','sito','chiave'].includes(st(r)),'f-nokey':r=>r[4]=='No','f-ok':r=>r[7]&&st(r)=='ok','f-rare':r=>r[6]==2,'f-pref':r=>pref.has(id(r)),'f-free':r=>Boolean(priceText[price(r)?.pricing])},on=new Set();
 let M=null,VT={},TOR=null;
 const MCP=53;
 const affid=r=>{const h=rec(r)[3]||'';return h.length>4?Math.round(100*[...h].filter(c=>c=='o').length/h.length):null};
@@ -99,7 +102,7 @@ let evid=null;const lum=t=>{const e=esc(t);return evid?e.replace(/[\p{L}\p{N}]+/
 const media=k=>VT[k]?`<span>★ ${VT[k][0].toLocaleString(L.loc)} (${fmt(VT[k][1])} ${VT[k][1]==1?L.voto1:L.voti})</span>`:'';
 const vota=(nome,k)=>`<div class="voto" role="group" aria-label="${esc(L.vota+' '+nome)}">${[1,2,3,4,5].map(n=>`<a href="https://github.com/lucabolza/elencoAPI/issues/new?title=${encodeURIComponent(L.votot+' '+n+'/5: '+nome)}&body=${encodeURIComponent(L.votob+'\n\nscheda: '+k)}" target="_blank" rel="noopener" aria-label="${n} ${L.su5}">${n}★</a>`).join('')}<p>${L.votoi}</p></div>`;
 function riga(r){const s=st(r),v=rec(r),a=affid(r);return `<li data-i="${r.i}"><div class="t"><h3>${lum(r[1])}</h3><button class="st" data-a="pref" aria-pressed="${pref.has(id(r))}" aria-label="${esc(L.pref+' '+r[1])}">${pref.has(id(r))?'♥':'♡'}</button></div>
-<div class="m">${s?`<span class="s ${s}">${L.st[s]}</span>`:''}<span>${L.auth[r[4]]||esc(r[4])}</span>${r[7]&&s=='ok'&&v[2]?`<span>${fmt(v[2])} ms</span>`:''}${a!=null?`<span>${L.aff} ${a}%</span>`:''}${r[5]?`<span>${L.browser}</span>`:''}${media(r[2])}${cat<0?`<span>${esc(C[r[0]][0])}</span>`:''}</div>
+<div class="m">${s?`<span class="s ${s}">${L.st[s]}</span>`:''}<span>${L.auth[r[4]]||esc(r[4])}</span>${priceBadge(r)}${r[7]&&s=='ok'&&v[2]?`<span>${fmt(v[2])} ms</span>`:''}${a!=null?`<span>${L.aff} ${a}%</span>`:''}${r[5]?`<span>${L.browser}</span>`:''}${media(r[2])}${cat<0?`<span>${esc(C[r[0]][0])}</span>`:''}</div>
 <p>${lum(r[D0])}</p>${r[0]==MCP?`<code class="u">${esc(r[9])}</code>`:''}<div class="a">${r[0]==MCP?`<button class="p" data-a="cmcp">${L.copiai}</button>`:''}${r[7]?`<button class="p" data-a="cod" aria-expanded="false">${L.codice}</button><a href="${safe(r[7])}" target="_blank" rel="noopener">${L.prova}</a>`:''}<a href="${safe(r[2])}" target="_blank" rel="noopener">${L.doc}</a><a href="https://github.com/lucabolza/elencoAPI/issues/new?title=${encodeURIComponent(L.segn+': '+r[1])}" target="_blank" rel="noopener">${L.segnala}</a><button data-a="vota" aria-expanded="false">${L.vota}</button></div></li>`}
 const ling={curl:u=>`curl '${u.replace(/'/g,"%27")}'`,JavaScript:u=>`const r = await fetch(${JSON.stringify(u)});\nconst data = await r.json();\nconsole.log(data);`,Python:u=>`import requests\n\nr = requests.get(${JSON.stringify(u)}, timeout=10)\nr.raise_for_status()\nprint(r.json())`,Java:u=>`var client = java.net.http.HttpClient.newHttpClient();\nvar req = java.net.http.HttpRequest.newBuilder(\n    java.net.URI.create(${JSON.stringify(u)})).build();\nvar res = client.send(req,\n    java.net.http.HttpResponse.BodyHandlers.ofString());\nSystem.out.println(res.body());`,PHP:u=>`<?php\n$json = file_get_contents('${u.replace(/'/g,"%27")}');\nprint_r(json_decode($json, true));`};
 let scelto='curl';try{scelto=localStorage.getItem('ronzapi-codice')||'curl'}catch{}
