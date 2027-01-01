@@ -14,7 +14,9 @@ permissions:
 
 concurrency:
   group: verifica
-  cancel-in-progress: false
+  # A newer push supersedes older snapshots; scheduled/manual checks still run
+  # in full whenever they are not superseded by a new push.
+  cancel-in-progress: ${{ github.event_name == 'push' }}
 
 jobs:
   voti:
@@ -61,10 +63,13 @@ jobs:
       - name: Crea le pagine
         run: python3 costruisci.py
       - name: Raccoglie le risposte di esempio mancanti
+        if: github.event_name != 'push'
         run: python3 -u esempi.py
       - name: Controlla tutte le API
+        if: github.event_name != 'push'
         run: python3 -u verifica.py
       - name: Controlla i servizi sulla rete Tor
+        if: github.event_name != 'push'
         continue-on-error: true
         timeout-minutes: 12
         run: |
@@ -72,6 +77,10 @@ jobs:
           sudo systemctl restart tor
           for i in $(seq 30); do curl -s --max-time 10 --socks5-hostname 127.0.0.1:9050 https://check.torproject.org/api/ip | grep -q '"IsTor":true' && break; sleep 4; done
           python3 -u tor.py
+      - name: Usa l’ultimo stato verificato per il rilascio rapido
+        if: github.event_name == 'push'
+        run: |
+          python3 -c 'import json; s=json.load(open("stato.json")); print("Ultimo controllo API:", s.get("data"))'
       - name: Recupera l'archivio mondiale già pronto
         id: archivio
         uses: actions/cache@v4
@@ -131,6 +140,8 @@ jobs:
   salva:
     needs: verifica
     runs-on: ubuntu-latest
+    outputs:
+      ready: ${{ steps.save.outputs.ready }}
     permissions:
       contents: write
     steps:
@@ -142,10 +153,15 @@ jobs:
           name: ronzapi-results
           path: _risultati
       - name: Salva i risultati del solo commit verificato
+        id: save
         env:
           VERIFIED_SHA: ${{ github.sha }}
         run: |
-          test "$(git rev-parse HEAD)" = "$VERIFIED_SHA" || { echo "main changed; newer run will publish"; exit 1; }
+          if [ "$(git rev-parse HEAD)" != "$VERIFIED_SHA" ]; then
+            echo "main changed; newer run will publish"
+            echo "ready=no" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           for file in stato.json stato_tor.json voti.json esempi.json index.html en.html sitemap.xml; do
             test -f "_risultati/$file"
             cp "_risultati/$file" "$file"
@@ -155,12 +171,21 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if ! git diff --cached --quiet; then
             git commit -m "Aggiorna lo stato delle API"
-            git push origin HEAD:main
+            if ! git push origin HEAD:main; then
+              git fetch origin main
+              if [ "$(git rev-parse origin/main)" != "$VERIFIED_SHA" ]; then
+                echo "main changed during save; newer run will publish"
+                echo "ready=no" >> "$GITHUB_OUTPUT"
+                exit 0
+              fi
+              exit 1
+            fi
           fi
+          echo "ready=yes" >> "$GITHUB_OUTPUT"
 
   pubblica:
     needs: [verifica, salva]
-    if: needs.verifica.outputs.pagine == 'si'
+    if: needs.verifica.outputs.pagine == 'si' && needs.salva.outputs.ready == 'yes'
     runs-on: ubuntu-latest
     permissions:
       pages: write
