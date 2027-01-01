@@ -25,11 +25,35 @@ class PublishTests(unittest.TestCase):
             self.assertTrue(path.exists())
             self.assertIn("&lt;script&gt;",path.read_text())
             self.assertNotIn("<script>",path.read_text())
-            self.assertEqual(len(ElementTree.parse(out/"sitemap.xml").getroot()),10)
+            self.assertEqual(len(ElementTree.parse(out/"sitemap.xml").getroot()),12)
             status["url"].clear()
             publish_catalog.render(out,"https://example.com/",rows,status,cats,selection=[item["id"]])
             self.assertTrue(path.exists())
-            self.assertEqual(len(ElementTree.parse(out/"sitemap.xml").getroot()),10)
+            self.assertEqual(len(ElementTree.parse(out/"sitemap.xml").getroot()),12)
+    def test_discovery_evidence_and_paid_inventory(self):
+        cats={"it":[["Test","Descrizione","Idea"]],"en":[["Test","Description","Idea"]]}
+        rows=[[0,"Public example","https://example.com/doc","test","No","",0,"","Description",""],
+              [0,"Unmapped","https://other.example/doc","test","No","",0,"","Description",""]]
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td)
+            inv=root/"discovery"; inv.mkdir()
+            (inv/"review.tsv").write_text("name\tcategory\tkind\tofficial_documentation\tendpoint\tmethod\taccess\tevidence\tnotes\n"
+               "Public example\t0\tstatic_json\thttps://example.com/doc\t\tGET\tno_key_documented\tdocumentation\tTest\n"
+               "Unmapped\t0\tcandidate\thttps://other.example/doc\t\tGET\tno_key_documented\tdocumentation\tNot promoted\n"
+               "Paid example\t0\tcandidate\thttps://paid.example/doc\t\tGET\tpaid_api_access\tdocumentation\tPaid\n")
+            out=root/"out"
+            result=publish_catalog.render(out,"https://catalog.example/",rows,{},cats,discovery_dir=inv)
+            self.assertEqual(result["count"],2)
+            self.assertEqual(result["items"][0]["resource_type"],"static_json")
+            self.assertEqual(result["items"][0]["discovery_evidence"]["level"],"documentation")
+            self.assertEqual(result["items"][1]["discovery_evidence"]["level"],"unmapped")
+            self.assertNotIn("Paid example",json.dumps(result))
+            paid=json.loads((out/"api/v1/paid-candidates.json").read_text())
+            self.assertEqual(paid["count"],1)
+            self.assertIn("Paid example",(out/"discover/it/paid.html").read_text())
+            quality=json.loads((out/"api/v1/quality.json").read_text())
+            self.assertEqual(quality["discovery_evidence"],{"documentation":1,"unmapped":1})
+            self.assertEqual(quality["successful_endpoint_or_example_checks"],0)
     def test_pinned_connection(self):
         public=(socket.AF_INET,socket.SOCK_STREAM,6,"",("93.184.216.34",443))
         private=(socket.AF_INET,socket.SOCK_STREAM,6,"",("127.0.0.1",443))
