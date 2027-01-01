@@ -29,3 +29,21 @@ arbitrary onion sites, restricted resources, administration hosts,
 marketplaces, or leak sites. Tor CollecTor is a machine-readable data
 archive; Debian packages and the Tor Metrics website are repositories or
 sites, not confirmed unique REST APIs. No Tor reachability is asserted.
+
+## Second pass
+
+`deepweb_2027-01-01_batch2.tsv` adds 17 documented services after
+deduplication. Eight are listed in the catalogue: Historic Hansard
+(response observed via web retrieval, potentially cached) and seven with
+documented public, no-key access. Three already inventoried candidates —
+OpenAIRE, ROR and Openverse — are promoted to documentation-only catalogue
+entries after review of their official access terms. The remaining nine
+stay in the discovery inventory, not counted as catalogue entries.
+
+Documentation-only entries have no sample URL; checking their documentation
+page does not establish API data availability. No payloads have been copied.
+Useful provenance: Finna CC0 metadata only; ROR CC0 data according to
+https://ror.readme.io/docs/basics; Statistics Denmark and Statistics Finland
+CC BY 4.0 with attribution; OpenAIRE anonymous access per
+https://graph.openaire.eu/faq; Openverse records report individual rights.
+These notices do not grant rights to upstream linked resources.
