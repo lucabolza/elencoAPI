@@ -141,3 +141,18 @@ completi avvengono tramite pianificazione notturna o esecuzione manuale.
 - I payload di esempio sono pubblicabili solo dopo revisione esplicita in `discovery/sample_reviews.tsv`; il catalogo e i link ai provider restano disponibili. Le candidature non ancora approvate sono in `discovery/review_2027-01-02.tsv`.
 
 Test locali: `python3 -m unittest discover -s tests -v`, `python3 publish_catalog.py --out _sito`, `node --test tests/worker.test.mjs`.
+
+### Settori e Project Builder
+`taxonomy.json` organizza le 54 categorie storiche in 12 settori e 41 argomenti
+tematici (voli, hotel, treni, calcio, ricette, cinema ecc.). Gli ID e i link
+`category-N.html` restano stabili; i tag sono euristici su nome e descrizione
+bilingue, non nuove classificazioni certificate. Il Project Builder propone
+fonti per ogni argomento riconosciuto, separa gratuità documentata e assenza
+di chiave e mostra le limitazioni. Non esegue richieste ai provider né
+garantisce compatibilità o diritti commerciali.
+- REST: `GET /api/v1/taxonomy`, `GET /api/v1/search?topic=rail`, `GET /api/v1/search?group=travel`.
+- REST: `GET /api/v1/project?q=voli%20hotel%20treni%20meteo&free_only=true`.
+- MCP: `plan_project` (descrizione `q`, filtri booleani `free_only`, `no_key`).
+- Il piano può essere copiato in JSON; i candidati senza gratuità documentata
+  sono esclusi per impostazione predefinita. I piani freemium possono avere
+  eccedenze fatturate: controllare i termini prima di usare i servizi.

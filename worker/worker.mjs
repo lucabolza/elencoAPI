@@ -1,5 +1,6 @@
 /** Read-only catalogue service. No network access except the fixed static asset binding. */
 import creaMotore from "../motore.js";
+import {projectPlan} from "../taxonomy.mjs";
 const engines = new WeakMap();
 export function warmSearch(index) {
   if (!engines.has(index)) {
@@ -39,6 +40,10 @@ export function search(index, args={}) {
   if (auth && !["none","api_key","oauth","unknown"].includes(auth)) throw new InputError("Invalid auth");
   if (kind && !["api","mcp"].includes(kind)) throw new InputError("Invalid kind");
   if (state && !["ok","unreachable","authentication_required","limited","unknown"].includes(state)) throw new InputError("Invalid state");
+  const taxonomy=index.search_config.taxonomy, topic=text(args.topic??"","topic",40), group=text(args.group??"","group",40);
+  if(topic&&!taxonomy.topics.some(t=>t.id===topic))throw new InputError("Invalid topic");
+  const groupSpec=taxonomy.groups.find(t=>t.id===group);
+  if(group&&!groupSpec)throw new InputError("Invalid group");
   const limit = bounded(args.limit, "limit", 20, MAX_RESULTS);
   if (limit < 1) throw new InputError("Invalid limit");
   const offset = bounded(args.offset, "offset", 0, 10000);
@@ -50,6 +55,8 @@ export function search(index, args={}) {
   for (const i of source) {
     const r = index.items[i];
     if (documented && !["free_access","free_tier"].includes(r.pricing)) continue;
+    if(topic&&!r.topics?.includes(topic))continue;
+    if(groupSpec&&!groupSpec.categories.includes(r.category_id))continue;
     if ((price && (r.pricing ?? "unknown")!==price) || (auth && r.auth!==auth) || (kind && r.kind!==kind) || (state && r.state!==state)) continue;
     if (category && !(r._c ?? norm(r.category.it+" "+r.category.en)).includes(category)) continue;
     if (intents.has("nokey") && r.auth!=="none") continue;
@@ -62,7 +69,7 @@ export function search(index, args={}) {
   found.sort((a,b)=>intents.has("veloci")?((a[1].latency_ms??Infinity)-(b[1].latency_ms??Infinity)||b[0]-a[0]):b[0]-a[0]);
   return {snapshot:index.snapshot,total:found.length,offset,limit,items:found.slice(offset,offset+limit).map(x=>{const {_n,_d,_c,...entry}=x[1];return entry;}),intents:[...intents],corrections:query?.correzioni||[],notice:"Reported access and recorded checks are not a guarantee of free usage, licensing or security. No provider data is returned."};
 }
-const properties={q:{type:"string",maxLength:200},category:{type:"string",maxLength:200},auth:{enum:["none","api_key","oauth","unknown"]},kind:{enum:["api","mcp"]},pricing:{enum:["unknown","free_access","free_tier","noncommercial","development_only"]},state:{enum:["ok","unreachable","authentication_required","limited","unknown"]},limit:{type:"integer",minimum:1,maximum:50},offset:{type:"integer",minimum:0,maximum:10000}};
+const properties={topic:{type:"string",maxLength:40},group:{type:"string",maxLength:40},q:{type:"string",maxLength:200},category:{type:"string",maxLength:200},auth:{enum:["none","api_key","oauth","unknown"]},kind:{enum:["api","mcp"]},pricing:{enum:["unknown","free_access","free_tier","noncommercial","development_only"]},state:{enum:["ok","unreachable","authentication_required","limited","unknown"]},limit:{type:"integer",minimum:1,maximum:50},offset:{type:"integer",minimum:0,maximum:10000}};
 async function compare(load, ids) {
   if (!Array.isArray(ids)||ids.length<2||ids.length>4||new Set(ids).size!==ids.length) throw new InputError("Provide 2–4 distinct IDs");
   const items=await Promise.all(ids.map(id=>lookup(load,id)));
@@ -80,6 +87,7 @@ async function alternatives(load,id,limit=10){
 const readOnly={readOnlyHint:true,destructiveHint:false,idempotentHint:true,openWorldHint:false};
 const schema=(p,required=[])=>({type:"object",properties:p,required,additionalProperties:false});
 const tools=[
+  {name:"plan_project",description:"Suggest catalogue sources grouped by detected topics; no provider calls and no guaranteed commercial rights.",inputSchema:schema({q:properties.q,free_only:{type:"boolean"},no_key:{type:"boolean"}},["q"]),annotations:readOnly},
   {name:"compare_apis",description:"Compare recorded catalogue metadata for 2–4 APIs.",inputSchema:schema({ids:{type:"array",minItems:2,maxItems:4,uniqueItems:true,items:{type:"string",maxLength:100}}},["ids"]),annotations:readOnly},
   {name:"find_documented_free_apis",description:"Find reviewed free access or limited free tiers; commercial and reuse rights remain separate.",inputSchema:schema({q:properties.q,category:properties.category,pricing:{enum:["free_access","free_tier"]},limit:properties.limit,offset:properties.offset}),annotations:readOnly},
   {name:"find_alternatives",description:"Find same-category candidates, not verified functional replacements.",inputSchema:schema({id:{type:"string",maxLength:100},limit:properties.limit},["id"]),annotations:readOnly},
@@ -94,10 +102,23 @@ async function lookup(load,id) {
   if (!/^[a-z0-9-]+$/.test(clean)) throw new InputError("Invalid id");
   return (await load("catalog")).items.find(r=>r.id===clean) ?? null;
 }
+function flag(value,defaultValue){
+  if(value===undefined||value===null||value==="")return defaultValue;
+  if(value===true||value==="true")return true;
+  if(value===false||value==="false")return false;
+  throw new InputError("Invalid boolean filter");
+}
+async function plan(load,args){
+ const q=text(args.q,"q",200);
+ if(!q)throw new InputError("Provide a project description");
+ const i=await load("index");
+ return projectPlan(i.search_config.taxonomy,i.items,q,{freeOnly:flag(args.free_only,true),noKey:flag(args.no_key,false)});
+}
 async function callTool(load,name,args) {
   if (!plain(args)) throw new InputError("Invalid arguments");
   const tool=tools.find(t=>t.name===name);
   if (!tool || Object.keys(args).some(k=>!has(tool.inputSchema.properties,k)) || tool.inputSchema.required.some(k=>!has(args,k))) throw new InputError("Invalid tool or arguments");
+  if (name==="plan_project") return plan(load,args);
   if (name==="compare_apis") return compare(load,args.ids);
   if (name==="find_alternatives") return alternatives(load,args.id,args.limit);
   if (name==="find_documented_free_apis") {
@@ -181,6 +202,8 @@ export function dynamicOpenApi(origin){
   const id=param("id",{type:"string",maxLength:100,pattern:"^[a-z0-9-]+$"},"path",true);
   return {openapi:"3.1.0",info:{title:"Ronzapi Dynamic Catalogue API",version:"1.1.0",description:"Read-only metadata, not proxy access to providers. Price, authentication and licence are distinct. A snapshot is not a live upstream test."},servers:[{url:origin}],paths:{
     "/api/v1/search":get("Search bilingual catalogue",Object.entries(properties).map(([k,v])=>param(k,v))),
+    "/api/v1/project":get("Plan a project by topic",[param("q",properties.q,"query",true),param("free_only",{type:"boolean",default:true}),param("no_key",{type:"boolean",default:false})]),
+    "/api/v1/taxonomy":get("Sector and topic taxonomy with counts"),
     "/api/v1/stats":get("Snapshot counts"),"/api/v1/categories":get("Categories"),
     "/api/v1/apis/{id}":get("Entry details",[id]),
     "/api/v1/compare":get("Compare 2–4 comma-separated catalogue identifiers",[param("ids",{type:"string",example:"id1,id2"},"query",true)]),
@@ -219,6 +242,15 @@ export function handler(load) {
     if(request.method!=="GET")return rest({error:"GET required"},405);
     try {
       if(path==="/api/v1/dynamic-openapi.json") return rest(dynamicOpenApi(url.origin));
+      if(path==="/api/v1/project") {
+        const args=Object.fromEntries(url.searchParams);
+        if(Object.keys(args).some(k=>!["q","free_only","no_key"].includes(k)))throw new InputError("Unknown parameter");
+        return rest(await plan(load,args));
+      }
+      if(path==="/api/v1/taxonomy") {
+        const i=await load("index"), counts={};for(const r of i.items)for(const t of r.topics||[])counts[t]=(counts[t]||0)+1;
+        return rest({...i.search_config.taxonomy,topic_counts:counts});
+      }
       if(path==="/api/v1/search") {
         const args=Object.fromEntries(url.searchParams);
         if(Object.keys(args).some(k=>!has(properties,k)))throw new InputError("Unknown parameter");

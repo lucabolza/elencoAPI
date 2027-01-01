@@ -32,7 +32,7 @@ test("MCP initialize, tool discovery and tool calls",async()=>{
  const init=await (await call(rpcRequest("initialize",{protocolVersion:"2025-11-25"}))).json();
  assert.equal(init.result.protocolVersion,"2025-11-25");
  const listed=await (await call(rpcRequest("tools/list"))).json();
- assert.equal(listed.result.tools.length,8);
+ assert.equal(listed.result.tools.length,9);
  const res=await (await call(rpcRequest("tools/call",{name:"find_free_apis",arguments:{q:"weather",limit:2}}))).json();
  assert.ok(res.result.structuredContent.items.every(x=>x.auth==="none"));
  const mcp=await rpc({jsonrpc:"2.0",id:2,method:"tools/call",params:{name:"search_mcp_servers",arguments:{limit:2}}},load);
@@ -100,4 +100,23 @@ test("modern stateless MCP discovery and tool calls preserve legacy compatibilit
  assert.equal((await call(req("tools/list",{},{"Mcp-Method":"wrong"}))).status,400);
  assert.equal((await call(req("unknown/method"))).status,404);
  assert.equal((await call(req("tools/call",{name:"search_apis"}))).status,400);
+});
+test("taxonomy preserves all category IDs and tags match browser implementation",async()=>{
+ const {taxonomyTags}=await import("../taxonomy.mjs"),tax=index.search_config.taxonomy;
+ assert.deepEqual(tax.groups.flatMap(g=>g.categories).sort((a,b)=>a-b),Array.from({length:54},(_,i)=>i));
+ for(const r of index.items)assert.deepEqual(r.topics,taxonomyTags(tax,r.category_id,r.name,r.description.it,r.description.en));
+ const res=search(index,{topic:"rail",limit:10});
+ assert.ok(res.total>0);assert.ok(res.items.every(r=>r.topics.includes("rail")));
+ assert.throws(()=>search(index,{topic:"not-existing"}));
+ assert.ok(search(index,{group:"travel",limit:10}).items.every(r=>[27,47,48,50].includes(r.category_id)));
+});
+test("project planner recognises separate components, with strict free filters",async()=>{
+ const req=await call(new Request("https://ronzapi.example/api/v1/project?q=voli%20hotel%20treni%20meteo&free_only=true"));
+ assert.equal(req.status,200);const plan=await req.json();
+ for(const id of ["flights","lodging","rail","weather"])assert.ok(plan.components.some(c=>c.id===id),id);
+ assert.ok(plan.components.flatMap(c=>c.items).every(r=>["free_access","free_tier"].includes(r.pricing)));
+ const relaxed=await (await call(new Request("https://ronzapi.example/api/v1/project?q=voli%20hotel%20treni%20meteo&free_only=false"))).json();
+ assert.ok(relaxed.components.flatMap(c=>c.items).length>0);
+ const m=await rpc({jsonrpc:"2.0",id:2,method:"tools/call",params:{name:"plan_project",arguments:{q:"calcio e meteo",free_only:true}}},load);
+ assert.ok(m.result.structuredContent.components.some(c=>c.id==="football"));
 });

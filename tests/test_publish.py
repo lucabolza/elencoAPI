@@ -25,11 +25,11 @@ class PublishTests(unittest.TestCase):
             self.assertTrue(path.exists())
             self.assertIn("&lt;script&gt;",path.read_text())
             self.assertNotIn("<script>",path.read_text())
-            self.assertEqual(len(ElementTree.parse(out/"sitemap.xml").getroot()),14)
+            self.assertEqual(len(ElementTree.parse(out/"sitemap.xml").getroot()),16)
             status["url"].clear()
             publish_catalog.render(out,"https://example.com/",rows,status,cats,selection=[item["id"]])
             self.assertTrue(path.exists())
-            self.assertEqual(len(ElementTree.parse(out/"sitemap.xml").getroot()),14)
+            self.assertEqual(len(ElementTree.parse(out/"sitemap.xml").getroot()),16)
     def test_discovery_evidence_and_paid_inventory(self):
         cats={"it":[["Test","Descrizione","Idea"]],"en":[["Test","Description","Idea"]]}
         rows=[[0,"Public example","https://example.com/doc","test","No","",0,"","Description",""],

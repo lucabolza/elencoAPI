@@ -23,6 +23,21 @@ with sync_playwright() as p:
     assert '(1)' in page.locator('#mobile-filters').inner_text()
     page.locator('#f-nokey').click()
     page.locator('#mobile-filters').click()
+   assert page.locator('#group-nav [data-group]').count()==13
+   page.locator('[data-group="travel"]').click()
+   assert page.locator('#cats a').count()==4
+   page.locator('[data-group=""]').click()
+   page.locator('#topic-select').select_option('rail')
+   page.locator('#l li').first.wait_for()
+   assert page.locator('#h').inner_text() in ('Treni e ferrovie','Trains & railways')
+   page.locator('#back').click()
+   page.locator('#project-title').click()
+   page.locator('#project-query').fill('voli hotel treni meteo' if lang=='index.html' else 'flights hotels trains weather')
+   page.locator('#project-submit').click()
+   assert page.locator('#project-result .project-component').count()>=4
+   assert page.locator('#project-copy').is_visible()
+   assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1'),(width,lang,'project overflow')
+   page.locator('#project-title').click()
    page.locator('#q').fill('treni senza chiave' if lang=='index.html' else 'trains without key')
    page.locator('#l li').first.wait_for()
    assert page.locator('#l li').count()>=2

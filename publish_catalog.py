@@ -137,6 +137,17 @@ def license_reviews(directory):
             result[key]={k:row[k] for k in ("data_license","source","reviewed","notes")}
     return result
 
+def topic_normalize(value):
+    value = unicodedata.normalize("NFD", str(value))
+    value = "".join(c for c in value if not unicodedata.combining(c)).lower()
+    return re.sub(r"[^a-z0-9]+", " ", value).strip()
+
+
+def topic_tags(taxonomy, category, name, it, en):
+    text = " " + topic_normalize(name + " " + it + " " + en) + " "
+    return [t["id"] for t in taxonomy["topics"] if category in t["categories"] and any(" " + topic_normalize(term) + " " in text for term in t["terms"])]
+
+
 def records(data, status, categories, discovery=None, pricing=None, licenses=None):
     pricing = pricing or {}
     licenses = licenses or {}
@@ -178,6 +189,10 @@ def render(out, base, data, status, cats, selection=None, discovery_dir=None):
     discovery, paid = discovery_inventory(discovery_dir) if discovery_dir else ({}, [])
     prices = pricing_reviews(discovery_dir) if discovery_dir else {}
     items = records(data, status, cats, discovery, prices, license_reviews(discovery_dir))
+    taxonomy = json.loads((ROOT / "taxonomy.json").read_text(encoding="utf-8"))
+    for entry in items:
+        entry["topics"] = topic_tags(taxonomy, entry["category_id"], entry["name"], entry["description"]["it"], entry["description"]["en"])
+    dump(out, "api/v1/taxonomy.json", {**taxonomy,"topic_counts":dict(Counter(t for entry in items for t in entry["topics"]))})
     # Choose the initial 200 across categories from positive HTTPS examples.
     eligible = [r for r in items if r["kind"] == "api" and r["test"]["kind"] == "example" and r["test"]["state"] == "ok" and r["documentation"].startswith("https://") and r["description"]["it"] and r["description"]["en"]]
     groups = {}
@@ -244,8 +259,21 @@ def render(out, base, data, status, cats, selection=None, discovery_dir=None):
                 cards.append(f'<li><h3><a href="{esc(r["documentation"])}">{esc(r["name"])}</a></h3><p>{esc(r["description"][lang])}</p>{notes}<p class="meta">{esc(r["category"][lang])} · <a href="{esc(p["source"])}">{"Fonte ufficiale" if it else "Official source"}</a> · {esc(p["reviewed"])}</p></li>')
             sections.append(f'<h2>{label[0 if it else 1]} ({len(subset)})</h2><ul class="grid">{"".join(cards)}</ul>')
         save(lang, free_path, altroot+"free.html", free_title, free_intro, f'<h1>{free_title}</h1><p>{free_intro}</p><p><a href="{esc(base+paid_path)}">{paid_title}</a></p>{"".join(sections)}')
+        group_links = []
+        for g in taxonomy["groups"]:
+            slug_group = "group-" + g["id"] + ".html"
+            title = g[lang]
+            subset = [r for r in items if r["category_id"] in g["categories"]]
+            sublinks = "".join(f'<li><h2><a href="{esc(base+root+f"category-{i}.html")}">{esc(cats[lang][i][0])}</a></h2><p>{esc(cats[lang][i][1])}</p></li>' for i in g["categories"] if i < len(cats[lang]))
+            topiclinks = "".join(f'<li><a href="{esc(base+("" if it else "en.html")+"#topic-"+t["id"])}">{esc(t[lang])}</a></li>' for t in taxonomy["topics"] if set(t["categories"]) & set(g["categories"]) and any(t["id"] in r["topics"] for r in subset))
+            # Small fixtures have fewer legacy categories; omit empty groups.
+            if not subset:
+                continue
+            desc = (f"{len(subset)} risorse e API: esplora le categorie e gli argomenti." if it else f"{len(subset)} resources and APIs: browse categories and topics.")
+            save(lang,root+slug_group,altroot+slug_group,title,desc,f'<h1>{esc(title)}</h1><p>{esc(desc)}</p><ul class="grid">{sublinks}</ul><h2>{"Argomenti" if it else "Topics"}</h2><ul>{topiclinks}</ul>')
+            group_links.append(f'<li><a href="{esc(base+root+slug_group)}">{esc(title)} ({len(subset)})</a></li>')
         heading = "Categorie di API e dati" if it else "API and data categories"
-        save(lang, root+"index.html", altroot+"index.html", heading, heading, f'<h1>{heading}</h1><p>{len(items)} {"schede del catalogo" if it else "catalogue entries"}</p><p><a href="{esc(base+free_path)}">{free_title}</a> · <a href="{esc(base+paid_path)}">{paid_title}</a></p><ul class="grid">{"".join(catlinks)}</ul>')
+        save(lang, root+"index.html", altroot+"index.html", heading, heading, f'<h1>{heading}</h1><p>{len(items)} {"schede del catalogo" if it else "catalogue entries"}</p><p><a href="{esc(base+free_path)}">{free_title}</a> · <a href="{esc(base+paid_path)}">{paid_title}</a></p><h2>{"Settori" if it else "Sectors"}</h2><ul>{"".join(group_links)}</ul><h2>{"Categorie" if it else "Categories"}</h2><ul class="grid">{"".join(catlinks)}</ul>')
         for r in selected:
             title = r["name"]
             notice = "L'esito riguarda l'ultimo esempio osservato; non garantisce disponibilità, gratuità futura o diritto di redistribuzione." if it else "The result refers to the last observed example; it is not a guarantee of availability, future free access or redistribution rights."
@@ -263,18 +291,18 @@ def render(out, base, data, status, cats, selection=None, discovery_dir=None):
     dump(out, "api/v1/paid-candidates.json", {"version": "1", "count": len(paid), "items": paid,
          "notice": "Documented paid API access candidates, separate from the main catalogue; no account or subscription acquired."})
     # A lightweight index of IDs and text for offline browsing; no secrets or payloads.
-    index = [{"id": r["id"], "name": r["name"], "category": r["category"], "category_id": r["category_id"], "kind": r["kind"], "auth": r["auth"], "state": r["test"]["state"], "test_kind": r["test"]["kind"], "resource_type": r["resource_type"], "evidence": r["discovery_evidence"]["level"], "access_evidence": r["discovery_evidence"]["access"], "pricing": r["pricing"]["pricing"], "description": r["description"], "documentation": r["documentation"], "cors": r["cors"], "latency_ms": r["test"]["latency_ms"], "featured": r["featured"]} for r in items]
+    index = [{"id": r["id"], "name": r["name"], "category": r["category"], "category_id": r["category_id"], "kind": r["kind"], "auth": r["auth"], "state": r["test"]["state"], "test_kind": r["test"]["kind"], "resource_type": r["resource_type"], "evidence": r["discovery_evidence"]["level"], "access_evidence": r["discovery_evidence"]["access"], "pricing": r["pricing"]["pricing"], "pricing_note":r["pricing"].get("notes",""), "pricing_source":r["pricing"].get("source"), "description": r["description"], "documentation": r["documentation"], "cors": r["cors"], "latency_ms": r["test"]["latency_ms"], "featured": r["featured"], "topics":r["topics"], "data_license":r["data_license"]["data_license"]} for r in items]
     for r in index:
         r["_n"] = normalize(r["name"])
         r["_d"] = normalize(r["description"]["it"]+" "+r["description"]["en"])
         r["_c"] = normalize(r["category"]["it"]+" "+r["category"]["en"])
     index.sort(key=lambda r:(r["_n"], r["id"]))
     search_config = {"synonyms": (ROOT / "sinonimi.txt").read_text(encoding="utf-8"),
-                     "categories": [{"it": it[0], "dit": it[1], "en": en[0], "den": en[1]} for it, en in zip(cats["it"], cats["en"])]}
+                     "taxonomy": taxonomy, "categories": [{"it": it[0], "dit": it[1], "en": en[0], "den": en[1]} for it, en in zip(cats["it"], cats["en"])]}
     dump(out, "api/v1/index.json", {"version": "1", "snapshot": status.get("data"), "count": len(index), "items": index, "search_config": search_config})
     # Versioned public files work on static hosting without a Worker.
     paths = {}
-    for filename, summary in (("catalog.json", "Full catalogue metadata"), ("index.json", "Search index"), ("sources.json", "Source and terms notice"), ("quality.json", "Evidence and category quality summary"), ("paid-candidates.json", "Separate paid API candidates")):
+    for filename, summary in (("catalog.json", "Full catalogue metadata"), ("index.json", "Search index"), ("sources.json", "Source and terms notice"), ("quality.json", "Evidence and category quality summary"), ("paid-candidates.json", "Separate paid API candidates"), ("taxonomy.json", "Stable categories, thematic groups and topics")):
         paths["/api/v1/" + filename] = {"get": {"summary": summary, "responses": {"200": {"description": "JSON document", "content": {"application/json": {"schema": {"type": "object"}}}}}}}
     dump(out, "api/v1/openapi.json", {"openapi": "3.1.0", "info": {"title": "Ronzapi Static Catalogue", "version": "1.0.0", "description": "Read-only catalogue metadata. Provider terms and individual sources remain unverified."}, "servers": [{"url": base.rstrip("/")}], "paths": paths})
     for lang in ("it", "en"):
@@ -283,7 +311,7 @@ def render(out, base, data, status, cats, selection=None, discovery_dir=None):
         alt = f"discover/{'en' if it else 'it'}/api.html"
         title = "API per sviluppatori" if it else "Developer API"
         intro = "Scarica gratuitamente i metadati del catalogo. Non include dati dei fornitori né garantisce condizioni di utilizzo." if it else "Download catalogue metadata for free. Upstream provider data is not included; provider terms are not guaranteed."
-        links = "".join(f'<li><a href="{esc(base+"api/v1/"+f)}">{esc(f)}</a></li>' for f in ("catalog.json", "index.json", "sources.json", "quality.json", "paid-candidates.json", "openapi.json"))
+        links = "".join(f'<li><a href="{esc(base+"api/v1/"+f)}">{esc(f)}</a></li>' for f in ("catalog.json", "index.json", "sources.json", "quality.json", "paid-candidates.json", "taxonomy.json", "openapi.json"))
         paid_info = ("Le API a pagamento documentate sono separate dal catalogo principale; i costi non accertati restano da verificare." if it else "Documented paid API candidates are separate from the main catalogue; unconfirmed costs require review.")
         remote = ("Anteprima REST su Cloudflare Free (snapshot, non sincronizzato automaticamente): " if it else "Cloudflare Free REST preview (snapshot, not automatically synchronized): ") + '<a href="https://ronzapi.lukabolza.workers.dev/api/v1/stats">REST stats</a> · <a href="https://ronzapi.lukabolza.workers.dev/api/v1/dynamic-openapi.json">OpenAPI REST</a> · <a href="https://ronzapi.lukabolza.workers.dev/playground">API Playground</a> · <a href="https://ronzapi.lukabolza.workers.dev/api/v1/search?q=meteo">REST search</a> · <a href="https://ronzapi.lukabolza.workers.dev/mcp">MCP endpoint (POST)</a>. ' + ("MCP remoto: compatibilità con i client ancora da verificare." if it else "Remote MCP: client compatibility remains to be verified.")
         save(lang, path, alt, title, intro, f'<h1>{title}</h1><p>{intro}</p><ul>{links}</ul><p>{paid_info}</p><p>{remote}</p><p><a href="https://github.com/lucabolza/elencoAPI">GitHub · README</a></p>')

@@ -7,3 +7,5 @@ HDX HAPI	28	api	https://hdx-hapi.readthedocs.io/en/latest/		GET	unknown	document
 Open Contracting Data Registry	28	static_feed	https://data.open-contracting.org/en/		GET	unknown	documentation	Bulk public procurement datasets; review terms per publisher.
 Huwise Explore API	28	candidate	https://help.opendatasoft.com/apis/ods-explore-v2/explore_v2.1.html		GET	unknown	documentation	Platform API; access and terms vary by individual portal.
 MediaWiki REST API	34	candidate	https://www.mediawiki.org/wiki/API:REST_API/en		GET	unknown	documentation	Check existing Wikimedia/Wikipedia aliases and content-level rights.
+Mobility Database	48	static_feed	https://mobilitydatabase.org/		GET	unknown	documentation	Free feed catalogue; API account required; data licence depends on publisher. https://beta.mobilitydatabase.org/faq
+Geoapify Places API	27	api	https://apidocs.geoapify.com/docs/places/		GET	key_documented	documentation	Official Places API with documented free quota; no hotel availability or booking.

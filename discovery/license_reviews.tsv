@@ -5,3 +5,5 @@ category	name	documentation	data_license	source	reviewed	notes
 34	Wikidata	https://www.wikidata.org/w/api.php?action=help	CC0-1.0	https://www.wikidata.org/wiki/Wikidata:Licensing	2027-01-02	Only structured data; text in other namespaces is CC BY-SA 4.0.
 27	OpenStreetMap	http://wiki.openstreetmap.org/wiki/API	ODbL-1.0	https://www.openstreetmap.org/copyright	2027-01-02	OSM data requires attribution and applicable share-alike; API usage policy separate.
 27	Nominatim	https://nominatim.org/release-docs/latest/api/Overview/	ODbL-1.0	https://www.openstreetmap.org/copyright	2027-01-02	Underlying OSM data; public Nominatim instance has separate restrictive usage policy.
+48	Digitraffic	https://www.digitraffic.fi/en/	CC BY 4.0	https://www.digitraffic.fi/en/terms-of-service/	2027-01-02	Fintraffic open data; attribution and change notices required.
+51	Open Movie Database	http://www.omdbapi.com/	CC BY-NC 4.0	https://www.omdbapi.com/apikey.aspx	2027-01-02	Non-commercial content licence; free key limited to 1000 requests daily.

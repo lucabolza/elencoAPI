@@ -50,3 +50,6 @@ category	name	documentation	pricing	source	reviewed	notes
 24	TheMealDB	https://www.themealdb.com/api.php	development_only	https://www.themealdb.com/api.php	2027-01-01	Chiave di test 1 per sviluppo/istruzione; pubblicazione sugli app store richiede supporto a pagamento.
 24	TheCocktailDB	https://www.thecocktaildb.com/api.php	development_only	https://www.thecocktaildb.com/documentation	2027-01-01	Chiave di test 1 per sviluppo/istruzione; produzione pubblica richiede Premium.
 48	OurAirports — airport datasets	https://ourairports.com/data/	free_access	https://ourairports.com/data/	2027-01-02	CSV datasets publicly available; not live flights.
+48	Digitraffic	https://www.digitraffic.fi/en/	free_access	https://www.digitraffic.fi/en/service-overview/	2027-01-02	Dati stradali, ferroviari e marittimi finlandesi gratuiti; rispettare licenza CC BY 4.0 e limiti.
+48	Transport for Switzerland	https://opentransportdata.swiss/en/	free_access	https://opentransportdata.swiss/en/limits-and-costs/	2027-01-02	File e servizi in linea di principio gratuiti, limiti differenziati e termini della piattaforma.
+27	Geoapify Places API	https://apidocs.geoapify.com/docs/places/	free_tier	https://apidocs.geoapify.com/docs/places/places/	2027-01-02	Fino a 3000 richieste al giorno dichiarate per il piano gratuito; verificare quote, attribuzione e condizioni.

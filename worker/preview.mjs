@@ -11,6 +11,6 @@ export default {async fetch(request){
   const response=await serve(request);
   if(response)return response;
   if(u.pathname==="/")return Response.redirect(origin,302);
-  if(["/api/v1/catalog.json","/api/v1/index.json","/api/v1/openapi.json","/api/v1/quality.json","/api/v1/sources.json","/api/v1/paid-candidates.json"].includes(u.pathname))return Response.redirect(origin+u.pathname.slice(1),302);
+  if(["/api/v1/catalog.json","/api/v1/index.json","/api/v1/openapi.json","/api/v1/quality.json","/api/v1/taxonomy.json","/api/v1/sources.json","/api/v1/paid-candidates.json"].includes(u.pathname))return Response.redirect(origin+u.pathname.slice(1),302);
   return new Response("Not found",{status:404});
 }};

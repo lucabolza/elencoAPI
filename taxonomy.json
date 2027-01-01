@@ -1,0 +1,936 @@
+{
+  "version": 1,
+  "groups": [
+    {
+      "id": "travel",
+      "it": "Viaggi, mappe e mobilità",
+      "en": "Travel, maps & mobility",
+      "categories": [
+        27,
+        47,
+        48,
+        50
+      ]
+    },
+    {
+      "id": "sports",
+      "it": "Sport e fitness",
+      "en": "Sports & fitness",
+      "categories": [
+        44
+      ]
+    },
+    {
+      "id": "food-health",
+      "it": "Cibo, salute e benessere",
+      "en": "Food, health & wellness",
+      "categories": [
+        24,
+        29
+      ]
+    },
+    {
+      "id": "media",
+      "it": "Cinema, musica e intrattenimento",
+      "en": "Film, music & entertainment",
+      "categories": [
+        2,
+        20,
+        26,
+        32,
+        51
+      ]
+    },
+    {
+      "id": "money",
+      "it": "Economia, finanza e commercio",
+      "en": "Business, finance & commerce",
+      "categories": [
+        6,
+        8,
+        12,
+        23,
+        30,
+        42
+      ]
+    },
+    {
+      "id": "dev",
+      "it": "Sviluppo e produttività",
+      "en": "Development & productivity",
+      "categories": [
+        5,
+        10,
+        11,
+        13,
+        14,
+        17,
+        35,
+        45,
+        46
+      ]
+    },
+    {
+      "id": "ai",
+      "it": "Intelligenza artificiale e MCP",
+      "en": "Artificial intelligence & MCP",
+      "categories": [
+        31,
+        53
+      ]
+    },
+    {
+      "id": "communications",
+      "it": "Comunicazione e social",
+      "en": "Communications & social",
+      "categories": [
+        19,
+        38,
+        43,
+        49
+      ]
+    },
+    {
+      "id": "security",
+      "it": "Sicurezza e antifrode",
+      "en": "Security & fraud prevention",
+      "categories": [
+        3,
+        25,
+        41
+      ]
+    },
+    {
+      "id": "public",
+      "it": "Dati pubblici e amministrazioni",
+      "en": "Public data & government",
+      "categories": [
+        0,
+        28,
+        34,
+        36
+      ]
+    },
+    {
+      "id": "knowledge",
+      "it": "Cultura, istruzione e scienza",
+      "en": "Culture, education & science",
+      "categories": [
+        4,
+        7,
+        9,
+        15,
+        18,
+        22,
+        33,
+        37,
+        39,
+        40
+      ]
+    },
+    {
+      "id": "environment",
+      "it": "Ambiente, natura e meteo",
+      "en": "Environment, nature & weather",
+      "categories": [
+        1,
+        16,
+        21,
+        52
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "id": "flights",
+      "it": "Voli e aeroporti",
+      "en": "Flights & airports",
+      "categories": [
+        48,
+        27
+      ],
+      "terms": [
+        "flight",
+        "flights",
+        "aviation",
+        "airline",
+        "airlines",
+        "airport",
+        "airports",
+        "aereo",
+        "aerei",
+        "aeroporto",
+        "aeroporti",
+        "voli",
+        "volo",
+        "air traffic"
+      ]
+    },
+    {
+      "id": "lodging",
+      "it": "Hotel e alloggi",
+      "en": "Hotels & accommodation",
+      "categories": [
+        27,
+        48,
+        42
+      ],
+      "terms": [
+        "hotel",
+        "hotels",
+        "hostel",
+        "hostels",
+        "lodging",
+        "accommodation",
+        "airbnb",
+        "alberghi",
+        "albergo",
+        "alloggi",
+        "alloggio"
+      ]
+    },
+    {
+      "id": "rail",
+      "it": "Treni e ferrovie",
+      "en": "Trains & railways",
+      "categories": [
+        0,
+        48,
+        27
+      ],
+      "terms": [
+        "train",
+        "trains",
+        "railway",
+        "railways",
+        "railroad",
+        "railroads",
+        "treno",
+        "treni",
+        "ferrovia",
+        "ferrovie",
+        "stazioni ferroviarie"
+      ]
+    },
+    {
+      "id": "transit",
+      "it": "Autobus e trasporto pubblico",
+      "en": "Buses & public transport",
+      "categories": [
+        0,
+        48,
+        27
+      ],
+      "terms": [
+        "bus",
+        "buses",
+        "autobus",
+        "tram",
+        "subway",
+        "metro",
+        "gtfs",
+        "public transport",
+        "trasporto pubblico"
+      ]
+    },
+    {
+      "id": "road",
+      "it": "Traffico e veicoli",
+      "en": "Traffic & vehicles",
+      "categories": [
+        0,
+        48,
+        50,
+        27
+      ],
+      "terms": [
+        "traffic",
+        "road",
+        "roads",
+        "traffico",
+        "strade",
+        "vehicle",
+        "vehicles",
+        "automobile",
+        "automobili",
+        "cars",
+        "car",
+        "autostrada"
+      ]
+    },
+    {
+      "id": "ev",
+      "it": "Auto elettriche e ricarica",
+      "en": "Electric vehicles & charging",
+      "categories": [
+        48,
+        50,
+        21,
+        27
+      ],
+      "terms": [
+        "electric vehicle",
+        "electric vehicles",
+        "charging station",
+        "charging stations",
+        "colonnine",
+        "ricarica"
+      ]
+    },
+    {
+      "id": "tourism",
+      "it": "Turismo e itinerari",
+      "en": "Tourism & itineraries",
+      "categories": [
+        27,
+        48,
+        22
+      ],
+      "terms": [
+        "tourism",
+        "tourist",
+        "travel",
+        "itinerary",
+        "itineraries",
+        "attractions",
+        "turismo",
+        "itinerari",
+        "attrazioni",
+        "viaggi",
+        "luoghi di interesse"
+      ]
+    },
+    {
+      "id": "maps",
+      "it": "Mappe e geocoding",
+      "en": "Maps & geocoding",
+      "categories": [
+        27,
+        48,
+        0
+      ],
+      "terms": [
+        "map",
+        "maps",
+        "geocoding",
+        "geolocation",
+        "coordinates",
+        "mapping",
+        "mappe",
+        "mappa",
+        "geografia",
+        "coordinate",
+        "geolocalizzazione"
+      ]
+    },
+    {
+      "id": "football",
+      "it": "Calcio",
+      "en": "Football (soccer)",
+      "categories": [
+        44
+      ],
+      "terms": [
+        "soccer",
+        "football",
+        "calcio",
+        "serie a",
+        "champions league",
+        "statsbomb"
+      ]
+    },
+    {
+      "id": "basketball",
+      "it": "Basket",
+      "en": "Basketball",
+      "categories": [
+        44
+      ],
+      "terms": [
+        "basketball",
+        "basket",
+        "NBA",
+        "Euroleague",
+        "pallacanestro"
+      ]
+    },
+    {
+      "id": "tennis",
+      "it": "Tennis",
+      "en": "Tennis",
+      "categories": [
+        44
+      ],
+      "terms": [
+        "tennis",
+        "ATP",
+        "WTA"
+      ]
+    },
+    {
+      "id": "motorsport",
+      "it": "Motori e Formula 1",
+      "en": "Motorsport & Formula 1",
+      "categories": [
+        44,
+        50
+      ],
+      "terms": [
+        "formula 1",
+        "f1",
+        "motorsport",
+        "motogp"
+      ]
+    },
+    {
+      "id": "fitness",
+      "it": "Allenamento e fitness",
+      "en": "Exercise & fitness",
+      "categories": [
+        44,
+        29
+      ],
+      "terms": [
+        "fitness",
+        "workout",
+        "workouts",
+        "exercise",
+        "exercises",
+        "training",
+        "allenamento",
+        "allenamenti",
+        "esercizi"
+      ]
+    },
+    {
+      "id": "recipes",
+      "it": "Ricette e cucina",
+      "en": "Recipes & cooking",
+      "categories": [
+        24
+      ],
+      "terms": [
+        "recipe",
+        "recipes",
+        "cooking",
+        "ricetta",
+        "ricette",
+        "cucina",
+        "piatti",
+        "meal",
+        "meals",
+        "cocktail",
+        "cocktails"
+      ]
+    },
+    {
+      "id": "nutrition",
+      "it": "Nutrizione e prodotti alimentari",
+      "en": "Nutrition & food products",
+      "categories": [
+        24,
+        29
+      ],
+      "terms": [
+        "nutrition",
+        "nutritional",
+        "nutrient",
+        "nutrients",
+        "calorie",
+        "calories",
+        "nutritionist",
+        "nutrizione",
+        "alimentari",
+        "alimenti",
+        "ingredienti",
+        "ingredients",
+        "allergeni"
+      ]
+    },
+    {
+      "id": "food-safety",
+      "it": "Sicurezza alimentare",
+      "en": "Food safety",
+      "categories": [
+        24,
+        42,
+        28
+      ],
+      "terms": [
+        "food safety",
+        "food recall",
+        "food recalls",
+        "richiami alimentari",
+        "allerte alimentari"
+      ]
+    },
+    {
+      "id": "movies",
+      "it": "Film e cinema",
+      "en": "Movies & cinema",
+      "categories": [
+        51
+      ],
+      "terms": [
+        "movie",
+        "movies",
+        "cinema",
+        "film",
+        "films",
+        "box office"
+      ]
+    },
+    {
+      "id": "streaming",
+      "it": "Streaming legale e disponibilità",
+      "en": "Legal streaming & availability",
+      "categories": [
+        51
+      ],
+      "terms": [
+        "streaming",
+        "watch providers",
+        "watch provider",
+        "watch availability",
+        "piattaforme streaming"
+      ]
+    },
+    {
+      "id": "tv",
+      "it": "Serie TV e palinsesti",
+      "en": "TV series & schedules",
+      "categories": [
+        51
+      ],
+      "terms": [
+        "tv",
+        "television",
+        "tv series",
+        "tv shows",
+        "serie tv",
+        "serie televisive",
+        "palinsesti",
+        "palinsesto",
+        "episodes",
+        "episodi"
+      ]
+    },
+    {
+      "id": "music",
+      "it": "Musica e podcast",
+      "en": "Music & podcasts",
+      "categories": [
+        32
+      ],
+      "terms": [
+        "music",
+        "songs",
+        "song",
+        "podcast",
+        "podcasts",
+        "musica",
+        "brani",
+        "artisti",
+        "album"
+      ]
+    },
+    {
+      "id": "weather",
+      "it": "Meteo e previsioni",
+      "en": "Weather & forecasts",
+      "categories": [
+        52,
+        21,
+        0
+      ],
+      "terms": [
+        "weather",
+        "forecast",
+        "forecasts",
+        "meteo",
+        "previsioni",
+        "meteorologia",
+        "temperatura",
+        "temperature"
+      ]
+    },
+    {
+      "id": "air-quality",
+      "it": "Qualità dell'aria",
+      "en": "Air quality",
+      "categories": [
+        21,
+        52,
+        0
+      ],
+      "terms": [
+        "air quality",
+        "air pollution",
+        "qualita aria",
+        "qualita dell'aria",
+        "inquinamento"
+      ]
+    },
+    {
+      "id": "climate",
+      "it": "Clima e ambiente",
+      "en": "Climate & environment",
+      "categories": [
+        21,
+        52,
+        40
+      ],
+      "terms": [
+        "climate",
+        "climate change",
+        "emissions",
+        "clima",
+        "emissioni",
+        "ambiente",
+        "environmental"
+      ]
+    },
+    {
+      "id": "energy",
+      "it": "Energia e reti elettriche",
+      "en": "Energy & power grids",
+      "categories": [
+        21,
+        0
+      ],
+      "terms": [
+        "energy",
+        "electricity",
+        "power grid",
+        "energia",
+        "elettricita",
+        "rinnovabili",
+        "renewable",
+        "solar"
+      ]
+    },
+    {
+      "id": "finance",
+      "it": "Mercati e titoli",
+      "en": "Markets & securities",
+      "categories": [
+        23
+      ],
+      "terms": [
+        "stocks",
+        "stock market",
+        "equities",
+        "finance",
+        "financial",
+        "azioni",
+        "borsa",
+        "finanza",
+        "mercati",
+        "titoli"
+      ]
+    },
+    {
+      "id": "currency",
+      "it": "Valute e cambi",
+      "en": "Currencies & exchange",
+      "categories": [
+        12,
+        23
+      ],
+      "terms": [
+        "currency",
+        "currencies",
+        "exchange rate",
+        "exchange rates",
+        "forex",
+        "valuta",
+        "valute",
+        "cambi",
+        "cambio"
+      ]
+    },
+    {
+      "id": "crypto",
+      "it": "Criptovalute",
+      "en": "Cryptocurrency",
+      "categories": [
+        6,
+        23
+      ],
+      "terms": [
+        "crypto",
+        "cryptocurrency",
+        "cryptocurrencies",
+        "bitcoin",
+        "blockchain",
+        "criptovalute"
+      ]
+    },
+    {
+      "id": "shopping",
+      "it": "Prodotti e offerte",
+      "en": "Products & shopping",
+      "categories": [
+        42,
+        8,
+        24
+      ],
+      "terms": [
+        "shopping",
+        "products",
+        "product",
+        "offers",
+        "prezzi",
+        "offerte",
+        "prodotti",
+        "negozi",
+        "ecommerce",
+        "e-commerce"
+      ]
+    },
+    {
+      "id": "jobs",
+      "it": "Lavoro e offerte",
+      "en": "Jobs & employment",
+      "categories": [
+        30
+      ],
+      "terms": [
+        "job",
+        "jobs",
+        "career",
+        "employment",
+        "vacancy",
+        "vacancies",
+        "lavoro",
+        "offerte di lavoro"
+      ]
+    },
+    {
+      "id": "procurement",
+      "it": "Appalti pubblici",
+      "en": "Public procurement",
+      "categories": [
+        28,
+        0
+      ],
+      "terms": [
+        "procurement",
+        "contract",
+        "contracts",
+        "tenders",
+        "appalti",
+        "appalto",
+        "bandi",
+        "contratti"
+      ]
+    },
+    {
+      "id": "education",
+      "it": "Università e istruzione",
+      "en": "Universities & education",
+      "categories": [
+        18,
+        7,
+        28
+      ],
+      "terms": [
+        "education",
+        "university",
+        "universities",
+        "school",
+        "schools",
+        "istruzione",
+        "universita",
+        "scuola",
+        "scuole",
+        "courses",
+        "corsi"
+      ]
+    },
+    {
+      "id": "research",
+      "it": "Ricerca scientifica",
+      "en": "Scientific research",
+      "categories": [
+        40,
+        7,
+        34
+      ],
+      "terms": [
+        "research",
+        "scientific literature",
+        "publications",
+        "research papers",
+        "ricerca scientifica",
+        "articoli scientifici",
+        "pubblicazioni",
+        "doi"
+      ]
+    },
+    {
+      "id": "llm",
+      "it": "Modelli linguistici e AI",
+      "en": "Language models & AI",
+      "categories": [
+        31
+      ],
+      "terms": [
+        "llm",
+        "language model",
+        "language models",
+        "chatbot",
+        "generative ai",
+        "intelligenza artificiale",
+        "modelli linguistici"
+      ]
+    },
+    {
+      "id": "mcp",
+      "it": "Server MCP",
+      "en": "MCP servers",
+      "categories": [
+        53
+      ],
+      "terms": [
+        "mcp",
+        "model context protocol"
+      ]
+    },
+    {
+      "id": "auth",
+      "it": "Login e autenticazione",
+      "en": "Login & authentication",
+      "categories": [
+        5,
+        14
+      ],
+      "terms": [
+        "authentication",
+        "authenticate",
+        "oauth",
+        "identity",
+        "login",
+        "accesso",
+        "autenticazione"
+      ]
+    },
+    {
+      "id": "security",
+      "it": "Sicurezza informatica",
+      "en": "Cybersecurity",
+      "categories": [
+        3,
+        25,
+        41
+      ],
+      "terms": [
+        "cybersecurity",
+        "malware",
+        "vulnerability",
+        "vulnerabilities",
+        "threats",
+        "security",
+        "sicurezza",
+        "vulnerabilita"
+      ]
+    },
+    {
+      "id": "email",
+      "it": "Email e notifiche",
+      "en": "Email & notifications",
+      "categories": [
+        19,
+        43
+      ],
+      "terms": [
+        "email",
+        "e-mail",
+        "notifications",
+        "notification",
+        "newsletter",
+        "posta",
+        "notifiche"
+      ]
+    },
+    {
+      "id": "images",
+      "it": "Immagini e fotografie",
+      "en": "Images & photography",
+      "categories": [
+        39,
+        4,
+        31
+      ],
+      "terms": [
+        "image",
+        "images",
+        "photos",
+        "photographs",
+        "fotografia",
+        "fotografie",
+        "foto",
+        "immagini"
+      ]
+    },
+    {
+      "id": "shipping",
+      "it": "Spedizioni e logistica",
+      "en": "Shipping & logistics",
+      "categories": [
+        47,
+        48
+      ],
+      "terms": [
+        "shipping",
+        "logistics",
+        "tracking",
+        "parcels",
+        "parcel",
+        "spedizioni",
+        "spedizione",
+        "pacchi",
+        "logistica"
+      ]
+    },
+    {
+      "id": "books",
+      "it": "Libri e biblioteche",
+      "en": "Books & libraries",
+      "categories": [
+        7
+      ],
+      "terms": [
+        "books",
+        "book",
+        "library",
+        "libraries",
+        "libri",
+        "libro",
+        "biblioteche",
+        "biblioteca",
+        "ISBN"
+      ]
+    },
+    {
+      "id": "events",
+      "it": "Eventi e biglietti",
+      "en": "Events & tickets",
+      "categories": [
+        22,
+        9
+      ],
+      "terms": [
+        "events",
+        "event",
+        "tickets",
+        "ticket",
+        "concert",
+        "concerts",
+        "eventi",
+        "biglietti",
+        "concerti"
+      ]
+    }
+  ]
+}
