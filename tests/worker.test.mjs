@@ -1,0 +1,49 @@
+import assert from "node:assert/strict";
+import {test} from "node:test";
+import {readFile} from "node:fs/promises";
+import {handler,search,rpc} from "../worker/worker.mjs";
+const index=JSON.parse(await readFile(new URL("../_sito/api/v1/index.json",import.meta.url)));
+const catalog=JSON.parse(await readFile(new URL("../_sito/api/v1/catalog.json",import.meta.url)));
+const load=async key=>key==="catalog"?catalog:index;
+const call=handler(load);
+const rpcRequest=(method,params={},id=1,headers={})=>new Request("https://ronzapi.example/mcp",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json, text/event-stream",...headers},body:JSON.stringify({jsonrpc:"2.0",id,method,params})});
+test("real catalogue: metadata and uniqueness",()=>{
+ assert.ok(index.count>4000);assert.equal(catalog.count,index.count);assert.equal(new Set(index.items.map(x=>x.id)).size,index.count);
+ assert.ok(catalog.items.every(x=>x.provider_license==="unverified"));
+});
+test("search bilingual, bounded, and reported auth",()=>{
+ for(const q of ["weather","meteo","football","calcio"]){const r=search(index,{q,limit:10,auth:"none"});assert.ok(r.total>0,q);assert.ok(r.items.every(x=>x.auth==="none"));assert.ok(r.items.length<=10);}
+ assert.throws(()=>search(index,{limit:51}));
+ assert.throws(()=>search(index,{limit:"-1"}));
+ assert.throws(()=>search(index,{state:"unknown-state"}));
+});
+test("REST stats, lookup, paging, methods",async()=>{
+ const stats=await (await call(new Request("https://ronzapi.example/api/v1/stats"))).json();
+ assert.equal(stats.count,index.count);
+ const p=await (await call(new Request("https://ronzapi.example/api/v1/search?q=meteo&limit=3"))).json();
+ assert.ok(p.total>0);assert.equal(p.items.length,3);
+ const r=await call(new Request("https://ronzapi.example/api/v1/apis/"+p.items[0].id));
+ assert.equal(r.status,200);assert.equal((await r.json()).id,p.items[0].id);
+ assert.equal((await call(new Request("https://ronzapi.example/api/v1/apis/not-a-real-entry"))).status,404);
+ assert.equal((await call(new Request("https://ronzapi.example/api/v1/search?url=https://example.com"))).status,400);
+ assert.equal((await call(new Request("https://ronzapi.example/api/v1/search",{method:"POST"}))).status,405);
+});
+test("MCP initialize, tool discovery and tool calls",async()=>{
+ const init=await (await call(rpcRequest("initialize",{protocolVersion:"2025-11-25"}))).json();
+ assert.equal(init.result.protocolVersion,"2025-11-25");
+ const listed=await (await call(rpcRequest("tools/list"))).json();
+ assert.equal(listed.result.tools.length,5);
+ const res=await (await call(rpcRequest("tools/call",{name:"find_free_apis",arguments:{q:"weather",limit:2}}))).json();
+ assert.ok(res.result.structuredContent.items.every(x=>x.auth==="none"));
+ const mcp=await rpc({jsonrpc:"2.0",id:2,method:"tools/call",params:{name:"search_mcp_servers",arguments:{limit:2}}},load);
+ assert.ok(mcp.result.structuredContent.items.every(x=>x.kind==="mcp"));
+ const bad=await (await call(rpcRequest("tools/call",{name:"search_apis",arguments:{url:"http://127.0.0.1"}}))).json();
+ assert.equal(bad.result.isError,true);
+});
+test("MCP protocol errors and origin",async()=>{
+ assert.equal((await call(rpcRequest("ping",{},1,{Origin:"https://other.example"}))).status,403);
+ assert.equal((await call(new Request("https://ronzapi.example/mcp"))).status,405);
+ const invalid=await (await call(rpcRequest("unknown"))).json();assert.equal(invalid.error.code,-32601);
+ const n=await call(new Request("https://ronzapi.example/mcp",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({jsonrpc:"2.0",method:"notifications/initialized"})}));assert.equal(n.status,202);
+ const large=await call(rpcRequest("ping",{a:"x".repeat(17000)}));assert.equal(large.status,413);
+});
