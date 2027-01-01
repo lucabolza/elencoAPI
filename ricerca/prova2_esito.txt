@@ -1,0 +1,3 @@
+wikidata 1686
+candidati 16771
+ok 11058 Counter({'Navigation & Geo/Maps': 7155, 'Government & Open Data': 1919, 'Science': 1852, 'Statistics & Economy': 132}) [('US', 3571), ('CA', 481), ('FR', 440), ('IT', 417), ('DE', 382), ('JP', 356), ('', 341), ('GB', 304), ('ES', 287), ('TH', 236), ('ID', 229), ('BR', 217), ('NL', 185), ('AR', 174), ('AU', 158), ('CO', 119), ('PL', 118), ('NZ', 112), ('EU', 107), ('CZ', 106), ('HR', 102), ('GR', 94), ('PT', 89), ('BE', 88), ('SE', 85)]
