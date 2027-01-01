@@ -1,0 +1,20 @@
+name: Registri
+on:
+  push:
+    branches: [ricerca-esempi]
+    paths: ["ricerca/registri.py"]
+permissions:
+  contents: write
+jobs:
+  scarica:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: ricerca-esempi}
+      - run: python3 -u ricerca/registri.py | tee ricerca/registri_esito.txt
+      - run: |
+          find ricerca/registri -size +45M -exec gzip -9 {} +
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ricerca && git commit -m "Registri pubblici di API" && git push
