@@ -25,11 +25,11 @@ class PublishTests(unittest.TestCase):
             self.assertTrue(path.exists())
             self.assertIn("&lt;script&gt;",path.read_text())
             self.assertNotIn("<script>",path.read_text())
-            self.assertEqual(len(ElementTree.parse(out/"sitemap.xml").getroot()),12)
+            self.assertEqual(len(ElementTree.parse(out/"sitemap.xml").getroot()),14)
             status["url"].clear()
             publish_catalog.render(out,"https://example.com/",rows,status,cats,selection=[item["id"]])
             self.assertTrue(path.exists())
-            self.assertEqual(len(ElementTree.parse(out/"sitemap.xml").getroot()),12)
+            self.assertEqual(len(ElementTree.parse(out/"sitemap.xml").getroot()),14)
     def test_discovery_evidence_and_paid_inventory(self):
         cats={"it":[["Test","Descrizione","Idea"]],"en":[["Test","Description","Idea"]]}
         rows=[[0,"Public example","https://example.com/doc","test","No","",0,"","Description",""],
@@ -71,6 +71,11 @@ class PublishTests(unittest.TestCase):
             self.assertEqual(result["items"][1]["pricing"]["pricing"],"unknown")
             index=json.loads((out/"api/v1/index.json").read_text())
             self.assertEqual([r["pricing"] for r in index["items"]],["free_tier","unknown"])
+            free=(out/"discover/it/free.html").read_text()
+            self.assertIn("Piano gratuito con limiti (1)",free)
+            self.assertIn("https://example.com/pricing",free)
+            self.assertNotIn("https://other.example/doc",free)
+            self.assertIn("Free plan with limits (1)",(out/"discover/en/free.html").read_text())
             review.write_text(header+record.replace("https://example.com/pricing","http://example.com/pricing"))
             with self.assertRaises(ValueError):
                 publish_catalog.render(out,"https://catalog.example/",rows,{},cats,discovery_dir=inv)

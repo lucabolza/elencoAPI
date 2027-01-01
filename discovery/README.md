@@ -111,3 +111,13 @@ pricing inventory records exact catalogue identities, official pricing
 sources, date and usage limitations. Unreviewed entries are explicitly
 unknown. Documentary evidence does not imply a successful call or a
 redistribution licence. No keys, subscriptions or paid API calls were used.
+
+## Pricing pass 2 and transport
+
+22 additional entries have pricing evidence (42 total). IPinfo Lite is a
+distinct free product; Japan ODPT and Vienna Wiener Linien are documented
+transport sources, with pricing still unknown. Ireland NTA was already
+present and was not duplicated. Official provider terms and quotas are
+linked from the bilingual free-access landing pages. No upstream accounts,
+API calls or subscriptions were created. English pages show provider
+sources and catalogue descriptions; the detailed pricing notes are Italian.

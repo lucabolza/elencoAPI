@@ -19,3 +19,25 @@ category	name	documentation	pricing	source	reviewed	notes
 16	NASA FIRMS Fire Data	https://firms.modaps.eosdis.nasa.gov/api/area	free_access	https://firms.modaps.eosdis.nasa.gov/api/map_key/	2027-01-01	MAP_KEY gratuita; quote e condizioni del servizio.
 52	WeatherAPI.com	https://www.weatherapi.com/docs/	free_tier	https://www.weatherapi.com/pricing	2027-01-01	100.000 chiamate/mese con piano gratuito.
 53	Microsoft Learn MCP	https://learn.microsoft.com/en-us/training/support/mcp	free_access	https://learn.microsoft.com/en-us/training/support/mcp	2027-01-01	Accesso pubblico senza autenticazione dichiarato gratuito.
+44	API-FOOTBALL	https://www.api-football.com/documentation-v3	free_tier	https://www.api-football.com/pricing	2027-01-01	100 chiamate/giorno, stagioni limitate.
+51	Watchmode	https://api.watchmode.com/	noncommercial	https://api.watchmode.com/pricing	2027-01-01	2.500 crediti/mese e fino a 3 paesi; uso non commerciale con attribuzione e link.
+44	The Odds API	https://the-odds-api.com/	free_tier	https://the-odds-api.com/?form=MG0AV3	2027-01-01	500 crediti/mese, storico escluso; vietata redistribuzione dei dati grezzi come servizio.
+44	FutAPI — API Dados Futebol	https://www.apidadosfutebol.com/en-gb/docs/getting-started	free_tier	https://www.apidadosfutebol.com/en-gb/docs/getting-started	2027-01-01	Piano BASIC 100 richieste/giorno; controllare limiti e condizioni RapidAPI.
+44	API-Sports Volleyball	https://api-sports.io/documentation/volleyball/v1	free_tier	https://api-sports.io/sports/volleyball	2027-01-01	100 richieste/giorno.
+51	TV Schedule API	https://tvschedule.org/documentation/plans	free_tier	https://tvschedule.org/documentation/plans	2027-01-01	Piano gratuito con palinsesti di ieri; funzioni e finestre più ampie a pagamento.
+24	Forkue Recipe API	https://forkue.com/developers/	free_access	https://forkue.com/developers/	2027-01-01	Senza chiave; attribuzione e link alla ricetta richiesti, licenze immagini distinte.
+23	Hong Kong Monetary Authority Open API	https://apidocs.hkma.gov.hk/documentation/	free_access	https://apidocs.hkma.gov.hk/abouthkmasapi/	2027-01-01	Gratuita, senza registrazione; condizioni HKMA.
+44	Openfootball — Football JSON	https://github.com/openfootball/football.json	free_access	https://github.com/openfootball/football.json	2027-01-01	Feed JSON in pubblico dominio (CC0), senza chiave; non è live.
+32	Open Opus	https://www.openopus.org/	free_access	https://www.openopus.org/	2027-01-01	Metadati musicali in pubblico dominio, senza registrazione; non contiene registrazioni audio.
+9	ToolboxDay Holidays	https://toolboxday.com/en/developers/	free_access	https://toolboxday.com/en/developers/	2027-01-01	File statici JSON/ICS gratuiti senza chiave.
+44	Disc Golf Buzz	https://discgolf.buzz/api-docs	free_access	https://discgolf.buzz/api-docs	2027-01-01	Senza autenticazione; uso responsabile, attribuzione, vietata rivendita.
+7	Open Library	https://openlibrary.org/developers/api	free_access	https://openlibrary.org/developers	2027-01-01	Accesso pubblico gratuito a basso volume, dump disponibili; rispettare limiti e finalità.
+12	Frankfurter	https://frankfurter.dev	free_access	https://frankfurter.dev/support/	2027-01-01	Senza chiavi o quote; uso commerciale consentito secondo il gestore.
+12	Open Exchange Rates	https://docs.openexchangerates.org/	noncommercial	https://openexchangerates.org/faq	2027-01-01	Uso personale/piccola scala/open source; per app commerciali o con pubblicità è richiesto un piano pagante secondo FAQ.
+27	GeoNames	http://www.geonames.org/export/web-services.html	free_tier	https://www.geonames.org/export	2027-01-01	Dati gratuiti con attribuzione e uso commerciale ammesso; servizi pubblici limitati.
+27	ip-api	https://ip-api.com/docs	noncommercial	https://ip-api.com/?lang=en	2027-01-01	45 richieste/minuto per IP; solo HTTP e uso non commerciale nel piano gratuito.
+40	World Bank	https://datahelpdesk.worldbank.org/knowledgebase/topics/125589	free_access	https://data.worldbank.org/about/get-started	2027-01-01	Dati gratuiti con limitazioni minime; verificare condizioni dei singoli dataset.
+27	REST Countries	https://restcountries.com	free_tier	https://restcountries.com/plans	2027-01-01	Piano attuale 1.000 richieste/mese con chiave; condizioni e versione legacy da verificare.
+40	OpenAlex	https://docs.openalex.org/	free_tier	https://openalex.org/pricing	2027-01-01	Budget API di 1 USD al giorno gratuito con account; eccedenze prepagate.
+52	OpenWeatherMap	https://openweathermap.org/api	free_tier	https://openweathermap.org/price	2027-01-01	Famiglia One Call: 1.000 chiamate/giorno incluse, eccedenze fatturate; altri piani distinti.
+14	IPinfo Lite	https://ipinfo.io/blog/ipinfo-lite-free-accurate-unlimited-ip-data	free_tier	https://support.ipinfo.io/hc/en-us/articles/30792535492626-What-Is-the-Usage-Limit-for-the-Free-Plan	2027-01-01	Piano Lite con richieste illimitate, solo paese e ASN; altre informazioni richiedono piani diversi.

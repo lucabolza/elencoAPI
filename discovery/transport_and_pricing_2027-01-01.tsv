@@ -1,0 +1,4 @@
+name	category	kind	official_documentation	endpoint	method	access	evidence	notes
+IPinfo Lite	14	api	https://ipinfo.io/blog/ipinfo-lite-free-accurate-unlimited-ip-data		GET	api_key_free_tier	documentation	Geolocalizzazione IP a livello di paese e dati ASN, piano Lite gratuito con token e richieste illimitate.
+Japan ODPT Public Transportation	48	api	https://developer.odpt.org/		GET	public_documentation	documentation	Dati di treni e autobus di operatori giapponesi. Registrazione con approvazione e chiave; condizioni specifiche per operatore.
+Vienna Wiener Linien Real-Time	48	api	https://www.data.gv.at/katalog/dataset/cfba4373-a654-3e0b-80f8-348738169f95		GET	public_documentation	documentation	Partenze, interruzioni e informazioni in tempo reale della rete viennese. Fair use: intervallo consigliato di almeno 15 secondi e solo fermate necessarie.
