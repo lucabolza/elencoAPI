@@ -1,0 +1,29 @@
+name: Catalogo APIs.guru
+on:
+  push:
+    branches: [ricerca-esempi]
+    paths: [".github/workflows/guru.yml"]
+permissions:
+  contents: write
+jobs:
+  scarica:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: ricerca-esempi}
+      - run: |
+          curl -sSL https://api.apis.guru/v2/list.json -o /tmp/l.json
+          python3 - <<'P'
+          import json
+          D=json.load(open('/tmp/l.json'));o=[]
+          for k,v in D.items():
+              p=v['versions'][v['preferred']];i=p['info']
+              o.append([k,i.get('title',''),(i.get('description') or '')[:260],(p.get('externalDocs') or {}).get('url',''),(i.get('contact') or {}).get('url',''),p.get('swaggerUrl',''),i.get('x-apisguru-categories',[]),p.get('updated','')[:10]])
+          open('ricerca/guru.json','w').write(json.dumps(o,ensure_ascii=False))
+          print(len(o))
+          P
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ricerca/guru.json && git commit -m "Catalogo APIs.guru" && git push
