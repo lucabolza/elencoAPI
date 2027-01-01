@@ -32,7 +32,7 @@ test("MCP initialize, tool discovery and tool calls",async()=>{
  const init=await (await call(rpcRequest("initialize",{protocolVersion:"2025-11-25"}))).json();
  assert.equal(init.result.protocolVersion,"2025-11-25");
  const listed=await (await call(rpcRequest("tools/list"))).json();
- assert.equal(listed.result.tools.length,5);
+ assert.equal(listed.result.tools.length,8);
  const res=await (await call(rpcRequest("tools/call",{name:"find_free_apis",arguments:{q:"weather",limit:2}}))).json();
  assert.ok(res.result.structuredContent.items.every(x=>x.auth==="none"));
  const mcp=await rpc({jsonrpc:"2.0",id:2,method:"tools/call",params:{name:"search_mcp_servers",arguments:{limit:2}}},load);
@@ -64,4 +64,23 @@ test("development-only resources are distinguishable from ordinary free tiers",(
  assert.ok(dev.items.some(x=>x.name==="TheCocktailDB"));
  assert.ok(dev.items.every(x=>x.pricing==="development_only"));
  assert.ok(search(index,{pricing:"free_tier",limit:50}).items.every(x=>x.pricing!=="development_only"));
+});
+
+test("shared natural-language search and hard intent filters",()=>{
+  const trains=search(index,{q:"treni senza chiave",limit:20});
+  assert.ok(trains.total>0); assert.ok(trains.items.every(r=>r.auth==="none"));
+  assert.ok(search(index,{q:"che tempo fa a Roma",limit:5}).total>0);
+  assert.equal(search(index,{q:"treni senza chiave",auth:"api_key"}).total,0);
+  assert.ok(search(index,{q:"meteo con esempio",limit:10}).items.every(r=>r.test_kind==="example"&&r.state==="ok"));
+});
+test("documented free and compare tools do not claim unknown costs",async()=>{
+  const res=await rpc({jsonrpc:"2.0",id:2,method:"tools/call",params:{name:"find_documented_free_apis",arguments:{limit:10}}},load);
+  assert.ok(res.result.structuredContent.items.length>0);
+  assert.ok(res.result.structuredContent.items.every(r=>["free_access","free_tier"].includes(r.pricing)));
+  const ids=index.items.slice(0,2).map(r=>r.id);
+  const a=await call(new Request("https://ronzapi.example/api/v1/compare?ids="+ids.join(",")));
+  assert.equal(a.status,200);assert.equal((await a.json()).items.length,2);
+  assert.equal((await call(new Request("https://ronzapi.example/api/v1/compare?ids="+ids[0]))).status,400);
+  const b=await call(new Request("https://ronzapi.example/api/v1/alternatives/"+ids[0]));
+  assert.equal(b.status,200);assert.ok((await b.json()).items.every(r=>r.id!==ids[0]));
 });

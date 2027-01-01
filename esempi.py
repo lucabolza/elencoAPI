@@ -1,5 +1,5 @@
 """Salva in esempi.json una versione abbreviata della risposta di ogni esempio, se manca ancora."""
-import json, os, re, threading, time, urllib.request
+import csv, json, os, re, threading, time, urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed, TimeoutError as Scaduto
 from pathlib import Path
 from netguard import urlopen
@@ -23,6 +23,18 @@ def corto(v, livello=0):
         return o
     return v
 
+
+def approved_samples(path):
+    if not path.exists():
+        return set()
+    with path.open(encoding="utf-8",newline="") as stream:
+        return {r["url"] for r in csv.DictReader(stream,delimiter="\t")
+                if r.get("approved")=="yes" and r.get("source","").startswith("https://") and r.get("reviewed") and r.get("license")}
+
+def sanitize_samples(current, allowed, reviewed):
+    # Keep format metadata (for code generation) but never publish an unreviewed body.
+    return {u:(v if u in reviewed else {"f":v["f"]} if v.get("f") in ("json","testo","file") else {})
+            for u,v in current.items() if u in allowed and isinstance(v,dict)}
 
 def prendi(url):
     with _blocco:
@@ -53,8 +65,12 @@ if __name__ == "__main__":
     file = QUI / "esempi.json"
     dati = json.loads(file.read_text(encoding="utf-8")) if file.exists() else {}
     tutti = {r[7] for r in righe if r[7]}
-    dati = {u: v for u, v in dati.items() if u in tutti}
-    fut = [e for ex in [ThreadPoolExecutor(64)] for e in [ex.submit(prendi, u) for u in sorted(tutti - set(dati))]]
+    reviewed = approved_samples(QUI / "discovery" / "sample_reviews.tsv")
+    dati = sanitize_samples(dati,tutti,reviewed)
+    if "--sanitize" in __import__("sys").argv:
+        file.write_text(json.dumps(dati,ensure_ascii=False,separators=(",",":"))+"\n",encoding="utf-8")
+        raise SystemExit(0)
+    fut = [e for ex in [ThreadPoolExecutor(64)] for e in [ex.submit(prendi, u) for u in sorted((tutti & reviewed) - {u for u,v in dati.items() if v.get("t") or v.get("f")=="file"})]]
     errori = 0
     try:
         for f in as_completed(fut, timeout=400):

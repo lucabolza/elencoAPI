@@ -13,6 +13,7 @@ import urllib.request
 import netguard
 import verifica
 import archivio
+import esempi
 
 
 class Response(io.BytesIO):
@@ -70,6 +71,12 @@ class AuditTests(unittest.TestCase):
         self.assertTrue(verifica.mcp_response_valid(b"event: message\ndata: " + valid + b"\n\n"))
         self.assertFalse(verifica.mcp_response_valid(b"<html>serverInfo</html>"))
         self.assertFalse(verifica.mcp_response_valid(b'{"jsonrpc":"2.0","id":2,"result":{"serverInfo":{}}}'))
+
+    def test_sample_policy(self):
+        src={"https://example.com/a":{"f":"json","t":"sensitive payload"},"https://example.com/b":{"f":"json","t":"approved payload"}}
+        result=esempi.sanitize_samples(src,set(src),{"https://example.com/b"})
+        self.assertEqual(result["https://example.com/a"],{"f":"json"})
+        self.assertEqual(result["https://example.com/b"]["t"],"approved payload")
 
     def test_archive_block_size(self):
         self.assertEqual(archivio.BLOCCO, 512)

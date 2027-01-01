@@ -96,6 +96,8 @@ jobs:
           python3 -u archivio.py _pacchetti _archivio 1500
           rm -rf _pacchetti
           du -sh _archivio
+      - name: Verifica autorizzazione alla pubblicazione degli esempi
+        run: python3 esempi.py --sanitize
       - name: Genera pagine e catalogo strutturato
         run: |
           mkdir _sito

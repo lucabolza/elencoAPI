@@ -1,4 +1,15 @@
 /** Read-only catalogue service. No network access except the fixed static asset binding. */
+import creaMotore from "../motore.js";
+const engines = new WeakMap();
+export function warmSearch(index) {
+  if (!engines.has(index)) {
+    const cfg = index.search_config;
+    if (!cfg) throw new Error("Catalogue search_config missing; regenerate index");
+    const rows = index.items.map(r=>[r.category_id,r.name,r.documentation,r.description.it,r.auth,null,0,null,r.description.en,null]);
+    engines.set(index,creaMotore(rows,cfg.categories,cfg.synonyms));
+  }
+  return engines.get(index);
+}
 const MAX_BODY = 16384, MAX_RESULTS = 50;
 const VERSIONS = new Set(["2025-03-26", "2025-06-18", "2025-11-25"]);
 const norm = s => String(s ?? "").normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
@@ -20,6 +31,7 @@ function bounded(v, name, fallback, max) {
 export function search(index, args={}) {
   if (!plain(args)) throw new InputError("Invalid arguments");
   const q = norm(text(args.q ?? "", "q")), category = norm(text(args.category ?? "", "category"));
+  const documented = args.documented === true;
   const price = text(args.pricing ?? "", "pricing", 30);
   if (price && !["unknown","free_access","free_tier","noncommercial","development_only"].includes(price)) throw new InputError("Invalid pricing");
   const auth = text(args.auth ?? "", "auth", 30), kind = text(args.kind ?? "", "kind", 10), state = text(args.state ?? "", "state", 30);
@@ -29,26 +41,47 @@ export function search(index, args={}) {
   const limit = bounded(args.limit, "limit", 20, MAX_RESULTS);
   if (limit < 1) throw new InputError("Invalid limit");
   const offset = bounded(args.offset, "offset", 0, 10000);
-  const tokens = q.split(/\s+/).filter(Boolean).slice(0,12);
+  const query = q ? warmSearch(index).cerca(q) : null;
+  const intents = new Set(query?.intenti || []);
   const found = [];
-  for (const r of index.items) {
+  if (query && query.ignorate.length && !query.esiti.size && !query.vuota) return {snapshot:index.snapshot,total:0,offset,limit,items:[],intents:[...intents],notice:"No matching catalogue terms."};
+  const source = query && !query.vuota ? query.esiti.keys() : index.items.keys();
+  for (const i of source) {
+    const r = index.items[i];
+    if (documented && !["free_access","free_tier"].includes(r.pricing)) continue;
     if ((price && (r.pricing ?? "unknown")!==price) || (auth && r.auth!==auth) || (kind && r.kind!==kind) || (state && r.state!==state)) continue;
-    const cats = r._c ?? norm(r.category.it+" "+r.category.en);
-    if (category && !cats.includes(category)) continue;
-    const name=r._n ?? norm(r.name), desc=r._d ?? norm(r.description.it+" "+r.description.en);
-    if (tokens.some(t=>!name.includes(t)&&!desc.includes(t)&&!cats.includes(t))) continue;
-    let score = q && name.includes(q) ? 20 : 0;
-    for (const t of tokens) score += name.includes(t)?5:desc.includes(t)?2:1;
-    if (r.state==="ok" && r.test_kind!=="documentation") score++;
+    if (category && !(r._c ?? norm(r.category.it+" "+r.category.en)).includes(category)) continue;
+    if (intents.has("nokey") && r.auth!=="none") continue;
+    if (intents.has("ok") && (r.state!=="ok" || r.test_kind!=="example")) continue;
+    if (intents.has("su") && !["ok","authentication_required"].includes(r.state)) continue;
+    if (intents.has("cors") && r.cors!=="reported_yes") continue;
+    const score=(query?.esiti.get(i)||0)+(r.featured?1:0)+(r.state==="ok"?(r.test_kind==="documentation"?0.2:2):r.state==="authentication_required"?0.7:0)-(query?.parziali.has(i)?1e4:0);
     found.push([score,r]);
   }
-  found.sort((a,b)=>b[0]-a[0]);
-  return {snapshot:index.snapshot,total:found.length,offset,limit,items:found.slice(offset,offset+limit).map(x=>{const {_n,_d,_c,...entry}=x[1];return entry;}),notice:"Reported access and recorded checks are not a guarantee of free usage, licensing or security. No provider data is returned."};
+  found.sort((a,b)=>intents.has("veloci")?((a[1].latency_ms??Infinity)-(b[1].latency_ms??Infinity)||b[0]-a[0]):b[0]-a[0]);
+  return {snapshot:index.snapshot,total:found.length,offset,limit,items:found.slice(offset,offset+limit).map(x=>{const {_n,_d,_c,...entry}=x[1];return entry;}),intents:[...intents],corrections:query?.correzioni||[],notice:"Reported access and recorded checks are not a guarantee of free usage, licensing or security. No provider data is returned."};
 }
 const properties={q:{type:"string",maxLength:200},category:{type:"string",maxLength:200},auth:{enum:["none","api_key","oauth","unknown"]},kind:{enum:["api","mcp"]},pricing:{enum:["unknown","free_access","free_tier","noncommercial","development_only"]},state:{enum:["ok","unreachable","authentication_required","limited","unknown"]},limit:{type:"integer",minimum:1,maximum:50},offset:{type:"integer",minimum:0,maximum:10000}};
+async function compare(load, ids) {
+  if (!Array.isArray(ids)||ids.length<2||ids.length>4||new Set(ids).size!==ids.length) throw new InputError("Provide 2–4 distinct IDs");
+  const items=await Promise.all(ids.map(id=>lookup(load,id)));
+  if(items.some(x=>!x))throw new InputError("Entry not found");
+  return {items:items.map(r=>({id:r.id,name:r.name,category:r.category,auth:r.auth,cors:r.cors,pricing:r.pricing,provider_license:r.provider_license,test:r.test,documentation:r.documentation})),notice:"Comparison of recorded metadata only. Unknown does not mean free or licensed."};
+}
+async function alternatives(load,id,limit=10){
+  const item=await lookup(load,id);
+  if(!item)throw new InputError("Entry not found");
+  const index=await load("index");
+  limit=bounded(limit,"limit",10,50);
+  if(limit<1)throw new InputError("Invalid limit");
+  return {id,items:search(index,{category:item.category.en,kind:item.kind,limit:Math.min(50,limit+1)}).items.filter(r=>r.id!==id).slice(0,limit),notice:"Same-category candidates; functional equivalence not verified."};
+}
 const readOnly={readOnlyHint:true,destructiveHint:false,idempotentHint:true,openWorldHint:false};
 const schema=(p,required=[])=>({type:"object",properties:p,required,additionalProperties:false});
 const tools=[
+  {name:"compare_apis",description:"Compare recorded catalogue metadata for 2–4 APIs.",inputSchema:schema({ids:{type:"array",minItems:2,maxItems:4,uniqueItems:true,items:{type:"string",maxLength:100}}},["ids"]),annotations:readOnly},
+  {name:"find_documented_free_apis",description:"Find reviewed free access or limited free tiers; commercial and reuse rights remain separate.",inputSchema:schema({q:properties.q,category:properties.category,pricing:{enum:["free_access","free_tier"]},limit:properties.limit,offset:properties.offset}),annotations:readOnly},
+  {name:"find_alternatives",description:"Find same-category candidates, not verified functional replacements.",inputSchema:schema({id:{type:"string",maxLength:100},limit:properties.limit},["id"]),annotations:readOnly},
   {name:"search_apis",description:"Search Ronzapi catalogue metadata, not upstream APIs.",inputSchema:schema(properties),annotations:readOnly},
   {name:"get_api_details",description:"Get reported access, documentation, and recorded check status by catalogue ID.",inputSchema:schema({id:{type:"string",maxLength:100}},["id"]),annotations:readOnly},
   {name:"find_free_apis",description:"Find entries reported to require no API key. Pricing and provider terms are not verified.",inputSchema:schema({q:properties.q,category:properties.category,limit:properties.limit,offset:properties.offset}),annotations:readOnly},
@@ -64,6 +97,12 @@ async function callTool(load,name,args) {
   if (!plain(args)) throw new InputError("Invalid arguments");
   const tool=tools.find(t=>t.name===name);
   if (!tool || Object.keys(args).some(k=>!has(tool.inputSchema.properties,k)) || tool.inputSchema.required.some(k=>!has(args,k))) throw new InputError("Invalid tool or arguments");
+  if (name==="compare_apis") return compare(load,args.ids);
+  if (name==="find_alternatives") return alternatives(load,args.id,args.limit);
+  if (name==="find_documented_free_apis") {
+    if(args.pricing&&!["free_access","free_tier"].includes(args.pricing))throw new InputError("Invalid documented free class");
+    return search(await load("index"),{...args,kind:"api",documented:true});
+  }
   if (name==="search_apis") return search(await load("index"),{...args,kind:args.kind??"api"});
   if (name==="find_free_apis") return search(await load("index"),{...args,auth:"none",kind:"api"});
   if (name==="search_mcp_servers") return search(await load("index"),{...args,kind:"mcp"});
@@ -155,6 +194,8 @@ export function handler(load) {
         if(Object.keys(args).some(k=>!has(properties,k)))throw new InputError("Unknown parameter");
         return rest(search(await load("index"),args));
       }
+      if(path==="/api/v1/compare") return rest(await compare(load,(url.searchParams.get("ids")||"").split(",")));
+      if(path.startsWith("/api/v1/alternatives/")) return rest(await alternatives(load,path.slice("/api/v1/alternatives/".length),url.searchParams.get("limit")??10));
       if(path==="/api/v1/stats") {
         const i=await load("index");
         return rest({count:i.count,snapshot:i.snapshot,api:i.items.filter(r=>r.kind==="api").length,mcp:i.items.filter(r=>r.kind==="mcp").length});

@@ -1,0 +1,3 @@
+category	name	documentation	data_license	source	reviewed	notes
+48	OurAirports — airport datasets	https://ourairports.com/data/	Public domain	https://ourairports.com/about.html	2027-01-02	Provider declares downloadable airport data public domain; no guarantee of accuracy.
+29	FoodData Central	https://fdc.nal.usda.gov/	CC0-1.0	https://fdc.nal.usda.gov/api-guide/	2027-01-02	USDA declares underlying FoodData Central data CC0; API authentication and terms remain separate.

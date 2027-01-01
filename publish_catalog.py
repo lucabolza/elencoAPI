@@ -113,6 +113,7 @@ def quality_summary(items, cats, paid, snapshot):
                 "resource_types": dict(Counter(r["resource_type"] for r in rows)),
                 "access_evidence": dict(Counter(r["discovery_evidence"]["access"] for r in rows)),
                 "pricing": dict(Counter(r["pricing"]["pricing"] for r in rows)),
+                "data_license": dict(Counter(r["data_license"]["data_license"] for r in rows)),
                 "check_types": dict(Counter(r["test"]["kind"] for r in rows)),
                 "successful_endpoint_or_example_checks": sum(r["test"]["kind"] in {"endpoint", "example", "mcp_handshake"} and r["test"]["state"] == "ok" for r in rows)}
     return {"version": "1", "snapshot": snapshot, **counts(items),
@@ -122,8 +123,23 @@ def quality_summary(items, cats, paid, snapshot):
             "notice": "Discovery evidence is not a current uptime check or a licence. Paid-only candidates are excluded from catalogue counts. Unmapped access does not imply free or paid."}
 
 
-def records(data, status, categories, discovery=None, pricing=None):
+def license_reviews(directory):
+    result={}
+    if not directory or not (directory/"license_reviews.tsv").exists():
+        return result
+    with (directory/"license_reviews.tsv").open(encoding="utf-8",newline="") as stream:
+        for row in csv.DictReader(stream,delimiter="\t"):
+            if not safe_url(row["source"]) or not row["source"].startswith("https://"):
+                raise ValueError("Invalid licence evidence source")
+            key=(int(row["category"]),row["name"],row["documentation"])
+            if key in result:
+                raise ValueError("Duplicate licence review")
+            result[key]={k:row[k] for k in ("data_license","source","reviewed","notes")}
+    return result
+
+def records(data, status, categories, discovery=None, pricing=None, licenses=None):
     pricing = pricing or {}
+    licenses = licenses or {}
     discovery = discovery or {}
     result = []
     seen = set()
@@ -145,7 +161,8 @@ def records(data, status, categories, discovery=None, pricing=None):
         state = STATES.get(last[0], "unknown") if last else "unknown"
         evidence = discovery.get((cat, name, docs), {"resource_type": "mcp" if kind == "mcp" else "unmapped", "level": "unmapped", "access": "unknown", "inventory": None})
         price = pricing.get((cat, name, docs), {"pricing": "unknown"})
-        result.append({"id": ident, "name": name, "category_id": cat, "category": {"it": categories["it"][cat][0], "en": categories["en"][cat][0]}, "kind": kind, "description": {"it": it, "en": en}, "documentation": docs, "auth": AUTH.get(auth, "unknown"), "auth_verified": False, "cors": "reported_yes" if cors else "unknown", "example_available": bool(example), "test": {"kind": test_kind, "state": state, "last_snapshot": status.get("data") if last else None, "latency_ms": last[2] if last and state == "ok" else None}, "provider_license": "unverified", "provenance": evidence["inventory"] or "unmapped", "resource_type": evidence["resource_type"], "discovery_evidence": evidence, "pricing": price, "featured": bool(featured)})
+        licence = licenses.get((cat, name, docs))
+        result.append({"id": ident, "name": name, "category_id": cat, "category": {"it": categories["it"][cat][0], "en": categories["en"][cat][0]}, "kind": kind, "description": {"it": it, "en": en}, "documentation": docs, "auth": AUTH.get(auth, "unknown"), "auth_verified": False, "cors": "reported_yes" if cors else "unknown", "example_available": bool(example), "test": {"kind": test_kind, "state": state, "last_snapshot": status.get("data") if last else None, "latency_ms": last[2] if last and state == "ok" else None}, "provider_license": "unverified", "data_license": licence or {"data_license":"unverified"}, "provenance": evidence["inventory"] or "unmapped", "resource_type": evidence["resource_type"], "discovery_evidence": evidence, "pricing": price, "featured": bool(featured)})
     return result
 
 
@@ -160,7 +177,7 @@ def render(out, base, data, status, cats, selection=None, discovery_dir=None):
     base = base.rstrip("/") + "/"
     discovery, paid = discovery_inventory(discovery_dir) if discovery_dir else ({}, [])
     prices = pricing_reviews(discovery_dir) if discovery_dir else {}
-    items = records(data, status, cats, discovery, prices)
+    items = records(data, status, cats, discovery, prices, license_reviews(discovery_dir))
     # Choose the initial 200 across categories from positive HTTPS examples.
     eligible = [r for r in items if r["kind"] == "api" and r["test"]["kind"] == "example" and r["test"]["state"] == "ok" and r["documentation"].startswith("https://") and r["description"]["it"] and r["description"]["en"]]
     groups = {}
@@ -232,7 +249,10 @@ def render(out, base, data, status, cats, selection=None, discovery_dir=None):
         for r in selected:
             title = r["name"]
             notice = "L'esito riguarda l'ultimo esempio osservato; non garantisce disponibilità, gratuità futura o diritto di redistribuzione." if it else "The result refers to the last observed example; it is not a guarantee of availability, future free access or redistribution rights."
-            terms = "Licenza e condizioni del fornitore: non verificate individualmente." if it else "Provider licence and terms: not individually verified."
+            terms = "Condizioni del fornitore: da verificare." if it else "Provider terms: verify independently."
+            data_terms = r["data_license"]
+            if data_terms["data_license"] != "unverified":
+                terms = (("Licenza dati documentata: " if it else "Documented data licence: ")+data_terms["data_license"]+". "+terms)
             body = f'<p><a href="{esc(base+root+"category-"+str(r["category_id"])+".html")}">{esc(r["category"][lang])}</a></p><h1>{esc(title)}</h1><p>{esc(r["description"][lang])}</p><div class="panel"><dl><dt>{"Accesso dichiarato" if it else "Reported access"}</dt><dd>{esc(r["auth"])}</dd><dt>{"Ultimo controllo" if it else "Latest check"}</dt><dd>{esc(r["test"]["state"])} · {esc(r["test"]["last_snapshot"] or "—")}</dd><dt>{"Tipo di controllo" if it else "Check type"}</dt><dd>{esc(r["test"]["kind"])}</dd><dt>{"Condizioni" if it else "Terms"}</dt><dd>{terms}</dd></dl><a href="{esc(r["documentation"])}">{"Documentazione del fornitore" if it else "Provider documentation"}</a></div><p>{notice}</p>'
             save(lang, root+r["id"]+".html", altroot+r["id"]+".html", title, r["description"][lang], body)
     export = {"version": "1", "snapshot": status.get("data"), "count": len(items), "notice": SOURCE_NOTICE["provider_terms"], "items": items}
@@ -243,13 +263,15 @@ def render(out, base, data, status, cats, selection=None, discovery_dir=None):
     dump(out, "api/v1/paid-candidates.json", {"version": "1", "count": len(paid), "items": paid,
          "notice": "Documented paid API access candidates, separate from the main catalogue; no account or subscription acquired."})
     # A lightweight index of IDs and text for offline browsing; no secrets or payloads.
-    index = [{"id": r["id"], "name": r["name"], "category": r["category"], "kind": r["kind"], "auth": r["auth"], "state": r["test"]["state"], "test_kind": r["test"]["kind"], "resource_type": r["resource_type"], "evidence": r["discovery_evidence"]["level"], "access_evidence": r["discovery_evidence"]["access"], "pricing": r["pricing"]["pricing"], "description": r["description"], "documentation": r["documentation"]} for r in items]
+    index = [{"id": r["id"], "name": r["name"], "category": r["category"], "category_id": r["category_id"], "kind": r["kind"], "auth": r["auth"], "state": r["test"]["state"], "test_kind": r["test"]["kind"], "resource_type": r["resource_type"], "evidence": r["discovery_evidence"]["level"], "access_evidence": r["discovery_evidence"]["access"], "pricing": r["pricing"]["pricing"], "description": r["description"], "documentation": r["documentation"], "cors": r["cors"], "latency_ms": r["test"]["latency_ms"], "featured": r["featured"]} for r in items]
     for r in index:
         r["_n"] = normalize(r["name"])
         r["_d"] = normalize(r["description"]["it"]+" "+r["description"]["en"])
         r["_c"] = normalize(r["category"]["it"]+" "+r["category"]["en"])
     index.sort(key=lambda r:(r["_n"], r["id"]))
-    dump(out, "api/v1/index.json", {"version": "1", "snapshot": status.get("data"), "count": len(index), "items": index})
+    search_config = {"synonyms": (ROOT / "sinonimi.txt").read_text(encoding="utf-8"),
+                     "categories": [{"it": it[0], "dit": it[1], "en": en[0], "den": en[1]} for it, en in zip(cats["it"], cats["en"])]}
+    dump(out, "api/v1/index.json", {"version": "1", "snapshot": status.get("data"), "count": len(index), "items": index, "search_config": search_config})
     # Versioned public files work on static hosting without a Worker.
     paths = {}
     for filename, summary in (("catalog.json", "Full catalogue metadata"), ("index.json", "Search index"), ("sources.json", "Source and terms notice"), ("quality.json", "Evidence and category quality summary"), ("paid-candidates.json", "Separate paid API candidates")):

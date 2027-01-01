@@ -132,3 +132,12 @@ sviluppo gratuito, ma produzione pubblica soggetta a piano distinto.
 Il sito non dichiara gratuite le risorse con prezzo non revisionato.
 Il rilascio su main riutilizza lo snapshot precedente; i controlli esterni
 completi avvengono tramite pianificazione notturna o esecuzione manuale.
+
+### Aggiornamento 2027: ricerca, confronto e licenze
+- Confronta fino a quattro voci dalla pagina principale; la ricerca REST e MCP condivide il motore del sito.
+- REST dinamica (Worker): `GET /api/v1/compare?ids=id1,id2`, `GET /api/v1/alternatives/{id}?limit=10`; le alternative sono candidati della stessa categoria, non equivalenze garantite.
+- MCP: `compare_apis`, `find_documented_free_apis` e `find_alternatives`. Il precedente `find_free_apis` conserva la semantica senza chiave; non implica gratuità commerciale.
+- Le licenze dei dati sono distinte dai prezzi, dall'autenticazione e dalle licenze del software. Le evidenze sono registrate in `discovery/license_reviews.tsv`; le licenze sconosciute non sono un'autorizzazione alla redistribuzione.
+- I payload di esempio sono pubblicabili solo dopo revisione esplicita in `discovery/sample_reviews.tsv`; il catalogo e i link ai provider restano disponibili. Le candidature non ancora approvate sono in `discovery/review_2027-01-02.tsv`.
+
+Test locali: `python3 -m unittest discover -s tests -v`, `python3 publish_catalog.py --out _sito`, `node --test tests/worker.test.mjs`.

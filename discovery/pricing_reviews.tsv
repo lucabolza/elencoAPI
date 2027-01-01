@@ -49,3 +49,4 @@ category	name	documentation	pricing	source	reviewed	notes
 44	OpenF1	https://openf1.org/	free_tier	https://openf1.org/docs/	2027-01-01	Dati storici dal 2023 gratuiti senza autenticazione; live escluso e a pagamento.
 24	TheMealDB	https://www.themealdb.com/api.php	development_only	https://www.themealdb.com/api.php	2027-01-01	Chiave di test 1 per sviluppo/istruzione; pubblicazione sugli app store richiede supporto a pagamento.
 24	TheCocktailDB	https://www.thecocktaildb.com/api.php	development_only	https://www.thecocktaildb.com/documentation	2027-01-01	Chiave di test 1 per sviluppo/istruzione; produzione pubblica richiede Premium.
+48	OurAirports — airport datasets	https://ourairports.com/data/	free_access	https://ourairports.com/data/	2027-01-02	CSV datasets publicly available; not live flights.
