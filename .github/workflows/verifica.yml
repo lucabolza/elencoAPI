@@ -112,6 +112,12 @@ jobs:
           files=$(find _sito -type f | wc -l)
           echo "Static files: $files"
           if [ "$files" -gt 20000 ]; then echo "::warning::Cloudflare Free file limit exceeded; compact archive before migration"; fi
+      - name: Test smartphone e desktop (Chromium)
+        if: github.event_name == 'push'
+        run: |
+          python3 -m pip install playwright==1.62.0
+          python3 -m playwright install --with-deps chromium
+          python3 tests/mobile_browser.py
       - name: GitHub Pages è attivo?
         id: pagine
         env:
@@ -135,6 +141,14 @@ jobs:
             index.html
             en.html
             sitemap.xml
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ronzapi-worker-metadata
+          retention-days: 1
+          if-no-files-found: error
+          path: |
+            _sito/api/v1/catalog.json
+            _sito/api/v1/index.json
       - if: steps.pagine.outputs.attive == 'si'
         uses: actions/upload-pages-artifact@v3
         with:
@@ -199,3 +213,27 @@ jobs:
     steps:
       - id: deploy
         uses: actions/deploy-pages@v4
+
+
+  cloudflare-preview:
+    needs: pubblica
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: ronzapi-worker-metadata
+          path: _sito/api/v1
+      - name: Sincronizza solo l'anteprima API Cloudflare Free
+        env:
+          RONZAPI_CF_TOKEN: ${{ secrets.RONZAPI_CF_TOKEN }}
+        run: |
+          if [ -z "$RONZAPI_CF_TOKEN" ]; then
+            echo "Cloudflare sync not enabled: configure a scoped RONZAPI_CF_TOKEN"
+            exit 0
+          fi
+          python3 worker/deploy_preview.py _sito

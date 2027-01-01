@@ -53,3 +53,14 @@ and `motore.js` bundled as ESM. No asset binding, credentials, or paid
 products are required. If uploading raw ESM modules rather than bundling,
 convert the last CommonJS export of motore.js to `export default creaMotore;`
 and update the import in worker.mjs accordingly.
+
+## Automatic snapshot synchronization
+The Pages workflow now uploads a compact catalogue/index artifact and, only
+after successful Pages publication, can upload the read-only preview. Enable
+it by adding a GitHub Actions repository secret named `RONZAPI_CF_TOKEN`
+with a scoped Cloudflare account API token for Workers Scripts write in the
+lukabolza account only. Never paste the token into chat or commit it.
+If the secret is absent, the job explicitly skips deployment. The existing
+Worker and GitHub Pages stay available. The script uploads no asset archive
+and smoke-tests the published snapshot, REST search and legacy MCP tool list.
+The Cloudflare account must remain on Free.

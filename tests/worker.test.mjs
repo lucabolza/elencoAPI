@@ -84,3 +84,20 @@ test("documented free and compare tools do not claim unknown costs",async()=>{
   const b=await call(new Request("https://ronzapi.example/api/v1/alternatives/"+ids[0]));
   assert.equal(b.status,200);assert.ok((await b.json()).items.every(r=>r.id!==ids[0]));
 });
+
+test("dynamic OpenAPI matches public REST routes",async()=>{
+ const schema=await (await call(new Request("https://ronzapi.example/api/v1/dynamic-openapi.json"))).json();
+ assert.equal(schema.openapi,"3.1.0");assert.equal(schema.servers[0].url,"https://ronzapi.example");
+ for(const route of ["/api/v1/search","/api/v1/compare","/api/v1/alternatives/{id}"])assert.ok(schema.paths[route]?.get);
+});
+test("modern stateless MCP discovery and tool calls preserve legacy compatibility",async()=>{
+ const modern="2026-07-28",meta={"io.modelcontextprotocol/protocolVersion":modern,"io.modelcontextprotocol/clientInfo":{name:"test",version:"1"},"io.modelcontextprotocol/clientCapabilities":{}};
+ const req=(method,params={},headers={})=>rpcRequest(method,{...params,_meta:meta},1,{"MCP-Protocol-Version":modern,"Mcp-Method":method,...headers});
+ const d=await (await call(req("server/discover"))).json();
+ assert.equal(d.result.resultType,"complete");assert.ok(d.result.supportedVersions.includes(modern));
+ const r=await (await call(req("tools/call",{name:"search_apis",arguments:{q:"weather",limit:2}},{"Mcp-Name":"search_apis"}))).json();
+ assert.equal(r.result.resultType,"complete");assert.ok(r.result.structuredContent.items.length>0);
+ assert.equal((await call(req("tools/list",{},{"Mcp-Method":"wrong"}))).status,400);
+ assert.equal((await call(req("unknown/method"))).status,404);
+ assert.equal((await call(req("tools/call",{name:"search_apis"}))).status,400);
+});
