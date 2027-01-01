@@ -34,3 +34,22 @@ APIs/MCP servers. Five MCP tools use recorded catalogue metadata. The
 local stdio implementation can be tested without Cloudflare. Remote
 interoperability, registry submission, and live free-tier performance
 remain to be verified before announcing a hosted MCP service.
+
+## API-only preview (deployed 2027-01-02)
+
+Free account `lukabolza`, Worker `ronzapi`:
+https://ronzapi.lukabolza.workers.dev/api/v1/stats
+
+The preview is not a full-site migration. The root redirects to GitHub Pages;
+static JSON files are served by GitHub Pages. The bundled snapshot is
+immutable until redeployed. The live stats, search and compare GET routes
+were tested successfully in a browser. MCP tool calls passed local tests;
+remote client interoperability and sustained CPU usage still require testing.
+
+To reproduce the API-only module bundle, run `python3 publish_catalog.py --out _sito`,
+then `python3 worker/prepare.py _sito`. Upload modules with
+`worker/preview.mjs` as entry point: `worker.mjs`, both generated modules,
+and `motore.js` bundled as ESM. No asset binding, credentials, or paid
+products are required. If uploading raw ESM modules rather than bundling,
+convert the last CommonJS export of motore.js to `export default creaMotore;`
+and update the import in worker.mjs accordingly.
