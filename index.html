@@ -26,7 +26,7 @@ h1{font-size:clamp(34px,7vw,52px)}header p{margin-top:10px;max-width:60ch}
 <header><div class="in"><h1>Catalogo API gratuite</h1>
 <p>Cerca un servizio o scegli una categoria. Gratis da usare non vuol dire libera da rivendere: leggi sempre le condizioni.</p>
 <input id="q" type="search" placeholder="Cerca: meteo, calcio, foto…" aria-label="Cerca un'API" autocomplete="off">
-<div id="f" role="group" aria-label="Filtri"><button id="f-nokey" aria-pressed="false">Senza chiave</button><button id="f-su" aria-pressed="false">Funzionanti</button><button id="f-ok" aria-pressed="false">Da provare subito</button></div>
+<div id="f" role="group" aria-label="Filtri"><button id="f-nokey" aria-pressed="false">Senza chiave</button><button id="f-su" aria-pressed="false">Attive</button><button id="f-ok" aria-pressed="false">Da provare subito</button></div>
 </div></header>
 <style>
 main{padding-block:24px 48px}
@@ -80,7 +80,7 @@ function draw(){
  $('h').textContent=cat<0?'Risultati':C[cat][0];
  $('d').textContent=cat<0?'':C[cat][1]+' Idee: '+C[cat][2].charAt(0).toLowerCase()+C[cat][2].slice(1)+'.';
  $('n').textContent=L.length?L.length+(L.length==1?' API':' API trovate'):'Nessun risultato. Prova un\'altra parola o togli i filtri.';
- $('l').innerHTML=L.slice(0,lim).map(r=>`<li><div><h3>${esc(r[1])}</h3>${st(r)?`<span class="s ${st(r)}">${ST[st(r)]}</span>`:''}<small>${AUTH[r[4]]||esc(r[4])}${r[5]?' · usabile dal browser':''}${cat<0?' · '+esc(C[r[0]][0]):''}</small></div><p>${esc(r[3])}</p><div class="a"><a href="${safe(r[2])}" target="_blank" rel="noopener">Documentazione</a>${r[7]?`<a class="t" href="${safe(r[7])}" target="_blank" rel="noopener">Prova</a>`:''}</div></li>`).join('');
+ $('l').innerHTML=L.slice(0,lim).map(r=>`<li><div><h3>${esc(r[1])}</h3>${st(r)?`<span class="s ${st(r)}">${st(r)=='ok'&&!r[7]?'Sito attivo':ST[st(r)]}</span>`:''}<small>${AUTH[r[4]]||esc(r[4])}${r[5]?' · usabile dal browser':''}${cat<0?' · '+esc(C[r[0]][0]):''}</small></div><p>${esc(r[3])}</p><div class="a"><a href="${safe(r[2])}" target="_blank" rel="noopener">Documentazione</a>${r[7]?`<a class="t" href="${safe(r[7])}" target="_blank" rel="noopener">Prova</a>`:''}</div></li>`).join('');
  $('m').hidden=L.length<=lim;
 }
 function route(){cat=S.indexOf(location.hash.slice(1));lim=40;if(D.length){draw();if(cat>=0)$('r').scrollIntoView()}}
@@ -91,6 +91,6 @@ $('m').addEventListener('click',()=>{lim+=40;draw()});
 for(const k in F)$(k).addEventListener('click',()=>{on.has(k)?on.delete(k):on.add(k);$(k).setAttribute('aria-pressed',on.has(k));lim=40;if(D.length)draw()});
 Promise.all([fetch('api.json').then(r=>{if(!r.ok)throw 0;return r.json()}),fetch('stato.json').then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([j,v])=>{D=j;V=v.url||{};
  const k={ok:0,protetta:0,giu:0};D.forEach(r=>{if(st(r))k[st(r)]++});$('f-su').hidden=!v.url;
- if(v.url)$('v').textContent=`Ultimo controllo: ${new Date(v.data).toLocaleString('it-IT',{dateStyle:'long',timeStyle:'short'})}. Su ${D.length} API, ${k.ok} funzionano, ${k.protetta} rispondono ma limitano i controlli automatici e ${k.giu} non rispondono.`;
+ if(v.url)$('v').textContent=`Ultimo controllo: ${new Date(v.data).toLocaleString('it-IT',{dateStyle:'long',timeStyle:'short'})}. Su ${D.length} API, ${k.ok} sono attive, ${k.protetta} rispondono ma limitano i controlli automatici e ${k.giu} non rispondono.`;
  D.forEach(r=>r.s=norm([r[1],r[3],C[r[0]][0],C[r[0]][1]].join(' ')));$('w').hidden=true;route()}).catch(()=>{$('w').textContent='Il catalogo non si è caricato. Ricarica la pagina.'});
 }</script></body></html>

@@ -25,9 +25,14 @@ Poi apri http://localhost:8000.
 
 Con il piano gratuito di GitHub, Pages richiede un repository pubblico.
 
-## Cosa significa «Funziona»
+## Cosa significano gli stati
 
-Per le API con un esempio viene chiamato l'esempio. Per le altre si controlla che la pagina del servizio risponda: senza chiave non si può provare l'API stessa.
+- **Funziona:** l'esempio dell'API ha risposto correttamente.
+- **Sito attivo:** la pagina del servizio risponde, ma l'API non è stata chiamata.
+- **Risponde, ma limita i controlli:** il sito blocca i controlli automatici.
+- **Non risponde:** la pagina non esiste più o dà errore.
+
+Per le API senza esempio si controlla solo la pagina: senza chiave non si può provare l'API stessa.
 
 ## Fonti
 
