@@ -24,13 +24,17 @@ jobs:
       pagine: ${{ steps.pagine.outputs.attive }}
     steps:
       - uses: actions/checkout@v4
+      - name: Crea le pagine
+        run: python3 costruisci.py
+      - name: Raccoglie le risposte di esempio mancanti
+        run: python3 -u esempi.py
       - name: Controlla tutte le API
-        run: python3 verifica.py
+        run: python3 -u verifica.py
       - name: Salva i risultati
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add stato.json
+          git add stato.json esempi.json index.html en.html sitemap.xml
           git diff --cached --quiet || git commit -m "Aggiorna lo stato delle API"
           git pull --rebase origin main
           git push
@@ -41,7 +45,7 @@ jobs:
         run: |
           if gh api "repos/${{ github.repository }}/pages" >/dev/null 2>&1; then
             echo "attive=si" >> "$GITHUB_OUTPUT"
-            mkdir _sito && cp index.html api.json stato.json _sito/
+            mkdir _sito && cp index.html en.html api.json stato.json esempi.json logo.svg sitemap.xml _sito/
           else
             echo "GitHub Pages non è attivo: salto la pubblicazione."
           fi

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="@@lang@@"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>@@titolo@@</title>
+<meta name="claude:search" content="@@cerca@@">
+<meta name="description" content="@@descrizione@@">
+<link rel="canonical" href="https://lucabolza.github.io/elencoAPI/@@pagina@@"><link rel="alternate" hreflang="it" href="https://lucabolza.github.io/elencoAPI/"><link rel="alternate" hreflang="en" href="https://lucabolza.github.io/elencoAPI/en.html">
+<meta property="og:title" content="@@titolo@@"><meta property="og:description" content="@@descrizione@@">
+<link rel="icon" href="@@icona@@">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Fredoka:wght@600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffdf6,#191305);--card:light-dark(#fff,#251d0b);--ink:light-dark(#241a06,#fff3d2);--mut:light-dark(#665a40,#c4b48e);--line:light-dark(#e8dcb8,#473a1b);--ok:light-dark(#17703a,#6fd896);--giu:light-dark(#b3261e,#ff8d83);--blu:light-dark(#1f54b8,#9cbfff);--miele:#ffc928}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:12px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+.in{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}
+h1,h2,h3{font-family:Fredoka,system-ui,sans-serif;font-weight:600;line-height:1.1;margin:0;overflow-wrap:anywhere}
+a{color:inherit}p{margin:0}button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blu);outline-offset:2px}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--miele);color:#241a06;position:relative;overflow:hidden;padding-block:16px 28px}
+header .favo{position:absolute;right:-40px;top:-30px;width:420px;max-width:75vw;opacity:.9;pointer-events:none}
+header .in{position:relative}.ape{display:none}@media(min-width:900px){.ape{display:block;position:absolute;right:max(4vw,16px);top:62px;width:205px;transform:rotate(6deg)}}.top{display:flex;align-items:center;gap:12px}
+.top img{width:56px;height:56px}.top b{font:600 27px/1 Fredoka,system-ui,sans-serif}.top a{margin-left:auto;display:grid;place-items:center;min-height:44px;padding:0 16px;border-radius:22px;background:#241a06;color:#fff;text-decoration:none;font-weight:700}
+h1{font-size:clamp(33px,6.5vw,52px);max-width:15ch;margin-top:22px}header p{margin-top:10px;max-width:46ch;font-size:17px}
+#q{width:100%;min-height:56px;margin-top:18px;padding:0 20px;border:3px solid #241a06;border-radius:28px;background:#fff;color:#241a06;font-size:18px}#q::placeholder{color:#665a40}
+.f{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.f button{min-height:44px;padding:0 15px;border:2px solid #241a06;border-radius:22px;background:#ffe083;color:#241a06;font-weight:600}.f button[aria-pressed=true]{background:#241a06;color:#fff}
+</style>
+<header><svg class="favo" viewBox="0 0 420 330" aria-hidden="true"><g fill="#ffb800"><path d="M300 10l52 30v60l-52 30-52-30V40z"/><path d="M360 114l52 30v60l-52 30-52-30v-60z" fill="#f5a300"/><path d="M420 10l52 30v60l-52 30-52-30V40z"/><path d="M240 114l52 30v60l-52 30-52-30v-60z" fill="#ffd95c"/><path d="M420 218l52 30v60l-52 30-52-30v-60z" fill="#ffb800"/></g></svg>
+<div class="in"><img class="ape" src="@@icona@@" alt=""><div class="top"><img src="@@icona@@" alt=""><b>Ronzapi</b><a id="lingua" href="@@altra@@" hreflang="@@altralang@@" lang="@@altralang@@">@@altranome@@</a></div>
+<h1>@@h1@@</h1><p>@@sotto@@</p>
+<input id="q" type="search" placeholder="@@segnaposto@@" aria-label="@@cercalabel@@" autocomplete="off">
+<div class="f" role="group" aria-label="@@filtri@@"><button id="f-su" aria-pressed="false">@@f_su@@</button><button id="f-nokey" aria-pressed="false">@@f_nokey@@</button><button id="f-ok" aria-pressed="false">@@f_ok@@</button><button id="f-pref" aria-pressed="false">@@f_pref@@</button><button id="caso">@@caso@@</button></div>
+</div></header>
+<style>
+main{padding-block:24px 48px}
+#num{display:flex;flex-wrap:wrap;gap:6px 28px;margin-bottom:22px;color:var(--mut)}#num b{font:600 27px/1.1 Fredoka,system-ui,sans-serif;color:var(--ink);margin-right:6px}
+#cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+#cats a{display:grid;grid-template-columns:62px 1fr;gap:0 14px;align-items:center;padding:14px;border-radius:18px;background:var(--card);border:2px solid var(--line);text-decoration:none}
+#cats b{grid-row:1/3;display:grid;place-items:center;width:62px;height:68px;background:var(--miele);color:#241a06;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);font:600 19px/1 Fredoka,system-ui,sans-serif}
+#cats strong{font:600 19px/1.2 Fredoka,system-ui,sans-serif;align-self:end}#cats span{color:var(--mut);font-size:15px;line-height:1.35;align-self:start}#cats a:hover{border-color:var(--ink)}
+.su{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;margin:14px 0}
+#back{display:inline-flex;align-items:center;min-height:44px;font-weight:700}h2{font-size:clamp(29px,5vw,40px);margin-bottom:8px}#d{max-width:65ch}#n{color:var(--mut)}
+#ord{min-height:44px;padding:0 12px;border:2px solid var(--line);border-radius:12px;background:var(--card)}
+#l{list-style:none;margin:0;padding:0;display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+#l>li{padding:16px;border:2px solid var(--line);border-radius:18px;background:var(--card)}
+.t{display:flex;gap:10px;align-items:start;justify-content:space-between}#l h3{font-size:21px;padding-top:8px}
+.st{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:none;font-size:24px;line-height:1;color:var(--mut)}.st[aria-pressed=true]{color:#e08c00}
+.m{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;margin:2px 0 8px;font-size:14px;color:var(--mut)}
+.s{font-weight:700;color:var(--mut)}.s::before{content:"";display:inline-block;width:10px;height:10px;margin-right:6px;border-radius:50%;background:currentColor}.s.ok,.s.sito,.s.viva{color:var(--ok)}.s.giu{color:var(--giu)}.s.chiave{color:var(--blu)}.s.sito::before{background:none;border:2px solid}
+.a{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.a>*{display:inline-flex;align-items:center;min-height:44px;padding:0 15px;border-radius:22px;border:2px solid var(--line);background:none;text-decoration:none;font-weight:600}.a .p{background:var(--miele);border-color:var(--miele);color:#241a06}
+.x{margin-top:14px;padding-top:14px;border-top:2px dashed var(--line);display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+.x .g{display:flex;flex-wrap:wrap;gap:6px}.x .g button{min-height:44px;padding:0 13px;border:0;border-radius:12px;background:var(--line);font-weight:600}.x .g button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+pre{margin:0;padding:14px;border-radius:12px;background:#241a06;color:#fff3d2;overflow-x:auto;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;max-height:320px}.x h4{margin:0;font-size:15px}
+@media(min-width:900px){.x.due{grid-template-columns:1fr 1fr}}
+#m{width:100%;min-height:52px;margin-top:16px;border:0;border-radius:26px;background:var(--ink);color:var(--bg);font-weight:700}
+footer{background:#241a06;color:#fff3d2;padding-block:32px 44px;font-size:15px}footer .in{display:grid;gap:12px 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}footer strong{display:block;font:600 18px/1.3 Fredoka,system-ui,sans-serif;color:var(--miele)}footer p{max-width:60ch}
+</style>
+<main class="in"><p id="w" role="status">@@carico@@</p><div id="num"></div>
+<nav id="cats" aria-label="@@categorie@@"></nav>
+<section id="r" hidden><a id="back" href="#inizio">@@tutte@@</a><h2 id="h"></h2><p id="d"></p>
+<div class="su"><p id="n" aria-live="polite"></p><select id="ord" aria-label="@@ordina@@"><option value="c">@@o_c@@</option><option value="v">@@o_v@@</option><option value="a">@@o_a@@</option></select></div>
+<ul id="l"></ul><button id="m">@@altre@@</button></section></main>
+<footer><div class="in"><p><strong>@@f1t@@</strong><span id="v">@@f1v@@</span> @@f1@@</p><p><strong>@@f2t@@</strong>@@f2@@</p><p><strong>@@f3t@@</strong>@@f3@@</p></div></footer>
+<script>{
+const C=@@cats@@,L=@@testi@@,EN=document.documentElement.lang=='en',D0=EN?8:3;
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),S=@@slug@@;
+const fmt=n=>n.toLocaleString(L.loc),safe=u=>/^https?:\/\//.test(u)?esc(u):'#';
+let D=[],V={},E=null,cat=-1,lim=30,pref=new Set();try{pref=new Set(JSON.parse(localStorage.getItem('ronzapi-preferite')||'[]'))}catch{}
+const id=r=>r[1]+'|'+r[2],S0=u=>u&&V[u]?V[u][0]:'',st=r=>{const d=S0(r[2]);if(r[7]){const e=S0(r[7]);return e=='giu'?(d=='giu'?'giu':'es'):e}const k=S0(r[9]);return k=='ok'?'viva':k=='chiave'?k:d=='ok'?'sito':d},rec=r=>V[r[7]||(['viva','chiave'].includes(st(r))?r[9]:r[2])]||[];
+const F={'f-su':r=>['ok','viva','sito','chiave'].includes(st(r)),'f-nokey':r=>r[4]=='No','f-ok':r=>r[7]&&st(r)=='ok','f-pref':r=>pref.has(id(r))},on=new Set();
+const Y=Object.fromEntries('@@sinonimi@@'.split(',').map(x=>{const[a,b]=x.split(':');return[a,b.split('|').map(t=>new RegExp('\\b'+t))]}));
+const has=(r,x)=>r.s.includes(x)||!EN&&(Y[x]||[]).some(t=>t.test(r.s));
+const affid=r=>{const h=rec(r)[3]||'';return h.length>4?Math.round(100*[...h].filter(c=>c!='g').length/h.length):null};
+function riga(r){const s=st(r),v=rec(r),a=affid(r);return `<li data-i="${r.i}"><div class="t"><h3>${esc(r[1])}</h3><button class="st" data-a="pref" aria-pressed="${pref.has(id(r))}" aria-label="${esc(L.pref+' '+r[1])}">${pref.has(id(r))?'★':'☆'}</button></div>
+<div class="m">${s?`<span class="s ${s}">${L.st[s]}</span>`:''}<span>${L.auth[r[4]]||esc(r[4])}</span>${r[7]&&s=='ok'&&v[2]?`<span>${fmt(v[2])} ms</span>`:''}${a!=null?`<span>${L.aff} ${a}%</span>`:''}${r[5]?`<span>${L.browser}</span>`:''}${cat<0?`<span>${esc(C[r[0]][0])}</span>`:''}</div>
+<p>${esc(r[D0])}</p><div class="a">${r[7]?`<button class="p" data-a="cod" aria-expanded="false">${L.codice}</button><a href="${safe(r[7])}" target="_blank" rel="noopener">${L.prova}</a>`:''}<a href="${safe(r[2])}" target="_blank" rel="noopener">${L.doc}</a><a href="https://github.com/lucabolza/elencoAPI/issues/new?title=${encodeURIComponent(L.segn+': '+r[1])}" target="_blank" rel="noopener">${L.segnala}</a></div></li>`}
+const ling={curl:u=>`curl '${u.replace(/'/g,"%27")}'`,JavaScript:u=>`const r = await fetch(${JSON.stringify(u)});\nconst data = await r.json();\nconsole.log(data);`,Python:u=>`import requests\n\nr = requests.get(${JSON.stringify(u)}, timeout=10)\nr.raise_for_status()\nprint(r.json())`,Java:u=>`var client = java.net.http.HttpClient.newHttpClient();\nvar req = java.net.http.HttpRequest.newBuilder(\n    java.net.URI.create(${JSON.stringify(u)})).build();\nvar res = client.send(req,\n    java.net.http.HttpResponse.BodyHandlers.ofString());\nSystem.out.println(res.body());`,PHP:u=>`<?php\n$json = file_get_contents('${u.replace(/'/g,"%27")}');\nprint_r(json_decode($json, true));`};
+let scelto='curl';try{scelto=localStorage.getItem('ronzapi-codice')||'curl'}catch{}
+const testo=(u,k,t)=>{let s=(ling[k]||ling.curl)(u);if(t!='json')s=s.replace('await r.json()','await r.text()').replace('r.json()','r.text').replace('print_r(json_decode($json, true))','echo $json');return s};
+async function apri(li,r,b){const g=li.querySelector('.x');if(g){g.remove();b.setAttribute('aria-expanded','false');return}
+ b.setAttribute('aria-expanded','true');if(!E)E=fetch('esempi.json').then(x=>x.json()).catch(()=>({}));
+ const e=(await E)[r[7]]||{},d=document.createElement('div');if(li.querySelector('.x'))return;d.className='x'+(e.t?' due':'');
+ const dis=()=>{d.innerHTML=`<div><div class="g">${Object.keys(ling).map(k=>`<button data-l="${k}" aria-pressed="${k==scelto}">${k}</button>`).join('')}</div><pre style="margin-top:8px">${esc(testo(r[7],scelto,e.f||'json'))}</pre><div class="a"><button data-c="1">${L.copia}</button></div></div>${e.t?`<div><h4 style="min-height:44px;display:flex;align-items:center">${L.risposta}</h4><pre style="margin-top:8px">${esc(e.t)}</pre></div>`:''}`};
+ dis();d.addEventListener('click',async v=>{const k=v.target.dataset;if(k.l){scelto=k.l;try{localStorage.setItem('ronzapi-codice',scelto)}catch{}dis()}if(k.c){try{await navigator.clipboard.writeText(testo(r[7],scelto,e.f||'json'));v.target.textContent=L.copiato}catch{v.target.textContent=L.nocopia}}});li.append(d)}
+function draw(){const q=norm($('q').value.trim()),base=D.filter(r=>[...on].every(k=>F[k](r))),home=!q&&cat<0&&!on.has('f-pref');
+ $('cats').hidden=$('num').hidden=!home;$('r').hidden=home;
+ if(home){const k=C.map(()=>0);base.forEach(r=>k[r[0]]++);$('cats').innerHTML=C.map((c,i)=>k[i]?`<a href="#${S[i]}"><b>${k[i]}</b><strong>${esc(c[0])}</strong><span>${esc(c[1])}</span></a>`:'').join('');return}
+ const w=q.split(/\s+/).filter(Boolean);let A=base.filter(r=>(cat<0||r[0]==cat)&&w.every(x=>has(r,x)));
+ const o=$('ord').value,pr=r=>({ok:0,viva:1,chiave:1,sito:2,protetta:3,es:4,giu:9}[st(r)]??4)-(r[6]?1.5:0);
+ if(o=='a')A.sort((a,b)=>a[1].localeCompare(b[1]));else if(o=='v')A.sort((a,b)=>((a[7]&&st(a)=='ok'&&rec(a)[2])||1e9)-((b[7]&&st(b)=='ok'&&rec(b)[2])||1e9));
+ else A.sort((a,b)=>(q?norm(b[1]).includes(q)-norm(a[1]).includes(q):0)||pr(a)-pr(b)||a[1].localeCompare(b[1]));
+ $('h').textContent=cat<0?(on.has('f-pref')&&!q?L.preferite:L.ris):C[cat][0];$('d').textContent=cat<0?'':C[cat][1]+' '+L.idee+' '+C[cat][2].charAt(0).toLowerCase()+C[cat][2].slice(1)+'.';
+ $('n').textContent=A.length?fmt(A.length)+' API':(on.has('f-pref')&&!pref.size?L.nopref:L.nulla);
+ $('l').innerHTML=A.slice(0,lim).map(riga).join('');$('m').hidden=A.length<=lim}
+function route(){cat=S.indexOf(location.hash.slice(1));lim=30;$('lingua').href=$('lingua').href.split('#')[0]+(cat>=0?'#'+S[cat]:'');if(D.length){draw();if(cat>=0)$('r').scrollIntoView()}}
+addEventListener('hashchange',()=>{$('q').value='';route()});
+$('back').addEventListener('click',e=>{e.preventDefault();$('q').value='';on.delete('f-pref');$('f-pref').setAttribute('aria-pressed',false);if(cat>=0)location.hash='inizio';else draw();scrollTo(0,0)});
+$('q').addEventListener('input',()=>{lim=30;if(D.length)draw()});$('ord').addEventListener('change',draw);$('m').addEventListener('click',()=>{lim+=30;draw()});
+$('caso').addEventListener('click',()=>{const A=D.filter(r=>F['f-ok'](r)&&(cat<0||r[0]==cat));if(!A.length)return;const r=A[Math.floor(Math.random()*A.length)];cat=-1;$('q').value=r[1];lim=30;draw();$('r').scrollIntoView()});
+for(const k in F)$(k).addEventListener('click',()=>{on.has(k)?on.delete(k):on.add(k);$(k).setAttribute('aria-pressed',on.has(k));lim=30;if(D.length)draw()});
+$('l').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const li=b.closest('li'),r=D[li.dataset.i];if(b.dataset.a=='cod')return apri(li,r,b);
+ const k=id(r);pref.has(k)?pref.delete(k):pref.add(k);b.setAttribute('aria-pressed',pref.has(k));b.textContent=pref.has(k)?'★':'☆';try{localStorage.setItem('ronzapi-preferite',JSON.stringify([...pref]))}catch{}});
+Promise.all([fetch('api.json').then(r=>{if(!r.ok)throw 0;return r.json()}),fetch('stato.json').then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([j,v])=>{
+ D=j;V=v.url||{};D.forEach((r,i)=>{r.i=i;r.s=norm([r[1],r[3],r[8],C[r[0]][0],C[r[0]][1]].join(' '))});
+ const k={ok:0,viva:0,sito:0,chiave:0,protetta:0,es:0,giu:0};D.forEach(r=>{if(st(r))k[st(r)]++});
+ if(v.url){$('v').textContent=L.ultimo+' '+new Date(v.data).toLocaleString(L.loc,{dateStyle:'long',timeStyle:'short'})+'.';
+ $('num').innerHTML=[[D.length,L.n1],[k.ok,L.n2],[k.viva+k.chiave,L.n3],[k.giu,L.n4]].map(x=>`<span><b>${fmt(x[0])}</b>${x[1]}</span>`).join('')}
+ $('w').hidden=true;route()}).catch(()=>{$('w').textContent=L.errore});
+}</script></body></html>
