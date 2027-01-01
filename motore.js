@@ -90,7 +90,7 @@ function creaMotore(righe, categorie, testoSinonimi) {
         return [x, c, LUOGHI.has(x)];
       });
       const utiliW = w.filter(x => x[1].size), soggetti = utiliW.filter(x => !x[2]).length;
-      for (const [x0, c, luogo] of utiliW) { if (luogo && soggetti) luogoDetto = x0;
+      for (const [x0, c, luogo] of utiliW) { if (luogo && soggetti && SIN[x0]) luogoDetto = x0;
         const qui = new Map(); let forti = 0; for (const x of c.keys()) for (const q of IDX.get(x).values()) if (q > 1) forti++; const deboli = forti < 3;
         for (const [x, p] of c) { if (x.length > 2) mostra.add(x); for (const [i, peso] of IDX.get(x)) { if (peso == 1 && !deboli) continue; const v = p * Math.sqrt(peso); if ((qui.get(i) || 0) < v) qui.set(i, v) } }
         const idf = Math.log(1 + N / qui.size);
