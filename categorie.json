@@ -1,536 +1,546 @@
 {
-"it": [
-[
-"Italia",
-"Dati italiani, soprattutto pubblici: statistiche, terremoti, carburanti, appalti, trasporti. Molti arrivano come file da scaricare.",
-"Cerca distributori economici, avvisi sui bandi, mappe dei terremoti"
-],
-[
-"Animali",
-"Foto, razze, curiosità e osservazioni di specie.",
-"App per bambini, quiz, siti di adozioni"
-],
-[
-"Anime e manga",
-"Schede, personaggi, citazioni e classifiche.",
-"Liste personali, bot per community"
-],
-[
-"Antivirus e siti pericolosi",
-"Controllano se un file, un link o un indirizzo IP è segnalato come dannoso.",
-"Filtro dei link inviati dagli utenti"
-],
-[
-"Arte e design",
-"Collezioni dei musei, icone, colori e font.",
-"Gallerie, guide ai musei, strumenti grafici"
-],
-[
-"Accesso utenti",
-"Login, permessi e gestione degli account già pronti.",
-"Aggiungere il login a un sito senza scriverlo da zero"
-],
-[
-"Criptovalute e blockchain",
-"Prezzi, scambi e transazioni su blockchain.",
-"Grafici dei prezzi, avvisi"
-],
-[
-"Libri",
-"Cataloghi, copertine, testi liberi e pubblicazioni.",
-"Librerie personali, ricerca per ISBN"
-],
-[
-"Aziende e lavoro d'ufficio",
-"Dati aziendali, attività, pagamenti e marketing.",
-"Gestionali, CRM"
-],
-[
-"Calendari e festività",
-"Giorni festivi, eventi e calendari.",
-"Calcolo dei giorni lavorativi, prenotazioni"
-],
-[
-"Archiviazione file",
-"Caricano, conservano e condividono file.",
-"Backup, allegati nelle app"
-],
-[
-"Rilascio automatico del software",
-"Compilano e provano il codice a ogni modifica.",
-"Pannelli di controllo per sviluppatori"
-],
-[
-"Cambi valuta",
-"Tassi attuali e storici tra valute.",
-"Convertitori, e-commerce multi valuta"
-],
-[
-"Controllo dei dati",
-"Verificano indirizzi, email, numeri e testi.",
-"Moduli di registrazione più puliti"
-],
-[
-"Strumenti per sviluppatori",
-"Codice, QR, IP, screenshot, test e automazioni.",
-"Funzioni pronte da inserire nei progetti"
-],
-[
-"Dizionari",
-"Definizioni, sinonimi e pronuncia.",
-"Giochi di parole, app per studiare lingue"
-],
-[
-"Emergenze e disastri",
-"Eventi naturali e allerte.",
-"Mappe di rischio, notifiche"
-],
-[
-"Documenti e produttività",
-"PDF, fogli, note e attività.",
-"Generare fatture, collegare strumenti d'ufficio"
-],
-[
-"Istruzione",
-"Scuole, università e materiali didattici.",
-"Motori di ricerca per corsi"
-],
-[
-"Email",
-"Invio, ricezione e verifica di indirizzi.",
-"Notifiche, newsletter, controllo iscrizioni"
-],
-[
-"Umorismo e passatempi",
-"Battute, meme e frasi a caso.",
-"Bot divertenti, prime prove con le API"
-],
-[
-"Ambiente ed energia",
-"Qualità dell'aria, emissioni e clima.",
-"Indicatori ambientali per città"
-],
-[
-"Eventi e biglietti",
-"Concerti, spettacoli e incontri.",
-"Agenda degli eventi locali"
-],
-[
-"Finanza e mercati",
-"Azioni, bilanci, tassi e conti.",
-"Grafici e analisi a scopo informativo"
-],
-[
-"Cibo e bevande",
-"Ricette, valori nutrizionali, prodotti e cocktail.",
-"Ricettari, lettori di codici a barre"
-],
-[
-"Prevenzione frodi",
-"Segnalano utenti, numeri o pagamenti sospetti.",
-"Protezione di registrazioni e ordini"
-],
-[
-"Giochi e fumetti",
-"Videogiochi, carte, quiz e fumetti.",
-"Statistiche, quiz, enciclopedie di gioco"
-],
-[
-"Mappe e luoghi",
-"Da indirizzo a coordinate, CAP, paesi e posizione da IP.",
-"Cerca negozi, calcolo distanze"
-],
-[
-"Enti pubblici",
-"Dati aperti di governi e città nel mondo.",
-"Trasparenza, statistiche civiche"
-],
-[
-"Salute",
-"Farmaci, epidemie e nutrizione. Solo a scopo informativo.",
-"Ricerca e divulgazione"
-],
-[
-"Lavoro",
-"Annunci e dati sul mercato del lavoro.",
-"Aggregatori di offerte"
-],
-[
-"Intelligenza artificiale",
-"Testi, immagini, voce e riconoscimento.",
-"Assistenti, riassunti, classificazione"
-],
-[
-"Musica",
-"Brani, artisti, album e anteprime.",
-"Playlist, schede artista"
-],
-[
-"Notizie",
-"Articoli e titoli da testate di tutto il mondo.",
-"Rassegna stampa per argomento"
-],
-[
-"Dati aperti e conoscenza",
-"Enciclopedie, archivi e grandi raccolte libere.",
-"Arricchire schede con dati affidabili"
-],
-[
-"Progetti open source",
-"Statistiche e servizi per il software libero.",
-"Badge e vetrine per i progetti"
-],
-[
-"Brevetti",
-"Ricerca di brevetti e inventori.",
-"Monitorare un settore tecnologico"
-],
-[
-"Citazioni e consigli",
-"Frasi celebri, consigli e pensieri del giorno.",
-"Frase del giorno, contenuti social"
-],
-[
-"Telefono",
-"Verifica numeri e operatori.",
-"Controllo dei contatti"
-],
-[
-"Fotografie",
-"Banche immagini e ritocco.",
-"Immagini per blog e siti"
-],
-[
-"Scienza e matematica",
-"Spazio, natura, articoli scientifici e calcolo.",
-"Divulgazione, didattica"
-],
-[
-"Sicurezza informatica",
-"Vulnerabilità, violazioni e dispositivi esposti.",
-"Controlli sui propri sistemi"
-],
-[
-"Acquisti e prezzi",
-"Prodotti, offerte e negozi online.",
-"Confronto prezzi, sincronizzare un negozio"
-],
-[
-"Social e messaggistica",
-"Bot, post, chat e community.",
-"Bot Telegram, pubblicazione automatica"
-],
-[
-"Sport e fitness",
-"Risultati, calendari, statistiche e allenamenti.",
-"Classifiche, schede squadra"
-],
-[
-"Dati finti per prove",
-"Utenti, testi e immagini segnaposto.",
-"Provare un'app senza dati veri"
-],
-[
-"Analisi dei testi",
-"Traduzione, lingua, tono e correzione.",
-"Traduttori, moderazione commenti"
-],
-[
-"Spedizioni e tracciamento",
-"Stato dei pacchi e indirizzi postali.",
-"Tracciamento ordini"
-],
-[
-"Trasporti",
-"Voli, treni, autobus e colonnine.",
-"Orari in tempo reale, mappe di ricarica"
-],
-[
-"Link brevi",
-"Accorciano indirizzi web e contano i clic.",
-"Campagne, QR, SMS"
-],
-[
-"Veicoli",
-"Marche, modelli, telaio e richiami.",
-"Schede auto"
-],
-[
-"Film, serie e video",
-"Schede, cast, episodi e citazioni.",
-"Cataloghi, consigli su cosa vedere"
-],
-[
-"Meteo",
-"Previsioni, storico e condizioni marine.",
-"Widget meteo, avvisi"
-]
-],
-"en": [
-[
-"Italy",
-"Italian data, mostly public: statistics, earthquakes, fuel, tenders, transport. Many come as downloadable files.",
-"Find cheap petrol stations, tender alerts, earthquake maps"
-],
-[
-"Animals",
-"Photos, breeds, facts and wildlife sightings.",
-"Kids' apps, quizzes, adoption sites"
-],
-[
-"Anime and manga",
-"Titles, characters, quotes and rankings.",
-"Watch lists, community bots"
-],
-[
-"Malware and unsafe sites",
-"Check whether a file, link or IP address is reported as harmful.",
-"Filter links sent by users"
-],
-[
-"Art and design",
-"Museum collections, icons, colours and fonts.",
-"Galleries, museum guides, design tools"
-],
-[
-"User sign-in",
-"Ready-made login, permissions and account management.",
-"Add sign-in to a site without writing it yourself"
-],
-[
-"Crypto and blockchain",
-"Prices, trades and blockchain transactions.",
-"Price charts, alerts"
-],
-[
-"Books",
-"Catalogues, covers, free texts and publications.",
-"Personal libraries, ISBN lookup"
-],
-[
-"Business",
-"Company data, tasks, payments and marketing.",
-"Management tools, CRM"
-],
-[
-"Calendars and holidays",
-"Public holidays, events and calendars.",
-"Working-day maths, bookings"
-],
-[
-"File storage",
-"Upload, store and share files.",
-"Backups, app attachments"
-],
-[
-"Continuous integration",
-"Build and test code on every change.",
-"Developer dashboards"
-],
-[
-"Currency exchange",
-"Current and historical exchange rates.",
-"Converters, multi-currency shops"
-],
-[
-"Data validation",
-"Check addresses, emails, numbers and text.",
-"Cleaner sign-up forms"
-],
-[
-"Developer tools",
-"Code, QR, IP, screenshots, testing and automation.",
-"Ready-made building blocks for projects"
-],
-[
-"Dictionaries",
-"Definitions, synonyms and pronunciation.",
-"Word games, language apps"
-],
-[
-"Disasters",
-"Natural events and alerts.",
-"Risk maps, notifications"
-],
-[
-"Documents and productivity",
-"PDFs, sheets, notes and tasks.",
-"Generate invoices, connect office tools"
-],
-[
-"Education",
-"Schools, universities and learning material.",
-"Course search"
-],
-[
-"Email",
-"Send, receive and verify addresses.",
-"Notifications, newsletters, sign-up checks"
-],
-[
-"Humour and fun",
-"Random jokes, memes and lines.",
-"Fun bots, first steps with APIs"
-],
-[
-"Environment and energy",
-"Air quality, emissions and climate.",
-"Environmental indicators by city"
-],
-[
-"Events and tickets",
-"Concerts, shows and meetups.",
-"Local event guides"
-],
-[
-"Finance and markets",
-"Stocks, company accounts, rates and bank data.",
-"Charts and analysis, for information only"
-],
-[
-"Food and drink",
-"Recipes, nutrition, products and cocktails.",
-"Cookbooks, barcode scanners"
-],
-[
-"Fraud prevention",
-"Flag suspicious users, numbers or payments.",
-"Protect sign-ups and orders"
-],
-[
-"Games and comics",
-"Video games, cards, quizzes and comics.",
-"Stats, quizzes, game encyclopedias"
-],
-[
-"Maps and places",
-"Addresses to coordinates, postcodes, countries and IP location.",
-"Store finders, distance maths"
-],
-[
-"Government",
-"Open data from governments and cities worldwide.",
-"Transparency, civic statistics"
-],
-[
-"Health",
-"Medicines, epidemics and nutrition. For information only.",
-"Research and education"
-],
-[
-"Jobs",
-"Job ads and labour market data.",
-"Job aggregators"
-],
-[
-"Artificial intelligence",
-"Text, images, speech and recognition.",
-"Assistants, summaries, classification"
-],
-[
-"Music",
-"Tracks, artists, albums and previews.",
-"Playlists, artist pages"
-],
-[
-"News",
-"Articles and headlines from around the world.",
-"Topic-based press reviews"
-],
-[
-"Open data and knowledge",
-"Encyclopedias, archives and large free collections.",
-"Enrich pages with reliable data"
-],
-[
-"Open source projects",
-"Statistics and services for free software.",
-"Project badges and showcases"
-],
-[
-"Patents",
-"Search patents and inventors.",
-"Track a technology field"
-],
-[
-"Quotes and advice",
-"Famous lines, tips and daily thoughts.",
-"Quote of the day, social posts"
-],
-[
-"Phone",
-"Check numbers and carriers.",
-"Contact cleaning"
-],
-[
-"Photography",
-"Image libraries and editing.",
-"Pictures for blogs and sites"
-],
-[
-"Science and maths",
-"Space, nature, papers and calculation.",
-"Education, outreach"
-],
-[
-"Security",
-"Vulnerabilities, breaches and exposed devices.",
-"Check your own systems"
-],
-[
-"Shopping and prices",
-"Products, offers and online stores.",
-"Price comparison, shop sync"
-],
-[
-"Social and messaging",
-"Bots, posts, chat and communities.",
-"Telegram bots, automatic posting"
-],
-[
-"Sports and fitness",
-"Results, fixtures, stats and workouts.",
-"League tables, team pages"
-],
-[
-"Test data",
-"Placeholder users, text and images.",
-"Try an app without real data"
-],
-[
-"Text analysis",
-"Translation, language, tone and proofreading.",
-"Translators, comment moderation"
-],
-[
-"Shipping and tracking",
-"Parcel status and postal addresses.",
-"Order tracking"
-],
-[
-"Transport",
-"Flights, trains, buses and chargers.",
-"Live timetables, charging maps"
-],
-[
-"Short links",
-"Shorten web addresses and count clicks.",
-"Campaigns, QR, SMS"
-],
-[
-"Vehicles",
-"Makes, models, VINs and recalls.",
-"Car pages"
-],
-[
-"Films, series and video",
-"Titles, cast, episodes and quotes.",
-"Catalogues, what-to-watch tips"
-],
-[
-"Weather",
-"Forecasts, history and marine conditions.",
-"Weather widgets, alerts"
-]
-]
+ "it": [
+  [
+   "Italia",
+   "Dati italiani, soprattutto pubblici: statistiche, terremoti, carburanti, appalti, trasporti. Molti arrivano come file da scaricare.",
+   "Cerca distributori economici, avvisi sui bandi, mappe dei terremoti"
+  ],
+  [
+   "Animali",
+   "Foto, razze, curiosità e osservazioni di specie.",
+   "App per bambini, quiz, siti di adozioni"
+  ],
+  [
+   "Anime e manga",
+   "Schede, personaggi, citazioni e classifiche.",
+   "Liste personali, bot per community"
+  ],
+  [
+   "Antivirus e siti pericolosi",
+   "Controllano se un file, un link o un indirizzo IP è segnalato come dannoso.",
+   "Filtro dei link inviati dagli utenti"
+  ],
+  [
+   "Arte e design",
+   "Collezioni dei musei, icone, colori e font.",
+   "Gallerie, guide ai musei, strumenti grafici"
+  ],
+  [
+   "Accesso utenti",
+   "Login, permessi e gestione degli account già pronti.",
+   "Aggiungere il login a un sito senza scriverlo da zero"
+  ],
+  [
+   "Criptovalute e blockchain",
+   "Prezzi, scambi e transazioni su blockchain.",
+   "Grafici dei prezzi, avvisi"
+  ],
+  [
+   "Libri",
+   "Cataloghi, copertine, testi liberi e pubblicazioni.",
+   "Librerie personali, ricerca per ISBN"
+  ],
+  [
+   "Aziende e lavoro d'ufficio",
+   "Dati aziendali, attività, pagamenti e marketing.",
+   "Gestionali, CRM"
+  ],
+  [
+   "Calendari e festività",
+   "Giorni festivi, eventi e calendari.",
+   "Calcolo dei giorni lavorativi, prenotazioni"
+  ],
+  [
+   "Archiviazione file",
+   "Caricano, conservano e condividono file.",
+   "Backup, allegati nelle app"
+  ],
+  [
+   "Rilascio automatico del software",
+   "Compilano e provano il codice a ogni modifica.",
+   "Pannelli di controllo per sviluppatori"
+  ],
+  [
+   "Cambi valuta",
+   "Tassi attuali e storici tra valute.",
+   "Convertitori, e-commerce multi valuta"
+  ],
+  [
+   "Controllo dei dati",
+   "Verificano indirizzi, email, numeri e testi.",
+   "Moduli di registrazione più puliti"
+  ],
+  [
+   "Strumenti per sviluppatori",
+   "Codice, QR, IP, screenshot, test e automazioni.",
+   "Funzioni pronte da inserire nei progetti"
+  ],
+  [
+   "Dizionari",
+   "Definizioni, sinonimi e pronuncia.",
+   "Giochi di parole, app per studiare lingue"
+  ],
+  [
+   "Emergenze e disastri",
+   "Eventi naturali e allerte.",
+   "Mappe di rischio, notifiche"
+  ],
+  [
+   "Documenti e produttività",
+   "PDF, fogli, note e attività.",
+   "Generare fatture, collegare strumenti d'ufficio"
+  ],
+  [
+   "Istruzione",
+   "Scuole, università e materiali didattici.",
+   "Motori di ricerca per corsi"
+  ],
+  [
+   "Email",
+   "Invio, ricezione e verifica di indirizzi.",
+   "Notifiche, newsletter, controllo iscrizioni"
+  ],
+  [
+   "Umorismo e passatempi",
+   "Battute, meme e frasi a caso.",
+   "Bot divertenti, prime prove con le API"
+  ],
+  [
+   "Ambiente ed energia",
+   "Qualità dell'aria, emissioni e clima.",
+   "Indicatori ambientali per città"
+  ],
+  [
+   "Eventi e biglietti",
+   "Concerti, spettacoli e incontri.",
+   "Agenda degli eventi locali"
+  ],
+  [
+   "Finanza e mercati",
+   "Azioni, bilanci, tassi e conti.",
+   "Grafici e analisi a scopo informativo"
+  ],
+  [
+   "Cibo e bevande",
+   "Ricette, valori nutrizionali, prodotti e cocktail.",
+   "Ricettari, lettori di codici a barre"
+  ],
+  [
+   "Prevenzione frodi",
+   "Segnalano utenti, numeri o pagamenti sospetti.",
+   "Protezione di registrazioni e ordini"
+  ],
+  [
+   "Giochi e fumetti",
+   "Videogiochi, carte, quiz e fumetti.",
+   "Statistiche, quiz, enciclopedie di gioco"
+  ],
+  [
+   "Mappe e luoghi",
+   "Da indirizzo a coordinate, CAP, paesi e posizione da IP.",
+   "Cerca negozi, calcolo distanze"
+  ],
+  [
+   "Enti pubblici",
+   "Dati aperti di governi e città nel mondo.",
+   "Trasparenza, statistiche civiche"
+  ],
+  [
+   "Salute",
+   "Farmaci, epidemie e nutrizione. Solo a scopo informativo.",
+   "Ricerca e divulgazione"
+  ],
+  [
+   "Lavoro",
+   "Annunci e dati sul mercato del lavoro.",
+   "Aggregatori di offerte"
+  ],
+  [
+   "Intelligenza artificiale",
+   "Testi, immagini, voce e riconoscimento.",
+   "Assistenti, riassunti, classificazione"
+  ],
+  [
+   "Musica",
+   "Brani, artisti, album e anteprime.",
+   "Playlist, schede artista"
+  ],
+  [
+   "Notizie",
+   "Articoli e titoli da testate di tutto il mondo.",
+   "Rassegna stampa per argomento"
+  ],
+  [
+   "Dati aperti e conoscenza",
+   "Enciclopedie, archivi e grandi raccolte libere.",
+   "Arricchire schede con dati affidabili"
+  ],
+  [
+   "Progetti open source",
+   "Statistiche e servizi per il software libero.",
+   "Badge e vetrine per i progetti"
+  ],
+  [
+   "Brevetti",
+   "Ricerca di brevetti e inventori.",
+   "Monitorare un settore tecnologico"
+  ],
+  [
+   "Citazioni e consigli",
+   "Frasi celebri, consigli e pensieri del giorno.",
+   "Frase del giorno, contenuti social"
+  ],
+  [
+   "Telefono",
+   "Verifica numeri e operatori.",
+   "Controllo dei contatti"
+  ],
+  [
+   "Fotografie",
+   "Banche immagini e ritocco.",
+   "Immagini per blog e siti"
+  ],
+  [
+   "Scienza e matematica",
+   "Spazio, natura, articoli scientifici e calcolo.",
+   "Divulgazione, didattica"
+  ],
+  [
+   "Sicurezza informatica",
+   "Vulnerabilità, violazioni e dispositivi esposti.",
+   "Controlli sui propri sistemi"
+  ],
+  [
+   "Acquisti e prezzi",
+   "Prodotti, offerte e negozi online.",
+   "Confronto prezzi, sincronizzare un negozio"
+  ],
+  [
+   "Social e messaggistica",
+   "Bot, post, chat e community.",
+   "Bot Telegram, pubblicazione automatica"
+  ],
+  [
+   "Sport e fitness",
+   "Risultati, calendari, statistiche e allenamenti.",
+   "Classifiche, schede squadra"
+  ],
+  [
+   "Dati finti per prove",
+   "Utenti, testi e immagini segnaposto.",
+   "Provare un'app senza dati veri"
+  ],
+  [
+   "Analisi dei testi",
+   "Traduzione, lingua, tono e correzione.",
+   "Traduttori, moderazione commenti"
+  ],
+  [
+   "Spedizioni e tracciamento",
+   "Stato dei pacchi e indirizzi postali.",
+   "Tracciamento ordini"
+  ],
+  [
+   "Trasporti",
+   "Voli, treni, autobus e colonnine.",
+   "Orari in tempo reale, mappe di ricarica"
+  ],
+  [
+   "Link brevi",
+   "Accorciano indirizzi web e contano i clic.",
+   "Campagne, QR, SMS"
+  ],
+  [
+   "Veicoli",
+   "Marche, modelli, telaio e richiami.",
+   "Schede auto"
+  ],
+  [
+   "Film, serie e video",
+   "Schede, cast, episodi e citazioni.",
+   "Cataloghi, consigli su cosa vedere"
+  ],
+  [
+   "Meteo",
+   "Previsioni, storico e condizioni marine.",
+   "Widget meteo, avvisi"
+  ],
+  [
+   "Server per assistenti IA",
+   "Indirizzi MCP da collegare a Claude, ChatGPT e altri assistenti, senza registrazione.",
+   "Un assistente che legge orari dei traghetti, documentazione Java o risultati di calcio"
+  ]
+ ],
+ "en": [
+  [
+   "Italy",
+   "Italian data, mostly public: statistics, earthquakes, fuel, tenders, transport. Many come as downloadable files.",
+   "Find cheap petrol stations, tender alerts, earthquake maps"
+  ],
+  [
+   "Animals",
+   "Photos, breeds, facts and wildlife sightings.",
+   "Kids' apps, quizzes, adoption sites"
+  ],
+  [
+   "Anime and manga",
+   "Titles, characters, quotes and rankings.",
+   "Watch lists, community bots"
+  ],
+  [
+   "Malware and unsafe sites",
+   "Check whether a file, link or IP address is reported as harmful.",
+   "Filter links sent by users"
+  ],
+  [
+   "Art and design",
+   "Museum collections, icons, colours and fonts.",
+   "Galleries, museum guides, design tools"
+  ],
+  [
+   "User sign-in",
+   "Ready-made login, permissions and account management.",
+   "Add sign-in to a site without writing it yourself"
+  ],
+  [
+   "Crypto and blockchain",
+   "Prices, trades and blockchain transactions.",
+   "Price charts, alerts"
+  ],
+  [
+   "Books",
+   "Catalogues, covers, free texts and publications.",
+   "Personal libraries, ISBN lookup"
+  ],
+  [
+   "Business",
+   "Company data, tasks, payments and marketing.",
+   "Management tools, CRM"
+  ],
+  [
+   "Calendars and holidays",
+   "Public holidays, events and calendars.",
+   "Working-day maths, bookings"
+  ],
+  [
+   "File storage",
+   "Upload, store and share files.",
+   "Backups, app attachments"
+  ],
+  [
+   "Continuous integration",
+   "Build and test code on every change.",
+   "Developer dashboards"
+  ],
+  [
+   "Currency exchange",
+   "Current and historical exchange rates.",
+   "Converters, multi-currency shops"
+  ],
+  [
+   "Data validation",
+   "Check addresses, emails, numbers and text.",
+   "Cleaner sign-up forms"
+  ],
+  [
+   "Developer tools",
+   "Code, QR, IP, screenshots, testing and automation.",
+   "Ready-made building blocks for projects"
+  ],
+  [
+   "Dictionaries",
+   "Definitions, synonyms and pronunciation.",
+   "Word games, language apps"
+  ],
+  [
+   "Disasters",
+   "Natural events and alerts.",
+   "Risk maps, notifications"
+  ],
+  [
+   "Documents and productivity",
+   "PDFs, sheets, notes and tasks.",
+   "Generate invoices, connect office tools"
+  ],
+  [
+   "Education",
+   "Schools, universities and learning material.",
+   "Course search"
+  ],
+  [
+   "Email",
+   "Send, receive and verify addresses.",
+   "Notifications, newsletters, sign-up checks"
+  ],
+  [
+   "Humour and fun",
+   "Random jokes, memes and lines.",
+   "Fun bots, first steps with APIs"
+  ],
+  [
+   "Environment and energy",
+   "Air quality, emissions and climate.",
+   "Environmental indicators by city"
+  ],
+  [
+   "Events and tickets",
+   "Concerts, shows and meetups.",
+   "Local event guides"
+  ],
+  [
+   "Finance and markets",
+   "Stocks, company accounts, rates and bank data.",
+   "Charts and analysis, for information only"
+  ],
+  [
+   "Food and drink",
+   "Recipes, nutrition, products and cocktails.",
+   "Cookbooks, barcode scanners"
+  ],
+  [
+   "Fraud prevention",
+   "Flag suspicious users, numbers or payments.",
+   "Protect sign-ups and orders"
+  ],
+  [
+   "Games and comics",
+   "Video games, cards, quizzes and comics.",
+   "Stats, quizzes, game encyclopedias"
+  ],
+  [
+   "Maps and places",
+   "Addresses to coordinates, postcodes, countries and IP location.",
+   "Store finders, distance maths"
+  ],
+  [
+   "Government",
+   "Open data from governments and cities worldwide.",
+   "Transparency, civic statistics"
+  ],
+  [
+   "Health",
+   "Medicines, epidemics and nutrition. For information only.",
+   "Research and education"
+  ],
+  [
+   "Jobs",
+   "Job ads and labour market data.",
+   "Job aggregators"
+  ],
+  [
+   "Artificial intelligence",
+   "Text, images, speech and recognition.",
+   "Assistants, summaries, classification"
+  ],
+  [
+   "Music",
+   "Tracks, artists, albums and previews.",
+   "Playlists, artist pages"
+  ],
+  [
+   "News",
+   "Articles and headlines from around the world.",
+   "Topic-based press reviews"
+  ],
+  [
+   "Open data and knowledge",
+   "Encyclopedias, archives and large free collections.",
+   "Enrich pages with reliable data"
+  ],
+  [
+   "Open source projects",
+   "Statistics and services for free software.",
+   "Project badges and showcases"
+  ],
+  [
+   "Patents",
+   "Search patents and inventors.",
+   "Track a technology field"
+  ],
+  [
+   "Quotes and advice",
+   "Famous lines, tips and daily thoughts.",
+   "Quote of the day, social posts"
+  ],
+  [
+   "Phone",
+   "Check numbers and carriers.",
+   "Contact cleaning"
+  ],
+  [
+   "Photography",
+   "Image libraries and editing.",
+   "Pictures for blogs and sites"
+  ],
+  [
+   "Science and maths",
+   "Space, nature, papers and calculation.",
+   "Education, outreach"
+  ],
+  [
+   "Security",
+   "Vulnerabilities, breaches and exposed devices.",
+   "Check your own systems"
+  ],
+  [
+   "Shopping and prices",
+   "Products, offers and online stores.",
+   "Price comparison, shop sync"
+  ],
+  [
+   "Social and messaging",
+   "Bots, posts, chat and communities.",
+   "Telegram bots, automatic posting"
+  ],
+  [
+   "Sports and fitness",
+   "Results, fixtures, stats and workouts.",
+   "League tables, team pages"
+  ],
+  [
+   "Test data",
+   "Placeholder users, text and images.",
+   "Try an app without real data"
+  ],
+  [
+   "Text analysis",
+   "Translation, language, tone and proofreading.",
+   "Translators, comment moderation"
+  ],
+  [
+   "Shipping and tracking",
+   "Parcel status and postal addresses.",
+   "Order tracking"
+  ],
+  [
+   "Transport",
+   "Flights, trains, buses and chargers.",
+   "Live timetables, charging maps"
+  ],
+  [
+   "Short links",
+   "Shorten web addresses and count clicks.",
+   "Campaigns, QR, SMS"
+  ],
+  [
+   "Vehicles",
+   "Makes, models, VINs and recalls.",
+   "Car pages"
+  ],
+  [
+   "Films, series and video",
+   "Titles, cast, episodes and quotes.",
+   "Catalogues, what-to-watch tips"
+  ],
+  [
+   "Weather",
+   "Forecasts, history and marine conditions.",
+   "Weather widgets, alerts"
+  ],
+  [
+   "Servers for AI assistants",
+   "MCP addresses to connect to Claude, ChatGPT and other assistants, no sign-up.",
+   "An assistant that reads ferry timetables, Java docs or football scores"
+  ]
+ ]
 }

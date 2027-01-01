@@ -24,12 +24,14 @@ header .favo{position:absolute;right:-40px;top:-30px;width:420px;max-width:75vw;
 header .in{position:relative}.ape{display:none}@media(min-width:900px){.ape{display:block;position:absolute;right:max(4vw,16px);top:66px;width:160px;transform:rotate(6deg)}}.top{display:flex;align-items:center;gap:12px}
 .top img{width:56px;height:56px}.top b{font:600 27px/1 Fredoka,system-ui,sans-serif}.top a{margin-left:auto;display:grid;place-items:center;min-height:44px;padding:0 16px;border-radius:22px;background:#241a06;color:#fff;text-decoration:none;font-weight:700}
 h1{font-size:clamp(33px,6.5vw,52px);max-width:15ch;margin-top:22px}header p{margin-top:10px;max-width:46ch;font-size:17px}
+nav.schede{display:flex;gap:6px;flex-wrap:wrap;margin-top:20px}nav.schede a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:12px;font-weight:700;text-decoration:none}nav.schede a[aria-current=page]{background:#241a06;color:#fff}nav.schede a:not([aria-current]){text-decoration:underline;text-underline-offset:4px}
 #q{width:100%;min-height:56px;margin-top:18px;padding:0 20px;border:3px solid #241a06;border-radius:28px;background:#fff;color:#241a06;font-size:18px}#q::placeholder{color:#665a40}
 .f{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.f button{min-height:44px;padding:0 15px;border:2px solid #241a06;border-radius:22px;background:#ffe083;color:#241a06;font-weight:600}.f button[aria-pressed=true]{background:#241a06;color:#fff}
 </style>
 <header><svg class="favo" viewBox="0 0 420 330" aria-hidden="true"><g fill="#ffb800"><path d="M300 10l52 30v60l-52 30-52-30V40z"/><path d="M360 114l52 30v60l-52 30-52-30v-60z" fill="#f5a300"/><path d="M420 10l52 30v60l-52 30-52-30V40z"/><path d="M240 114l52 30v60l-52 30-52-30v-60z" fill="#ffd95c"/><path d="M420 218l52 30v60l-52 30-52-30v-60z" fill="#ffb800"/></g></svg>
 <div class="in"><img class="ape" src="@@icona@@" alt=""><div class="top"><img src="@@icona@@" alt=""><b>Ronzapi</b><a id="lingua" href="@@altra@@" hreflang="@@altralang@@" lang="@@altralang@@">@@altranome@@</a></div>
 <h1>@@h1@@</h1><p>@@sotto@@</p>
+<nav class="schede" aria-label="@@sezioni@@"><a href="#tutte" id="t-api" aria-current="page">@@s_api@@</a><a href="#cat-server-per-assistenti-ia" id="t-mcp">@@s_mcp@@</a><a href="#dark-web" id="t-dw">@@s_dw@@</a></nav>
 <input id="q" type="search" placeholder="@@segnaposto@@" aria-label="@@cercalabel@@" autocomplete="off">
 <div class="f" role="group" aria-label="@@filtri@@"><button id="f-su" aria-pressed="false">@@f_su@@</button><button id="f-nokey" aria-pressed="false">@@f_nokey@@</button><button id="f-ok" aria-pressed="false">@@f_ok@@</button><button id="f-pref" aria-pressed="false">@@f_pref@@</button><button id="caso">@@caso@@</button></div>
 </div></header>
@@ -41,12 +43,18 @@ main{padding-block:24px 48px}
 #cats b{grid-row:1/3;display:grid;place-items:center;width:62px;height:68px;background:var(--miele);color:#241a06;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);font:600 19px/1 Fredoka,system-ui,sans-serif}
 #cats strong{font:600 19px/1.2 Fredoka,system-ui,sans-serif;align-self:end}#cats span{color:var(--mut);font-size:15px;line-height:1.35;align-self:start}#cats a:hover{border-color:var(--ink)}
 .su{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;margin:14px 0}
+mark{background:#ffe083;color:#241a06;border-radius:3px}
+#capito{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}#capito:empty{display:none}#capito button,#prova button{min-height:44px;padding:0 14px;border:2px solid var(--line);border-radius:22px;background:var(--card);font-weight:600}#capito button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}#capito span{color:var(--mut)}
+#prova{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:22px;color:var(--mut)}#prova button{color:var(--ink)}
+.voto{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:12px}.voto a{display:grid;place-items:center;min-width:48px;min-height:44px;border-radius:12px;background:var(--line);text-decoration:none;font-weight:700}.voto p{flex-basis:100%;color:var(--mut);font-size:15px}
+.u{display:block;margin-top:10px;padding:10px 12px;border-radius:12px;background:#241a06;color:#fff3d2;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+#dw .avviso{margin:16px 0 22px;padding:16px;border-radius:18px;background:#241a06;color:#fff3d2;display:grid;gap:8px;max-width:75ch}#dw h3{font-size:24px;margin:26px 0 12px}#dw ul.l{list-style:none;margin:0;padding:0;display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}#dw ul.l>li{padding:16px;border:2px solid var(--line);border-radius:18px;background:var(--card)}#dw h4{margin:0 0 4px;font:600 20px/1.2 Fredoka,system-ui,sans-serif}
 #back{display:inline-flex;align-items:center;min-height:44px;font-weight:700}h2{font-size:clamp(29px,5vw,40px);margin-bottom:8px}#d{max-width:65ch}#n{color:var(--mut)}
 #ord{min-height:44px;padding:0 12px;border:2px solid var(--line);border-radius:12px;background:var(--card)}
 #l{list-style:none;margin:0;padding:0;display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
 #l>li{padding:16px;border:2px solid var(--line);border-radius:18px;background:var(--card)}
 .t{display:flex;gap:10px;align-items:start;justify-content:space-between}#l h3{font-size:21px;padding-top:8px}
-.st{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:none;font-size:24px;line-height:1;color:var(--mut)}.st[aria-pressed=true]{color:#e08c00}
+.st{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:none;font-size:24px;line-height:1;color:var(--mut)}.st[aria-pressed=true]{color:var(--giu)}
 .m{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;margin:2px 0 8px;font-size:14px;color:var(--mut)}
 .s{font-weight:700;color:var(--mut)}.s::before{content:"";display:inline-block;width:10px;height:10px;margin-right:6px;border-radius:50%;background:currentColor}.s.ok,.s.sito,.s.viva{color:var(--ok)}.s.giu{color:var(--giu)}.s.chiave{color:var(--blu)}.s.sito::before{background:none;border:2px solid}
 .a{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.a>*{display:inline-flex;align-items:center;min-height:44px;padding:0 15px;border-radius:22px;border:2px solid var(--line);background:none;text-decoration:none;font-weight:600}.a .p{background:var(--miele);border-color:var(--miele);color:#241a06}
@@ -58,25 +66,34 @@ pre{margin:0;padding:14px;border-radius:12px;background:#241a06;color:#fff3d2;ov
 footer{background:#241a06;color:#fff3d2;padding-block:32px 44px;font-size:15px}footer .in{display:grid;gap:12px 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}footer strong{display:block;font:600 18px/1.3 Fredoka,system-ui,sans-serif;color:var(--miele)}footer p{max-width:60ch}
 </style>
 <main class="in"><p id="w" role="status">@@carico@@</p><div id="num"></div>
+<div id="prova" hidden><span>@@prova_t@@</span>@@prova_b@@</div>
 <nav id="cats" aria-label="@@categorie@@"></nav>
 <section id="r" hidden><a id="back" href="#inizio">@@tutte@@</a><h2 id="h"></h2><p id="d"></p>
-<div class="su"><p id="n" aria-live="polite"></p><select id="ord" aria-label="@@ordina@@"><option value="c">@@o_c@@</option><option value="v">@@o_v@@</option><option value="a">@@o_a@@</option></select></div>
-<ul id="l"></ul><button id="m">@@altre@@</button></section></main>
+<div id="capito"></div>
+<div class="su"><p id="n" aria-live="polite"></p><select id="ord" aria-label="@@ordina@@"><option value="c">@@o_c@@</option><option value="v">@@o_v@@</option><option value="p">@@o_p@@</option><option value="a">@@o_a@@</option></select></div>
+<ul id="l"></ul><button id="m">@@altre@@</button></section>
+<section id="dw" hidden><h2>@@dw_h@@</h2><p>@@dw_p@@</p><div class="avviso"><p><strong>@@dw_a1t@@</strong> @@dw_a1@@</p><p><strong>@@dw_a2t@@</strong> @@dw_a2@@</p></div><p id="dwn" role="status"></p><div id="dwl"></div><p style="margin-top:22px;color:var(--mut)">@@dw_f@@</p></section></main>
 <footer><div class="in"><p><strong>@@f1t@@</strong><span id="v">@@f1v@@</span> @@f1@@</p><p><strong>@@f2t@@</strong>@@f2@@</p><p><strong>@@f3t@@</strong>@@f3@@</p></div></footer>
+<script>@@motore@@</script>
 <script>{
+const SINONIMI=@@sin@@;
 const C=@@cats@@,L=@@testi@@,EN=document.documentElement.lang=='en',D0=EN?8:3;
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),S=@@slug@@;
+const S=@@slug@@;
 const fmt=n=>n.toLocaleString(L.loc),safe=u=>/^https?:\/\//.test(u)?esc(u):'#';
+const CE=@@catsen@@,CI=@@catsit@@;
 let D=[],V={},E=null,cat=-1,lim=30,pref=new Set();try{pref=new Set(JSON.parse(localStorage.getItem('ronzapi-preferite')||'[]'))}catch{}
 const id=r=>r[1]+'|'+r[2],S0=u=>u&&V[u]?V[u][0]:'',EST=r=>r[0]==0&&[r[7],r[9],r[2]].some(u=>u&&V[u]&&V[u][0]=='giu'&&['timeout','connessione'].includes(V[u][1])),st=r=>{const x=sb(r);return (x=='giu'||x=='es')&&EST(r)?'estero':x},sb=r=>{const d=S0(r[2]);if(r[7]){const e=S0(r[7]);return e=='giu'?(d=='giu'?'giu':'es'):e}const k=S0(r[9]);return k=='ok'?'viva':k=='chiave'?k:d=='ok'?'sito':d},rec=r=>V[r[7]||(['viva','chiave'].includes(st(r))?r[9]:r[2])]||[];
 const F={'f-su':r=>['ok','viva','sito','chiave'].includes(st(r)),'f-nokey':r=>r[4]=='No','f-ok':r=>r[7]&&st(r)=='ok','f-pref':r=>pref.has(id(r))},on=new Set();
-const Y=Object.fromEntries('@@sinonimi@@'.split(',').map(x=>{const[a,b]=x.split(':');return[a,b.split('|').map(t=>new RegExp('\\b'+t))]}));
-const has=(r,x)=>r.s.includes(x)||!EN&&(Y[x]||[]).some(t=>t.test(r.s));
+let M=null,VT={},solo=-1,TOR=null;
+const MCP=53;
 const affid=r=>{const h=rec(r)[3]||'';return h.length>4?Math.round(100*[...h].filter(c=>c!='g').length/h.length):null};
-function riga(r){const s=st(r),v=rec(r),a=affid(r);return `<li data-i="${r.i}"><div class="t"><h3>${esc(r[1])}</h3><button class="st" data-a="pref" aria-pressed="${pref.has(id(r))}" aria-label="${esc(L.pref+' '+r[1])}">${pref.has(id(r))?'★':'☆'}</button></div>
-<div class="m">${s?`<span class="s ${s}">${L.st[s]}</span>`:''}<span>${L.auth[r[4]]||esc(r[4])}</span>${r[7]&&s=='ok'&&v[2]?`<span>${fmt(v[2])} ms</span>`:''}${a!=null?`<span>${L.aff} ${a}%</span>`:''}${r[5]?`<span>${L.browser}</span>`:''}${cat<0?`<span>${esc(C[r[0]][0])}</span>`:''}</div>
-<p>${esc(r[D0])}</p><div class="a">${r[7]?`<button class="p" data-a="cod" aria-expanded="false">${L.codice}</button><a href="${safe(r[7])}" target="_blank" rel="noopener">${L.prova}</a>`:''}<a href="${safe(r[2])}" target="_blank" rel="noopener">${L.doc}</a><a href="https://github.com/lucabolza/elencoAPI/issues/new?title=${encodeURIComponent(L.segn+': '+r[1])}" target="_blank" rel="noopener">${L.segnala}</a></div></li>`}
+let evid=null;const lum=t=>{const e=esc(t);return evid?e.replace(/[\p{L}\p{N}]+/gu,w=>evid.has(M.norma(w))?`<mark>${w}</mark>`:w):e};
+const media=k=>VT[k]?`<span>★ ${VT[k][0].toLocaleString(L.loc)} (${fmt(VT[k][1])} ${VT[k][1]==1?L.voto1:L.voti})</span>`:'';
+const vota=(nome,k)=>`<div class="voto" role="group" aria-label="${esc(L.vota+' '+nome)}">${[1,2,3,4,5].map(n=>`<a href="https://github.com/lucabolza/elencoAPI/issues/new?title=${encodeURIComponent(L.votot+' '+n+'/5: '+nome)}&body=${encodeURIComponent(L.votob+'\n\nscheda: '+k)}" target="_blank" rel="noopener" aria-label="${n} ${L.su5}">${n}★</a>`).join('')}<p>${L.votoi}</p></div>`;
+function riga(r){const s=st(r),v=rec(r),a=affid(r);return `<li data-i="${r.i}"><div class="t"><h3>${lum(r[1])}</h3><button class="st" data-a="pref" aria-pressed="${pref.has(id(r))}" aria-label="${esc(L.pref+' '+r[1])}">${pref.has(id(r))?'♥':'♡'}</button></div>
+<div class="m">${s?`<span class="s ${s}">${L.st[s]}</span>`:''}<span>${L.auth[r[4]]||esc(r[4])}</span>${r[7]&&s=='ok'&&v[2]?`<span>${fmt(v[2])} ms</span>`:''}${a!=null?`<span>${L.aff} ${a}%</span>`:''}${r[5]?`<span>${L.browser}</span>`:''}${media(r[2])}${cat<0?`<span>${esc(C[r[0]][0])}</span>`:''}</div>
+<p>${lum(r[D0])}</p>${r[0]==MCP?`<code class="u">${esc(r[9])}</code>`:''}<div class="a">${r[0]==MCP?`<button class="p" data-a="cmcp">${L.copiai}</button>`:''}${r[7]?`<button class="p" data-a="cod" aria-expanded="false">${L.codice}</button><a href="${safe(r[7])}" target="_blank" rel="noopener">${L.prova}</a>`:''}<a href="${safe(r[2])}" target="_blank" rel="noopener">${L.doc}</a><a href="https://github.com/lucabolza/elencoAPI/issues/new?title=${encodeURIComponent(L.segn+': '+r[1])}" target="_blank" rel="noopener">${L.segnala}</a><button data-a="vota" aria-expanded="false">${L.vota}</button></div></li>`}
 const ling={curl:u=>`curl '${u.replace(/'/g,"%27")}'`,JavaScript:u=>`const r = await fetch(${JSON.stringify(u)});\nconst data = await r.json();\nconsole.log(data);`,Python:u=>`import requests\n\nr = requests.get(${JSON.stringify(u)}, timeout=10)\nr.raise_for_status()\nprint(r.json())`,Java:u=>`var client = java.net.http.HttpClient.newHttpClient();\nvar req = java.net.http.HttpRequest.newBuilder(\n    java.net.URI.create(${JSON.stringify(u)})).build();\nvar res = client.send(req,\n    java.net.http.HttpResponse.BodyHandlers.ofString());\nSystem.out.println(res.body());`,PHP:u=>`<?php\n$json = file_get_contents('${u.replace(/'/g,"%27")}');\nprint_r(json_decode($json, true));`};
 let scelto='curl';try{scelto=localStorage.getItem('ronzapi-codice')||'curl'}catch{}
 const testo=(u,k,t)=>{let s=(ling[k]||ling.curl)(u);if(t!='json')s=s.replace('await r.json()','await r.text()').replace('r.json()','r.text').replace('print_r(json_decode($json, true))','echo $json');return s};
@@ -85,26 +102,49 @@ async function apri(li,r,b){const g=li.querySelector('.x');if(g){g.remove();b.se
  const e=(await E)[r[7]]||{},d=document.createElement('div');if(li.querySelector('.x'))return;d.className='x'+(e.t?' due':'');
  const dis=()=>{d.innerHTML=`<div><div class="g">${Object.keys(ling).map(k=>`<button data-l="${k}" aria-pressed="${k==scelto}">${k}</button>`).join('')}</div><pre style="margin-top:8px">${esc(testo(r[7],scelto,e.f||'json'))}</pre><div class="a"><button data-c="1">${L.copia}</button></div></div>${e.t?`<div><h4 style="min-height:44px;display:flex;align-items:center">${L.risposta}</h4><pre style="margin-top:8px">${esc(e.t)}</pre></div>`:''}`};
  dis();d.addEventListener('click',async v=>{const k=v.target.dataset;if(k.l){scelto=k.l;try{localStorage.setItem('ronzapi-codice',scelto)}catch{}dis()}if(k.c){try{await navigator.clipboard.writeText(testo(r[7],scelto,e.f||'json'));v.target.textContent=L.copiato}catch{v.target.textContent=L.nocopia}}});li.append(d)}
-function draw(){const q=norm($('q').value.trim()),base=D.filter(r=>[...on].every(k=>F[k](r))),home=!q&&cat<0&&!on.has('f-pref');
- $('cats').hidden=$('num').hidden=!home;$('r').hidden=home;
+const INT={nokey:'f-nokey',su:'f-su',ok:'f-ok'};let no=new Set(),ult='';
+function draw(){const g=$('q').value.trim();if(g!=ult){no=new Set();solo=-1;ult=g}const e=g?M.cerca(g):null,q=e&&!e.vuota?g:'',att=new Set(on);
+ const int=e?e.intenti.filter(k=>!no.has(k)):[];int.forEach(k=>INT[k]&&att.add(INT[k]));
+ const base=D.filter(r=>[...att].every(k=>F[k](r))&&(!int.includes('cors')||r[5])),home=!g&&cat<0&&!on.has('f-pref')&&!tor;
+ evid=q?new Set(e.mostra):null;
+ $('cats').hidden=$('num').hidden=$('prova').hidden=!home;$('r').hidden=home||tor;$('dw').hidden=!tor;
+ for(const[k,x]of[['t-api',!tor&&cat!=MCP],['t-mcp',cat==MCP&&!tor],['t-dw',tor]])x?$(k).setAttribute('aria-current','page'):$(k).removeAttribute('aria-current');
+ document.querySelector('.f').hidden=tor;if(tor)return disegnaTor();
  if(home){const k=C.map(()=>0);base.forEach(r=>k[r[0]]++);$('cats').innerHTML=C.map((c,i)=>k[i]?`<a href="#${S[i]}"><b>${k[i]}</b><strong>${esc(c[0])}</strong><span>${esc(c[1])}</span></a>`:'').join('');return}
- const w=q.split(/\s+/).filter(Boolean);let A=base.filter(r=>(cat<0||r[0]==cat)&&w.every(x=>has(r,x)));
- const o=$('ord').value,pr=r=>({ok:0,viva:1,chiave:1,sito:2,protetta:3,estero:3,es:4,giu:9}[st(r)]??4)-(r[6]?1.5:0);
+ let A=base.filter(r=>(cat<0||r[0]==cat)&&(!q||e.esiti.has(r.i)));const k={};A.forEach(r=>k[r[0]]=(k[r[0]]||0)+1);const cs=cat<0&&q?Object.entries(k).sort((a,b)=>b[1]-a[1]).slice(0,5):[];
+ if(solo>=0&&k[solo])A=A.filter(r=>r[0]==solo);
+ const o=int.includes('veloci')&&$('ord').value=='c'?'v':$('ord').value,pr=r=>({ok:0,viva:1,chiave:1,sito:2,protetta:3,estero:3,es:4,giu:9}[st(r)]??4)-(r[6]?1.5:0);
+ const p=r=>(e.esiti.get(r.i)+(r[6]?1:0)+({ok:2,viva:1,chiave:.7}[st(r)]||0))*(st(r)=='giu'?.5:1)-(e.parziali.has(r.i)?1e4:0);
  if(o=='a')A.sort((a,b)=>a[1].localeCompare(b[1]));else if(o=='v')A.sort((a,b)=>((a[7]&&st(a)=='ok'&&rec(a)[2])||1e9)-((b[7]&&st(b)=='ok'&&rec(b)[2])||1e9));
- else A.sort((a,b)=>(q?norm(b[1]).includes(q)-norm(a[1]).includes(q):0)||pr(a)-pr(b)||a[1].localeCompare(b[1]));
+ else if(o=='p')A.sort((a,b)=>{const x=VT[a[2]]||[0,0],y=VT[b[2]]||[0,0];return y[0]*y[1]/(y[1]+2)-x[0]*x[1]/(x[1]+2)||pr(a)-pr(b)});
+ else A.sort((a,b)=>(q?p(b)-p(a):0)||pr(a)-pr(b)||a[1].localeCompare(b[1]));
+ $('capito').innerHTML=(e?e.correzioni.map(x=>`<span>${L.corr} «${esc(x[1])}» ${L.invece} «${esc(x[0])}».</span>`).join('')+e.intenti.map(x=>`<button data-int="${x}" aria-pressed="${!no.has(x)}">${L.int[x]}</button>`).join(''):'')+(cs.length>1?cs.map(x=>`<button data-solo="${x[0]}" aria-pressed="${solo==x[0]}">${esc(C[x[0]][0])} ${x[1]}</button>`).join(''):'');
  $('h').textContent=cat<0?(on.has('f-pref')&&!q?L.preferite:L.ris):C[cat][0];$('d').textContent=cat<0?'':C[cat][1]+' '+L.idee+' '+C[cat][2].charAt(0).toLowerCase()+C[cat][2].slice(1)+'.';
- $('n').textContent=A.length?fmt(A.length)+' API':(on.has('f-pref')&&!pref.size?L.nopref:L.nulla);
+ const pz=q?A.filter(r=>e.parziali.has(r.i)).length:0;
+ $('n').textContent=A.length?(A.length>pz?fmt(A.length-pz)+' API'+(pz?' '+L.piu.replace('#',fmt(pz)):''):L.vicine.replace('#',fmt(pz))):(on.has('f-pref')&&!pref.size?L.nopref:L.nulla);
  $('l').innerHTML=A.slice(0,lim).map(riga).join('');$('m').hidden=A.length<=lim}
-function route(){cat=S.indexOf(location.hash.slice(1));lim=30;$('lingua').href=$('lingua').href.split('#')[0]+(cat>=0?'#'+S[cat]:'');if(D.length){draw();if(cat>=0)$('r').scrollIntoView()}}
-addEventListener('hashchange',()=>{$('q').value='';route()});
-$('back').addEventListener('click',e=>{e.preventDefault();$('q').value='';on.delete('f-pref');$('f-pref').setAttribute('aria-pressed',false);if(cat>=0)location.hash='inizio';else draw();scrollTo(0,0)});
-$('q').addEventListener('input',()=>{lim=30;if(D.length)draw()});$('ord').addEventListener('change',draw);$('m').addEventListener('click',()=>{lim+=30;draw()});
-$('caso').addEventListener('click',()=>{const A=D.filter(r=>F['f-ok'](r)&&(cat<0||r[0]==cat));if(!A.length)return;const r=A[Math.floor(Math.random()*A.length)];cat=-1;$('q').value=r[1];lim=30;draw();$('r').scrollIntoView()});
+let tor=false;
+async function disegnaTor(){if(!TOR){$('dwn').textContent=L.carico;try{const[a,b]=await Promise.all([fetch('tor.json').then(r=>{if(!r.ok)throw 0;return r.json()}),fetch('stato_tor.json').then(r=>r.ok?r.json():{}).catch(()=>({}))]);TOR=[a,b]}catch{$('dwn').textContent=L.errore;return}}
+ const[a,b]=TOR,u=b.url||{};$('dwn').textContent=b.data?L.torc+' '+new Date(b.data).toLocaleString(L.loc,{dateStyle:'long',timeStyle:'short'})+'.':'';
+ const w=$('q').value?M.cerca($('q').value).mostra:[];
+ $('dwl').innerHTML=Object.keys(L.gruppi).map(g=>{const x=a.filter(r=>r[1]==g&&(!w.length||w.some(y=>M.norma(r[0]+' '+r[4]+' '+r[5]).includes(y))));return x.length?`<h3>${L.gruppi[g]}</h3><ul class="l">${x.map(r=>{const s=u[r[2]]||[];return `<li data-k="${esc(r[3])}" data-n="${esc(r[0])}" data-o="${esc(r[6]||r[2])}"><h4>${esc(r[0])}</h4><div class="m">${s[0]?`<span class="s ${s[0]}">${L.tors[s[0]]||''}</span>`:''}${media(r[3])}</div><p>${esc(r[EN?5:4])}</p><code class="u">${esc(r[6]||r[2])}</code><div class="a"><button class="p" data-t="c">${L.copiai}</button><a href="${safe(r[3])}" target="_blank" rel="noopener">${L.ufficiale}</a><button data-t="v" aria-expanded="false">${L.vota}</button></div></li>`}).join('')}</ul>`:''}).join('')||`<p>${L.nulla}</p>`}
+$('dwl').addEventListener('click',async e=>{const b=e.target.closest('[data-t]');if(!b)return;const li=b.closest('li');if(b.dataset.t=='c')return copia(li.dataset.o,b);mostraVoto(li,b,li.dataset.n,li.dataset.k)});
+const copia=async(t,b)=>{try{await navigator.clipboard.writeText(t);b.textContent=L.copiato}catch{b.textContent=L.nocopia}};
+const mostraVoto=(li,b,n,k)=>{const v=li.querySelector('.voto');if(v)v.remove();else li.insertAdjacentHTML('beforeend',vota(n,k));b.setAttribute('aria-expanded',!v)};
+$('capito').addEventListener('click',e=>{const d=e.target.dataset;if(d.int){no.has(d.int)?no.delete(d.int):no.add(d.int);draw()}if(d.solo){solo=solo==d.solo?-1:+d.solo;lim=30;draw()}});
+$('prova').addEventListener('click',e=>{if(e.target.tagName=='BUTTON'){$('q').value=e.target.textContent;lim=30;scrivi();draw()}});
+const scrivi=()=>{const u=new URL(location.href),q=$('q').value.trim();q?u.searchParams.set('q',q):u.searchParams.delete('q');try{history.replaceState(null,'',u)}catch{}};
+addEventListener('keydown',e=>{if(e.key=='/'&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();$('q').focus()}});
+function route(){const h=location.hash.slice(1);tor=h=='dark-web';cat=S.indexOf(h);lim=30;$('lingua').href=$('lingua').href.split('#')[0]+(cat>=0||tor?'#'+h:'');if(D.length){draw();if(cat>=0)$('r').scrollIntoView();if(tor)$('dw').scrollIntoView()}}
+addEventListener('hashchange',()=>{$('q').value='';scrivi();route()});
+$('back').addEventListener('click',e=>{e.preventDefault();$('q').value='';scrivi();on.delete('f-pref');$('f-pref').setAttribute('aria-pressed',false);if(cat>=0)location.hash='inizio';else draw();scrollTo(0,0)});
+let att=0;$('q').addEventListener('input',()=>{clearTimeout(att);att=setTimeout(()=>{lim=30;scrivi();if(D.length)draw()},80)});$('ord').addEventListener('change',draw);$('m').addEventListener('click',()=>{lim+=30;draw()});
+$('caso').addEventListener('click',()=>{const A=D.filter(r=>F['f-ok'](r)&&(cat<0||r[0]==cat));if(!A.length)return;const r=A[Math.floor(Math.random()*A.length)];cat=-1;tor=false;$('q').value=r[1];lim=30;draw();$('r').scrollIntoView()});
 for(const k in F)$(k).addEventListener('click',()=>{on.has(k)?on.delete(k):on.add(k);$(k).setAttribute('aria-pressed',on.has(k));lim=30;if(D.length)draw()});
-$('l').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const li=b.closest('li'),r=D[li.dataset.i];if(b.dataset.a=='cod')return apri(li,r,b);
- const k=id(r);pref.has(k)?pref.delete(k):pref.add(k);b.setAttribute('aria-pressed',pref.has(k));b.textContent=pref.has(k)?'★':'☆';try{localStorage.setItem('ronzapi-preferite',JSON.stringify([...pref]))}catch{}});
-Promise.all([fetch('api.json').then(r=>{if(!r.ok)throw 0;return r.json()}),fetch('stato.json').then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([j,v])=>{
- D=j;V=v.url||{};D.forEach((r,i)=>{r.i=i;r.s=norm([r[1],r[3],r[8],C[r[0]][0],C[r[0]][1]].join(' '))});
+$('l').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const li=b.closest('li'),r=D[li.dataset.i];if(b.dataset.a=='cod')return apri(li,r,b);if(b.dataset.a=='cmcp')return copia(r[9],b);if(b.dataset.a=='vota')return mostraVoto(li,b,r[1],r[2]);
+ const k=id(r);pref.has(k)?pref.delete(k):pref.add(k);b.setAttribute('aria-pressed',pref.has(k));b.textContent=pref.has(k)?'♥':'♡';try{localStorage.setItem('ronzapi-preferite',JSON.stringify([...pref]))}catch{}});
+Promise.all([fetch('api.json').then(r=>{if(!r.ok)throw 0;return r.json()}),fetch('stato.json').then(r=>r.ok?r.json():{}).catch(()=>({})),fetch('voti.json').then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([j,v,vt])=>{VT=vt;
+ D=j;V=v.url||{};D.forEach((r,i)=>{r.i=i});M=creaMotore(D,CI.map((c,i)=>({it:c[0],dit:c[1],en:CE[i][0],den:CE[i][1]})),SINONIMI);$('q').value=new URLSearchParams(location.search).get('q')||'';
  const k={ok:0,viva:0,sito:0,chiave:0,protetta:0,estero:0,es:0,giu:0};D.forEach(r=>{if(st(r))k[st(r)]++});
  if(v.url){$('v').textContent=L.ultimo+' '+new Date(v.data).toLocaleString(L.loc,{dateStyle:'long',timeStyle:'short'})+'.';
  $('num').innerHTML=[[D.length,L.n1],[k.ok,L.n2],[k.viva+k.chiave,L.n3],[k.giu,L.n4]].map(x=>`<span><b>${fmt(x[0])}</b>${x[1]}</span>`).join('')}

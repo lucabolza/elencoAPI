@@ -13,6 +13,9 @@ Le API gratuite che ronzano ancora: un catalogo in italiano e inglese, controlla
 - `modello.html` e `costruisci.py`: creano `index.html` ed `en.html`. Non modificare a mano le due pagine.
 - `esempi.py`: salva una versione abbreviata delle risposte di esempio.
 - `verifica.py`: controlla ogni indirizzo e scrive `stato.json`, con velocità e storico.
+- `motore.js` e `sinonimi.txt`: la ricerca. Per insegnarle una parola nuova basta una riga `parole cercate > parole equivalenti` in `sinonimi.txt`.
+- `tor.json` e `tor.py`: la scheda «Dark web», solo servizi legali con gestore noto, controllati passando dalla rete Tor (`stato_tor.json`).
+- `voti.py`: legge i voti lasciati nelle issue, scrive `voti.json` e chiude le issue. Un voto per utente e per scheda.
 - `.github/workflows/verifica.yml`: esegue tutto ogni notte e pubblica il sito.
 
 ## Cosa significano gli stati
@@ -34,4 +37,6 @@ python3 -m http.server 8000
 
 ## Fonti
 
-[public-apis](https://github.com/public-apis/public-apis) e [public-api-lists](https://github.com/public-api-lists/public-api-lists), con licenza MIT (vedi `licenze/`), [marcelscruz/public-apis](https://github.com/marcelscruz/public-apis), anch'esso MIT, più fonti scelte a mano. Prima di usare un'API in un progetto commerciale, controllane le condizioni.
+[public-apis](https://github.com/public-apis/public-apis) e [public-api-lists](https://github.com/public-api-lists/public-api-lists), con licenza MIT (vedi `licenze/`), [marcelscruz/public-apis](https://github.com/marcelscruz/public-apis), anch'esso MIT, [FreeAPIList](https://github.com/freeapilist/freeapilist), MIT, [DataPortals](https://dataportals.org/), più fonti scelte a mano. Prima di usare un'API in un progetto commerciale, controllane le condizioni.
+
+Gli indirizzi in `tor.json` vengono in gran parte da [Real-World Onion Sites](https://github.com/alecmuffett/real-world-onion-sites) di Alec Muffett, licenza CC BY-SA 4.0: `tor.json` si può riusare con la stessa licenza.

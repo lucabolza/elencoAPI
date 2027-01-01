@@ -1,0 +1,202 @@
+# parole cercate > parole equivalenti nelle schede (italiano e inglese)
+meteo,pioggia,piove,piovera,temporale,previsioni,tempo,neve,weather,forecast > meteo weather forecast previsioni
+clima,climate > clima climate
+calcio,pallone,seriea,champions,football,soccer > calcio football soccer
+partite,risultati,punteggi,scores > partite risultati livescore scores fixtures
+basket,pallacanestro,nba > basket basketball nba
+formula1,f1 > formula f1 motorsport
+moto,motogp > motogp motorcycle moto
+tennis > tennis
+palestra,allenamento,esercizi,fitness,workout > fitness workout exercise allenamenti
+treni,treno,ferrovia,train > treni treno ferrovie ferroviarie train rail railway
+bus,autobus,pullman,tram,metro,metropolitana,mezzi,transit > autobus bus metro metropolitana tram transit mezzi gtfs
+aerei,aereo,voli,volo,flight > voli volo aerei flight aircraft aviation airport
+aeroporto,aeroporti,airport > aeroporti airport
+navi,nave,traghetti,barca,ship > navi traghetti ship vessel marine ferry
+viaggi,viaggio,vacanze,travel > viaggi travel trip
+hotel,albergo,alberghi > hotel alberghi booking
+auto,macchina,macchine,veicolo,car > auto veicoli car vehicle
+targa,targhe,plate > targa targhe plate telaio vin
+benzina,carburante,carburanti,diesel,gasolio,fuel > carburanti carburante benzina fuel gas
+colonnine,ricarica > colonnine ricarica charger charging
+parcheggio,parcheggi,parking > parcheggi parking
+ricetta,ricette,cucinare,cucina,recipe > ricette ricetta recipe recipes meal
+cibo,alimenti,food > cibo alimenti food
+calorie,nutrizione,dieta,nutrition > nutrizione nutrizionali nutrition calorie
+vino,vini,wine > vino vini wine
+birra,birre,beer > birra birre beer brewery
+cocktail,drink > cocktail drink
+caffe,coffee > caffe coffee
+cane,cani,dog > cani cane dog
+gatto,gatti,cat > gatti gatto cat
+uccelli,bird > uccelli bird
+pesci,fish > pesci fish
+animali,animale,animal > animali animal
+piante,fiori,plant > piante plant flora
+traduttore,traduzione,tradurre,traduci,translate > traduzione traduce translation translate
+dizionario,significato,definizione,parole,dictionary > dizionario significato definizioni dictionary definition word
+correttore,grammatica,grammar > grammatica correzione grammar spelling
+voce,parlato,trascrizione,trascrivere,sottotitoli,speech > voce parlato trascrizione speech voice transcription
+fattura,fatture,fatturazione,invoice > fattura fatture invoice invoicing
+iva,partitaiva,vat > iva vat
+codicefiscale > fiscale fiscali codicefiscale
+tasse,tax > tax tasse aliquote
+iban > iban bank
+banca,banche,conto,bank > banca banche bank banking
+soldi,pagamenti,pagamento,pagare,payment > pagamenti payment
+borsa,azioni,titoli,stock,investimenti,investire > azioni borsa stock stocks equities
+bitcoin,btc,cripto,crypto,criptovaluta,criptovalute > bitcoin crypto cryptocurrency criptovalute cripto
+ethereum,eth > ethereum
+nft > nft
+euro,dollaro,cambio,valuta,valute,currency,exchange > cambi cambio valute valuta currency exchange
+oro,argento,gold > oro metalli gold metals
+inflazione,pil,economia,economy > economia economici economic inflazione inflation
+lavoro,lavorare,annunci,stage,job > lavoro annunci job jobs career
+remoto,smartworking,remote > remoto remote
+musica,canzone,canzoni,brano,brani,music > musica canzoni brani music song track
+testicanzoni,lyrics > lyrics testi
+concerti,concerto,concert > concerti concert
+radio > radio
+podcast > podcast
+film,cinema,movie > film movie movies
+serie,serietv,tv > serie tv series show
+attori,attore,actor > attori cast actor
+libro,libri,romanzi,book > libri libro book books
+poesia,poesie,poetry > poesie poesia poetry poem
+bibbia,bible > bibbia bible
+corano,quran > corano quran
+fumetti,fumetto,comics > fumetti comics
+anime,manga > anime manga
+giochi,gioco,videogiochi,videogioco,game > giochi gioco videogiochi game games gaming
+pokemon > pokemon pokedex
+scacchi,chess > scacchi chess
+carte,card > carte cards
+quiz,domande,trivia > quiz trivia
+barzelletta,barzellette,battute,joke > battute barzellette joke jokes
+meme > meme
+oroscopo,astrologia,zodiaco,horoscope > oroscopo zodiacale astrologia horoscope astrology zodiac
+tarocchi,tarot > tarocchi tarot
+frasi,citazioni,aforismi,quote > citazioni frasi quote quotes
+foto,fotografia,immagini,immagine,picture > foto immagini image images photo photos
+sfondo,scontornare > sfondo background
+qr,qrcode > qr
+codiceabarre,barcode,ean > barre barcode ean upc
+colori,colore,color > colori colore color
+icone,icona,icon > icone icona icon icons
+font,caratteri > font fonts caratteri
+logo,loghi > logo loghi
+avatar > avatar
+arte,quadri,dipinti,art > arte opere quadri art artwork
+museo,musei,museum > museo musei museum
+mappa,mappe,cartina,map > mappe mappa map maps
+indirizzo,indirizzi,via,strada,geocoding,address > indirizzi indirizzo address geocoding coordinate
+coordinate,latitudine,longitudine,gps > coordinate geocoding latitude gps
+cap,postale,zip > cap postali postcode zip postal
+comuni,comune,province,regioni > comuni comune province regioni municipalities
+paesi,nazioni,stati,bandiere,country > paesi paese country countries bandiere
+percorso,percorsi,navigatore,distanza,route > percorsi percorso routing route distanze directions
+ip,geolocalizzazione > ip geolocation
+fusoorario,ora,orologio,timezone > fuso fusi ora timezone time
+terremoto,terremoti,sisma,sismi,earthquake > terremoti terremoto sismici earthquake seismic
+vulcani,vulcano > vulcani volcano
+alluvione,alluvioni,allerta,allerte,emergenza > allerte alluvioni alert alerts flood disaster emergenze
+incendi,incendio,fire > incendi fire wildfire
+aria,smog,inquinamento,pollution > aria inquinamento air pollution
+energia,elettricita,luce,energy > energia elettrica energy electricity
+emissioni,co2,carbonio,carbon > emissioni carbon co2
+mare,onde,maree,ocean > mare marine onde maree tide ocean
+montagna,sentieri,trekking > sentieri montagna trail hiking
+spazio,stelle,pianeti,astronomia,astronauti,space > spazio pianeti astronomia space astronomy nasa planet
+satellite,satelliti > satelliti satellite satellites
+luna,sole,alba,tramonto > luna sole alba tramonto moon sunrise sunset
+scienza,ricerca,articoliscientifici,science > scientifici scientifiche ricerca science research papers
+chimica,molecole,chemistry > chimica molecole chemical chemistry compounds
+dna,genetica,geni,biologia > geni genetica gene genes genome biology proteine
+matematica,calcoli,calcolatrice,math > matematica calcoli math calculator
+farmaci,farmaco,medicine,medicinali,drug > farmaci farmaco medicinali drug drugs medicine
+salute,medico,malattie,ospedale,ospedali,health > salute sanitari malattie health medical disease hospital
+covid,coronavirus,vaccini > covid coronavirus vaccini vaccine
+scuola,scuole,universita,school > scuole scuola universita university school schools
+notizie,giornali,giornale,news > notizie giornali news headlines
+legge,leggi,normativa,law > leggi norme law legislation
+parlamento,camera,senato,deputati,politica > parlamento camera senato parliament congress
+sentenze,tribunale,court > sentenze court
+gare,appalti,bandi,tender > appalti bandi gare tender procurement
+comune,governo,pubblicaamministrazione,opendata,government > pubblici pubblica governo government opendata
+statistiche,statistica,istat,censimento,statistics > statistiche statistica istat statistics census
+brevetti,marchi,patent > brevetti marchi patent patents trademark
+azienda,aziende,impresa,imprese,ditta,company > imprese aziende azienda impresa company companies registry
+feste,festivita,festivi,ferie,holiday > festivita festivi feste holiday holidays
+calendario,calendar > calendario calendar
+eventi,biglietti,event > eventi biglietti event events ticket tickets
+pacco,pacchi,spedizione,spedizioni,corriere,tracking > pacchi spedizioni spedizione shipping tracking parcel
+negozio,ecommerce,prodotti,shop > negozi negozio prodotti shop shopping ecommerce products
+prezzi,prezzo,offerte,sconti,price > prezzi offerte price prices deals
+immobili,casa,case,affitti,affitto > immobili immobiliari affitti estate housing
+email,mail,posta > email mail
+sms,messaggi,message > sms messaggi messaging
+telefono,cellulare,numero,phone > telefono numeri phone
+whatsapp > whatsapp
+telegram > telegram
+discord > discord
+social,instagram,facebook,tiktok,twitter > social instagram facebook tiktok twitter
+youtube,video > video youtube
+chatbot,bot > bot chatbot
+ia,intelligenzaartificiale,chatgpt,gpt,llm,ai > artificiale ai llm gpt ia modelli
+mcp > mcp
+password > password passwords
+virus,malware,antivirus > malware virus antivirus
+phishing,truffa,truffe,frode,scam > phishing truffe frodi fraud scam
+vulnerabilita,hacker,cve > vulnerabilita cve vulnerabilities security
+privacy,tor,darkweb > tor privacy onion
+dominio,domini,whois,domain > domini dominio whois domain
+dns > dns
+sito,website,screenshot > siti website screenshot
+pdf > pdf
+excel,csv,foglio,fogli,spreadsheet > fogli foglio csv spreadsheet sheets excel
+convertire,convertitore,conversione,convert > converte conversione convert converter
+ocr > ocr testo
+database > database
+archiviare,cloud,storage,caricare > caricano carica storage upload cloud
+accorciare,accorcia,abbreviare,shorturl,shortener > accorcia accorciano shorten shortener brevi
+link,url > link url
+finti,finto,prova,test,mock,fake > finti finte prove test fake mock dummy placeholder
+nomi,nome,name > nomi nome name names
+neonati,bambini,kids > bambini kids children
+lotto,lotteria,superenalotto,lottery > lotteria lottery lotto
+github,git > github git
+java > java javadocs
+python,pypi > python pypi
+javascript,npm,node > npm javascript node
+# paesi
+italia,italiano,italiana,italiani,italiane,italy > italia italiani italiane italiano italiana italy italian
+francia,francese,francesi,parigi,france > francia francesi francese france french paris
+germania,tedesco,tedeschi,tedesche,berlino,germany > germania tedesco tedesche tedeschi germany german berlin
+spagna,spagnolo,spagnoli,spagnole,madrid,barcellona,spain > spagna spagnoli spagnole spain spanish madrid barcelona
+inghilterra,inglese,inglesi,britannico,britannici,londra,regnounito,uk > regno britannici britannico britanniche inglesi uk british london kingdom
+america,americano,americani,americane,usa,statiuniti > americani americane americano usa united states us
+svizzera,svizzero,svizzeri > svizzera svizzeri swiss switzerland
+austria,austriaco,austriaci,vienna > austria austriaci austrian vienna
+portogallo,portoghese,lisbona > portogallo portoghesi portugal portuguese lisbon
+olanda,olandese,olandesi,paesibassi > olandesi olandese netherlands dutch
+belgio,belga > belgio belga belgium belgian
+svezia,svedese > svezia svedese sweden swedish
+norvegia,norvegese > norvegia norvegese norway norwegian
+danimarca,danese > danimarca danese denmark danish
+finlandia,finlandese > finlandia finlandese finland finnish
+polonia,polacco,polacchi > polonia polacche polacchi poland polish
+grecia,greco > grecia greco greece greek
+turchia,turco > turchia turche turkey turkish
+ucraina,ucraino > ucraina ukraine ukrainian
+russia,russo > russia russo russian
+giappone,giapponese,giapponesi,tokyo > giappone giapponesi japan japanese
+cina,cinese,cinesi > cina cinesi cinese china chinese
+corea,coreano > corea coreani korea korean
+india,indiano,indiani > india indiani indiana indian
+brasile,brasiliano,brasiliani > brasile brasiliani brasiliana brazil brazilian
+argentina,argentino > argentina argentine
+messico,messicano > messico messicani mexico mexican
+canada,canadese,canadesi > canada canadesi canadese canadian
+australia,australiano > australia australiani australian
+europa,europeo,europei,europea,ue > europa europei europea europee europe european eu
+africa,africano > africa african

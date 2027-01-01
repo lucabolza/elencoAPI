@@ -18,6 +18,7 @@ QUI = Path(__file__).parent
 AGENTE = "Mozilla/5.0 (compatible; Ronzapi/1.0; +https://github.com/lucabolza/elencoAPI)"
 PROTETTA = {401, 402, 403, 405, 406, 407, 409, 412, 418, 421, 425, 429, 451, 503, 999}
 CHIAVE = {400, 401, 402, 403, 422, 429}
+MCP = 53  # categoria dei server per assistenti IA
 _host, _blocco = {}, threading.Lock()
 
 
@@ -48,19 +49,39 @@ def prova(url, tipo):
             return "giu", "timeout" if "timed out" in str(motivo) else "connessione", 0
 
 
+def prova_mcp(url):
+    dati = json.dumps({"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {"protocolVersion": "2025-06-18", "capabilities": {}, "clientInfo": {"name": "ronzapi-check", "version": "1.0"}}}).encode()
+    q = urllib.request.Request(url, data=dati, headers={"User-Agent": AGENTE, "Content-Type": "application/json", "Accept": "application/json, text/event-stream"})
+    inizio = time.time()
+    try:
+        with urllib.request.urlopen(q, timeout=20) as r:
+            testo = b""
+            while len(testo) < 20000 and time.time() < inizio + 20 and b"serverInfo" not in testo:
+                x = r.read1(4096)
+                if not x:
+                    break
+                testo += x
+            return ("ok" if b"serverInfo" in testo else "giu"), r.status, round((time.time() - inizio) * 1000)
+    except urllib.error.HTTPError as e:
+        return ("chiave" if e.code in (401, 403) else "protetta" if e.code == 429 else "giu"), e.code, 0
+    except Exception:
+        return "giu", "connessione", 0
+
+
 def controlla(voce):
     url, tipo = voce
-    esito = prova(url, tipo)
+    prova_url = (lambda u, t: prova_mcp(u)) if tipo == "mcp" else prova
+    esito = prova_url(url, tipo)
     if esito[0] == "giu":  # un secondo tentativo evita i falsi allarmi
         time.sleep(3)
-        esito = prova(url, tipo)
+        esito = prova_url(url, tipo)
     return url, esito
 
 
 def main():
     righe = json.loads((QUI / "api.json").read_text(encoding="utf-8"))
     voci = {r[2]: "pagina" for r in righe}
-    voci.update({r[9]: "chiave" for r in righe if r[9]})
+    voci.update({r[9]: "mcp" if r[0] == MCP else "chiave" for r in righe if r[9]})
     voci.update({r[7]: "esempio" for r in righe if r[7]})
     file = QUI / "stato.json"
     prima = json.loads(file.read_text(encoding="utf-8"))["url"] if file.exists() else {}
