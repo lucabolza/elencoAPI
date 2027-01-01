@@ -109,6 +109,8 @@ test("taxonomy preserves all category IDs and tags match browser implementation"
  assert.ok(res.total>0);assert.ok(res.items.every(r=>r.topics.includes("rail")));
  assert.throws(()=>search(index,{topic:"not-existing"}));
  assert.ok(search(index,{group:"travel",limit:10}).items.every(r=>[27,47,48,50].includes(r.category_id)));
+ assert.equal(search(index,{topic:"mcp",limit:50}).total,index.items.filter(r=>r.kind==="mcp").length);
+ const licensed=search(index,{data_license:"documented",limit:50});assert.ok(licensed.total>0);assert.ok(licensed.items.every(r=>r.data_license!=="unverified"));
 });
 test("project planner recognises separate components, with strict free filters",async()=>{
  const req=await call(new Request("https://ronzapi.example/api/v1/project?q=voli%20hotel%20treni%20meteo&free_only=true"));

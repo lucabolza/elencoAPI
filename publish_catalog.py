@@ -145,7 +145,7 @@ def topic_normalize(value):
 
 def topic_tags(taxonomy, category, name, it, en):
     text = " " + topic_normalize(name + " " + it + " " + en) + " "
-    return [t["id"] for t in taxonomy["topics"] if category in t["categories"] and any(" " + topic_normalize(term) + " " in text for term in t["terms"])]
+    return [t["id"] for t in taxonomy["topics"] if category in t["categories"] and (t.get("all_category") or any(" " + topic_normalize(term) + " " in text for term in t["terms"]))]
 
 
 def records(data, status, categories, discovery=None, pricing=None, licenses=None):

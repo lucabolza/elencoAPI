@@ -795,7 +795,8 @@
       "terms": [
         "mcp",
         "model context protocol"
-      ]
+      ],
+      "all_category": true
     },
     {
       "id": "auth",

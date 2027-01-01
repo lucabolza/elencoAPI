@@ -19,6 +19,7 @@ with sync_playwright() as p:
     assert page.locator('#mobile-filters').is_visible()
     page.locator('#mobile-filters').click()
     assert page.locator('#f-price').is_visible()
+    assert page.locator('#f-license').is_visible()
     page.locator('#f-nokey').click()
     assert '(1)' in page.locator('#mobile-filters').inner_text()
     page.locator('#f-nokey').click()

@@ -34,7 +34,7 @@ nav.schede{display:flex;gap:2px 4px;flex-wrap:wrap;margin-inline:-4px;margin-top
 <h1>@@h1@@</h1><p>@@sotto@@</p>
 <nav class="schede" aria-label="@@sezioni@@"><a href="#tutte" id="t-api" aria-current="page">@@s_api@@</a><a href="#cat-server-per-assistenti-ia" id="t-mcp">@@s_mcp@@</a><a href="#archivio" id="t-ar">@@s_ar@@</a><a href="#dark-web" id="t-dw">@@s_dw@@</a></nav>
 <input id="q" type="search" placeholder="@@segnaposto@@" aria-label="@@cercalabel@@" autocomplete="off">
-<button id="mobile-filters" type="button" aria-expanded="false" aria-controls="filters-panel"></button><div id="filters-panel" class="f" role="group" aria-label="@@filtri@@"><button id="f-su" aria-pressed="false">@@f_su@@</button><button id="f-nokey" aria-pressed="false">@@f_nokey@@</button><button id="f-ok" aria-pressed="false">@@f_ok@@</button><button id="f-rare" aria-pressed="false">@@f_rare@@</button><button id="f-pref" aria-pressed="false">@@f_pref@@</button><select id="f-price" aria-label="@@prezzo_all@@"><option value="all">@@prezzo_all@@</option><option value="reviewed">@@gratuito@@</option><option value="free_access">@@prezzo_access@@</option><option value="free_tier">@@prezzo_tier@@</option><option value="noncommercial">@@prezzo_nc@@</option><option value="development_only">@@prezzo_dev@@</option></select><button id="caso">@@caso@@</button></div>
+<button id="mobile-filters" type="button" aria-expanded="false" aria-controls="filters-panel"></button><div id="filters-panel" class="f" role="group" aria-label="@@filtri@@"><button id="f-su" aria-pressed="false">@@f_su@@</button><button id="f-nokey" aria-pressed="false">@@f_nokey@@</button><button id="f-ok" aria-pressed="false">@@f_ok@@</button><button id="f-rare" aria-pressed="false">@@f_rare@@</button><button id="f-pref" aria-pressed="false">@@f_pref@@</button><select id="f-price" aria-label="@@prezzo_all@@"><option value="all">@@prezzo_all@@</option><option value="reviewed">@@gratuito@@</option><option value="free_access">@@prezzo_access@@</option><option value="free_tier">@@prezzo_tier@@</option><option value="noncommercial">@@prezzo_nc@@</option><option value="development_only">@@prezzo_dev@@</option></select><select id="f-license" aria-label="Licenza / Licence"></select><button id="caso">@@caso@@</button></div>
 </div></header>
 <style>
 main{padding-block:24px 48px}
@@ -163,6 +163,8 @@ const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#
 const S=@@slug@@,PRICES=@@prezzi@@,LICENSES=@@licenze@@,TAX=@@taxonomy@@;
 const licence=r=>LICENSES[r[0]+"|"+r[1]+"|"+r[2]];
 const price=r=>PRICES[r[0]+'|'+r[1]+'|'+r[2]];
+$('f-license').innerHTML='<option value="all">'+(EN?'All data licences':'Tutte le licenze dati')+'</option><option value="documented">'+(EN?'Documented data licence':'Licenza dati documentata')+'</option><option value="unverified">'+(EN?'Unverified':'Da verificare')+'</option>'+[...new Set(Object.values(LICENSES).map(v=>v.data_license))].sort().map(v=>'<option value="'+esc(v)+'">'+esc(v)+'</option>').join('');
+$('f-license').setAttribute('aria-label',EN?'Data licence':'Licenza dati');
 const priceText={free_access:EN?'Free access':'Accesso gratuito',free_tier:EN?'Free tier':'Quota gratuita',noncommercial:EN?'Free non-commercial only':'Gratis solo non commerciale',development_only:EN?'Free development only':'Solo sviluppo gratuito'};
 const priceBadge=r=>{const p=price(r);return p&&priceText[p.pricing]?`<a href="${safe(p.source)}" target="_blank" rel="noopener">${priceText[p.pricing]}</a>`:''};
 const fmt=n=>n.toLocaleString(L.loc),safe=u=>/^https?:\/\//.test(u)?esc(u):'#';
@@ -174,7 +176,7 @@ let M=null,VT={},TOR=null;
 const compared=new Set();
 const mobileFilters=$('mobile-filters'),filterPanel=$('filters-panel');
 function refreshFilterLabel(){
- const count=on.size+($('f-price').value!=='all'?1:0);
+ const count=on.size+($('f-price').value!=='all'?1:0)+($('f-license').value!=='all'?1:0);
  mobileFilters.textContent=(EN?'Filters':'Filtri')+(count?' ('+count+')':'');
 }
 mobileFilters.addEventListener('click',()=>{const open=filterPanel.classList.toggle('open');mobileFilters.setAttribute('aria-expanded',open);});
@@ -251,7 +253,8 @@ const INT={nokey:'f-nokey',su:'f-su',ok:'f-ok'};let no=new Set(),ult='';
 function draw(){refreshFilterLabel();const g=$('q').value.trim();if(g!=ult){no=new Set();ult=g}const e=g?M.cerca(g):null,q=e&&!e.vuota?g:'',att=new Set(on);
  const int=e?e.intenti.filter(k=>!no.has(k)):[];int.forEach(k=>INT[k]&&att.add(INT[k]));
  const pc=$('f-price').value, priceMatch=r=>pc==='all'||(pc==='reviewed'?Boolean(priceText[price(r)?.pricing]):(price(r)?.pricing||'unknown')===pc);
- const base=D.filter(r=>priceMatch(r)&&[...att].every(k=>F[k](r))&&(!int.includes('cors')||r[5])),home=pc==='all'&&!g&&cat<0&&!topicId&&!on.has('f-pref')&&!on.has('f-rare')&&!tor&&!ar&&!scelte.size;
+ const lc=$('f-license').value,licenseMatch=r=>lc==='all'||(lc==='documented'?Boolean(licence(r)):lc==='unverified'?!licence(r):licence(r)?.data_license===lc);
+ const base=D.filter(r=>priceMatch(r)&&licenseMatch(r)&&[...att].every(k=>F[k](r))&&(!int.includes('cors')||r[5])),home=pc==='all'&&lc==='all'&&!g&&cat<0&&!topicId&&!on.has('f-pref')&&!on.has('f-rare')&&!tor&&!ar&&!scelte.size;
  evid=q?new Set(e.mostra):null;
  $('taxonomy-home').hidden=$('project-builder').hidden=!home;$('cats').hidden=$('num').hidden=$('prova').hidden=$('ra').hidden=!home;if(home&&!$('ral').children.length)rare();$('r').hidden=home||tor||ar;$('dw').hidden=!tor;$('ar').hidden=!ar;$('sc').hidden=tor||ar||cat>=0;
  for(const[k,x]of[['t-api',!tor&&!ar&&cat!=MCP],['t-mcp',cat==MCP&&!tor&&!ar],['t-ar',ar],['t-dw',tor]])x?$(k).setAttribute('aria-current','page'):$(k).removeAttribute('aria-current');
@@ -315,10 +318,11 @@ const scrivi=()=>{const u=new URL(location.href),q=$('q').value.trim();q?u.searc
 addEventListener('keydown',e=>{if(e.key=='/'&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();$('q').focus()}});
 function route(){const h=location.hash.slice(1);tor=h=='dark-web';ar=h=='archivio';cat=S.indexOf(h);topicId=h.startsWith('topic-')&&TAX.topics.some(t=>t.id===h.slice(6))?h.slice(6):'';if(!topicId)$('topic-select').value='';lim=30;$('lingua').href=$('lingua').href.split('#')[0]+(cat>=0||topicId||tor||ar?'#'+h:'');if(D.length){draw();if(cat>=0||topicId)$('r').scrollIntoView();if(tor)$('dw').scrollIntoView();if(ar&&!$('q').value)scrollTo(0,0)}}
 let daAr=false;addEventListener('hashchange',()=>{const h=location.hash;if(h!='#archivio'&&!(daAr&&h=='#tutte'))$('q').value='';if(h!='#archivio'&&h!='#tutte')scelte.clear();daAr=h=='#archivio';scrivi();route()});
-$('back').addEventListener('click',e=>{e.preventDefault();$('q').value='';$('f-price').value='all';scelte.clear();scrivi();on.delete('f-pref');$('f-pref').setAttribute('aria-pressed',false);on.delete('f-rare');$('f-rare').setAttribute('aria-pressed',false);if(cat>=0||topicId)location.hash='inizio';else draw();scrollTo(0,0)});
+$('back').addEventListener('click',e=>{e.preventDefault();$('q').value='';$('f-price').value='all';$('f-license').value='all';scelte.clear();scrivi();on.delete('f-pref');$('f-pref').setAttribute('aria-pressed',false);on.delete('f-rare');$('f-rare').setAttribute('aria-pressed',false);if(cat>=0||topicId)location.hash='inizio';else draw();scrollTo(0,0)});
 let att=0;$('q').addEventListener('input',()=>{clearTimeout(att);att=setTimeout(()=>{lim=30;scrivi();if(D.length)draw()},80)});$('ord').addEventListener('change',draw);$('m').addEventListener('click',()=>{lim+=30;draw()});
 $('caso').addEventListener('click',()=>{let A=D.filter(r=>F['f-ok'](r)&&(cat<0||r[0]==cat)&&(!topicId||r.topics.includes(topicId)));const Z=A.filter(r=>r[6]==2);if(Z.length>9)A=Z;if(!A.length)return;const r=A[Math.floor(Math.random()*A.length)];cat=-1;tor=ar=false;scelte.clear();$('q').value=r[1];lim=30;draw();$('r').scrollIntoView()});
 $('f-price').addEventListener('change',()=>{lim=30;if(D.length)draw()});
+$('f-license').addEventListener('change',()=>{lim=30;if(D.length)draw()});
 for(const k in F)$(k).addEventListener('click',()=>{on.has(k)?on.delete(k):on.add(k);$(k).setAttribute('aria-pressed',on.has(k));lim=30;if(D.length)draw()});
 $('l').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const li=b.closest('li'),r=D[li.dataset.i];if(b.dataset.a=='compare'){if(compared.has(id(r)))compared.delete(id(r));else if(compared.size<4)compared.add(id(r));renderCompare();syncCompareButtons();return}if(b.dataset.a=='cod')return apri(li,r,b);if(b.dataset.a=='cmcp')return copia(r[9],b);if(b.dataset.a=='vota')return mostraVoto(li,b,r[1],r[2]);
  const k=id(r);pref.has(k)?pref.delete(k):pref.add(k);b.setAttribute('aria-pressed',pref.has(k));b.textContent=pref.has(k)?'♥':'♡';try{localStorage.setItem('ronzapi-preferite',JSON.stringify([...pref]))}catch{}});

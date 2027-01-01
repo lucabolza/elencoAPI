@@ -40,6 +40,7 @@ export function search(index, args={}) {
   if (auth && !["none","api_key","oauth","unknown"].includes(auth)) throw new InputError("Invalid auth");
   if (kind && !["api","mcp"].includes(kind)) throw new InputError("Invalid kind");
   if (state && !["ok","unreachable","authentication_required","limited","unknown"].includes(state)) throw new InputError("Invalid state");
+  const licence=text(args.data_license??"","data_license",60);
   const taxonomy=index.search_config.taxonomy, topic=text(args.topic??"","topic",40), group=text(args.group??"","group",40);
   if(topic&&!taxonomy.topics.some(t=>t.id===topic))throw new InputError("Invalid topic");
   const groupSpec=taxonomy.groups.find(t=>t.id===group);
@@ -55,6 +56,7 @@ export function search(index, args={}) {
   for (const i of source) {
     const r = index.items[i];
     if (documented && !["free_access","free_tier"].includes(r.pricing)) continue;
+    if(licence&&(licence==="documented"?r.data_license==="unverified":norm(r.data_license)!==norm(licence)))continue;
     if(topic&&!r.topics?.includes(topic))continue;
     if(groupSpec&&!groupSpec.categories.includes(r.category_id))continue;
     if ((price && (r.pricing ?? "unknown")!==price) || (auth && r.auth!==auth) || (kind && r.kind!==kind) || (state && r.state!==state)) continue;
@@ -69,7 +71,7 @@ export function search(index, args={}) {
   found.sort((a,b)=>intents.has("veloci")?((a[1].latency_ms??Infinity)-(b[1].latency_ms??Infinity)||b[0]-a[0]):b[0]-a[0]);
   return {snapshot:index.snapshot,total:found.length,offset,limit,items:found.slice(offset,offset+limit).map(x=>{const {_n,_d,_c,...entry}=x[1];return entry;}),intents:[...intents],corrections:query?.correzioni||[],notice:"Reported access and recorded checks are not a guarantee of free usage, licensing or security. No provider data is returned."};
 }
-const properties={topic:{type:"string",maxLength:40},group:{type:"string",maxLength:40},q:{type:"string",maxLength:200},category:{type:"string",maxLength:200},auth:{enum:["none","api_key","oauth","unknown"]},kind:{enum:["api","mcp"]},pricing:{enum:["unknown","free_access","free_tier","noncommercial","development_only"]},state:{enum:["ok","unreachable","authentication_required","limited","unknown"]},limit:{type:"integer",minimum:1,maximum:50},offset:{type:"integer",minimum:0,maximum:10000}};
+const properties={data_license:{type:"string",maxLength:60,description:"documented, unverified, or an exact data licence name"},topic:{type:"string",maxLength:40},group:{type:"string",maxLength:40},q:{type:"string",maxLength:200},category:{type:"string",maxLength:200},auth:{enum:["none","api_key","oauth","unknown"]},kind:{enum:["api","mcp"]},pricing:{enum:["unknown","free_access","free_tier","noncommercial","development_only"]},state:{enum:["ok","unreachable","authentication_required","limited","unknown"]},limit:{type:"integer",minimum:1,maximum:50},offset:{type:"integer",minimum:0,maximum:10000}};
 async function compare(load, ids) {
   if (!Array.isArray(ids)||ids.length<2||ids.length>4||new Set(ids).size!==ids.length) throw new InputError("Provide 2–4 distinct IDs");
   const items=await Promise.all(ids.map(id=>lookup(load,id)));

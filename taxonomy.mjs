@@ -3,7 +3,7 @@ export function taxNormalize(s){return String(s??"").normalize("NFD").replace(/\
 export function hasTerm(text,term){const t=taxNormalize(term);return t!==""&&(" "+text+" ").includes(" "+t+" ")}
 export function taxonomyTags(tax,category,name,it,en){
   const n=taxNormalize(name+" "+it+" "+en);
-  return tax.topics.filter(t=>t.categories.includes(category)&&t.terms.some(x=>hasTerm(n,x))).map(t=>t.id);
+  return tax.topics.filter(t=>t.categories.includes(category)&&(t.all_category||t.terms.some(x=>hasTerm(n,x)))).map(t=>t.id);
 }
 export function projectPlan(tax,items,query,{freeOnly=true,noKey=false,limit=3}={}){
   const q=taxNormalize(query);
