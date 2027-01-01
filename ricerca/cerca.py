@@ -5,7 +5,7 @@ from pathlib import Path
 from urllib.parse import urljoin, urlparse, parse_qsl, urlencode, unquote
 
 QUI = Path(__file__).parent
-R = json.loads((QUI.parent / "api.json").read_text(encoding="utf-8"))
+R = json.loads((QUI / "righe.json").read_text(encoding="utf-8"))
 CUR = {}
 for l in (QUI / "candidati.txt").read_text(encoding="utf-8").splitlines():
     if "|" in l:
