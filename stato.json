@@ -1,0 +1,12517 @@
+{
+"data": "2027-01-01T00:44:23+00:00",
+"url": {
+"http://acnhapi.com/": [
+"ok",
+200
+],
+"http://api-docs.izi.travel/": [
+"ok",
+200
+],
+"http://api.adviceslip.com/": [
+"ok",
+200
+],
+"http://api.bart.gov": [
+"ok",
+200
+],
+"http://api.cfl.ca/": [
+"giu",
+"connessione"
+],
+"http://api.docs.import.io/": [
+"ok",
+200
+],
+"http://api.nbp.pl/en.html": [
+"ok",
+200
+],
+"http://api.oceandrivers.com/static/docs.html": [
+"giu",
+404
+],
+"http://api.opencorporates.com/documentation/API-Reference": [
+"ok",
+200
+],
+"http://api.postcodedata.nl/v1/postcode/?postcode=1211EP&streetnumber=60&ref=domeinnaam.nl&type=json": [
+"ok",
+200
+],
+"http://api.thenounproject.com/index.html": [
+"ok",
+200
+],
+"http://apis.map.daum.net/": [
+"giu",
+"connessione"
+],
+"http://app.metrolisboa.pt/status/getLinhas.php": [
+"ok",
+200
+],
+"http://battuta.medunes.net": [
+"ok",
+200
+],
+"http://bettermeta.io": [
+"ok",
+200
+],
+"http://bnb.data.bl.uk/": [
+"giu",
+"timeout"
+],
+"http://calapi.inadiutorium.cz/": [
+"ok",
+200
+],
+"http://ccdb.hemiola.com/": [
+"ok",
+200
+],
+"http://cep.la/": [
+"ok",
+200
+],
+"http://charityapi.orghunter.com/": [
+"ok",
+200
+],
+"http://chroniclingamerica.loc.gov/about/api/": [
+"protetta",
+403
+],
+"http://codataengine.org/": [
+"ok",
+200
+],
+"http://colormind.io/api-access/": [
+"ok",
+200
+],
+"http://country.is/": [
+"ok",
+200
+],
+"http://data.deutschebahn.com/dataset/api-fahrplan": [
+"giu",
+404
+],
+"http://data.gov.ro/": [
+"protetta",
+503
+],
+"http://data.ratp.fr/api/v1/console/datasets/1.0/search/": [
+"ok",
+200
+],
+"http://deckofcardsapi.com/": [
+"ok",
+200
+],
+"http://dev.bitly.com/get_started.html": [
+"ok",
+200
+],
+"http://dev.npr.org/api/": [
+"giu",
+"connessione"
+],
+"http://developer.kbb.com/#!/data/1-Default": [
+"ok",
+200
+],
+"http://developer.ticketmaster.com/products-and-docs/apis/getting-started/": [
+"ok",
+200
+],
+"http://developers.gettyimages.com/en/": [
+"ok",
+200
+],
+"http://docs.apis.is/": [
+"ok",
+200
+],
+"http://ergast.com/mrd/": [
+"ok",
+200
+],
+"http://forismatic.com/en/api/": [
+"giu",
+522
+],
+"http://geodb-cities-api.wirefreethought.com/": [
+"ok",
+200
+],
+"http://goqr.me/api/": [
+"ok",
+200
+],
+"http://hea.thebus.org/api_info.asp": [
+"ok",
+200
+],
+"http://hearthstoneapi.com/": [
+"ok",
+200
+],
+"http://iinei.inei.gob.pe/microdatos/": [
+"giu",
+"timeout"
+],
+"http://ip-api.com/": [
+"ok",
+200
+],
+"http://jservice.io": [
+"giu",
+"timeout"
+],
+"http://labstack.com/ip": [
+"ok",
+200
+],
+"http://loripsum.net/": [
+"giu",
+"connessione"
+],
+"http://magicthegathering.io/": [
+"ok",
+200
+],
+"http://makeup-api.herokuapp.com/": [
+"ok",
+200
+],
+"http://metaphorpsum.com/": [
+"ok",
+200
+],
+"http://nypl.github.io/menus-api/": [
+"ok",
+200
+],
+"http://open-notify.org/Open-Notify-API/": [
+"ok",
+200
+],
+"http://open-platform.theguardian.com/": [
+"ok",
+200
+],
+"http://open.canada.ca/en": [
+"ok",
+200
+],
+"http://opendata.dc.gov/pages/using-apis": [
+"giu",
+404
+],
+"http://opendata.praha.eu/en": [
+"ok",
+200
+],
+"http://otwartedane.gdynia.pl/en/api_doc.html": [
+"ok",
+200
+],
+"http://postmon.com.br": [
+"ok",
+200
+],
+"http://predictbgl.com/api/": [
+"protetta",
+403
+],
+"http://shibe.online/": [
+"ok",
+200
+],
+"http://shoutcloud.io/": [
+"ok",
+200
+],
+"http://stapi.co": [
+"ok",
+200
+],
+"http://twitterapi.io/": [
+"ok",
+200
+],
+"http://uttesh.com/exude-api/": [
+"giu",
+404
+],
+"http://weather.livedoor.com/weather_hacks/": [
+"ok",
+200
+],
+"http://whatthecommit.com/index.txt": [
+"ok",
+200
+],
+"http://wiki.openstreetmap.org/wiki/API": [
+"ok",
+200
+],
+"http://www.7timer.info/doc.php?lang=en": [
+"ok",
+200
+],
+"http://www.aishub.net/api": [
+"ok",
+200
+],
+"http://www.asterank.com/mpc": [
+"ok",
+200
+],
+"http://www.ceskatelevize.cz/xml/tv-program/": [
+"ok",
+200
+],
+"http://www.citysdk.eu/citysdk-toolkit/": [
+"ok",
+200
+],
+"http://www.coindesk.com/api/": [
+"protetta",
+429
+],
+"http://www.coingecko.com/api": [
+"ok",
+200
+],
+"http://www.colourlovers.com/api": [
+"protetta",
+403
+],
+"http://www.foaas.com/": [
+"ok",
+200
+],
+"http://www.geonames.org/export/web-services.html": [
+"ok",
+200
+],
+"http://www.icndb.com/api/": [
+"ok",
+200
+],
+"http://www.itsmarta.com/app-developer-resources.aspx": [
+"ok",
+200
+],
+"http://www.juju.com/publisher/spec/": [
+"giu",
+404
+],
+"http://www.lectserve.com": [
+"ok",
+200
+],
+"http://www.ns.nl/reisinformatie/ns-api": [
+"ok",
+200
+],
+"http://www.omdbapi.com/": [
+"ok",
+200
+],
+"http://www.penguinrandomhouse.biz/webservices/rest/": [
+"ok",
+200
+],
+"http://www.pm25.in/api_doc": [
+"giu",
+"timeout"
+],
+"http://www.postalpincode.in/Api-Details": [
+"ok",
+200
+],
+"http://www.purgomalum.com": [
+"ok",
+200
+],
+"http://www.rtd-denver.com/gtfs-developer-guide.shtml": [
+"giu",
+404
+],
+"http://www.scoop.it/dev": [
+"ok",
+200
+],
+"http://www.sptrans.com.br/desenvolvedores/api-do-olho-vivo-guia-de-referencia/documentacao-api/": [
+"ok",
+200
+],
+"http://www.transitchicago.com/developers/": [
+"ok",
+200
+],
+"http://www.tvmaze.com/api": [
+"ok",
+200
+],
+"http://www.zippopotam.us": [
+"ok",
+200
+],
+"http://www3.septa.org/hackathon/": [
+"protetta",
+403
+],
+"https://0x0.st": [
+"giu",
+500
+],
+"https://17nas.com": [
+"ok",
+200
+],
+"https://1forge.com/forex-data-api/api-documentation": [
+"ok",
+200
+],
+"https://221.orvlabs.com/documentation": [
+"ok",
+200
+],
+"https://24pullrequests.com/api": [
+"ok",
+200
+],
+"https://3dtexel.com/developers/#public-api": [
+"ok",
+200
+],
+"https://5dollarfootballapi.com/": [
+"ok",
+200
+],
+"https://IsItWater.com/": [
+"ok",
+200
+],
+"https://a-to-mind.com": [
+"ok",
+200
+],
+"https://abacus.jasoncameron.dev": [
+"ok",
+200
+],
+"https://acenes-of-sparta.pages.dev/api/": [
+"ok",
+200
+],
+"https://acesapi.com/docs": [
+"ok",
+200
+],
+"https://actinia.mundialis.de/api_docs/": [
+"ok",
+200
+],
+"https://adapterspot.com/en/api/": [
+"ok",
+200
+],
+"https://addressmock.com/api": [
+"ok",
+200
+],
+"https://adresse.data.gouv.fr": [
+"ok",
+200
+],
+"https://advicement.io": [
+"ok",
+200
+],
+"https://aerokey-api.vercel.app/": [
+"ok",
+200
+],
+"https://aerviklabs.com/apis/fda-import-alerts/": [
+"ok",
+200
+],
+"https://aes.shenlu.me": [
+"ok",
+200
+],
+"https://aether-x-oracle-production.up.railway.app/docs": [
+"giu",
+502
+],
+"https://affiliate.itunes.apple.com/resources/documentation/itunes-store-web-service-search-api/": [
+"giu",
+"connessione"
+],
+"https://africacompliancedata.com/docs": [
+"ok",
+200
+],
+"https://africaopendata.org/": [
+"ok",
+200
+],
+"https://agenfora.com/llms.txt": [
+"ok",
+200
+],
+"https://agent-economy-pit-evaluation.onrender.com/docs": [
+"protetta",
+503
+],
+"https://agentdeals.dev/api": [
+"ok",
+200
+],
+"https://agentic-engineering-jobs.com/api-reference": [
+"giu",
+404
+],
+"https://agentisend.com/docs": [
+"ok",
+200
+],
+"https://agentnexus.app/llms.txt": [
+"ok",
+200
+],
+"https://agents.samedaydesk.com/md/": [
+"ok",
+200
+],
+"https://agify.io": [
+"ok",
+200
+],
+"https://ai-engine.net/apis/all-in-one": [
+"ok",
+200
+],
+"https://ai-law-tracker.com/developers": [
+"giu",
+404
+],
+"https://ai.google.dev/gemini-api/docs": [
+"ok",
+200
+],
+"https://aibots.kaderagha.com/api-docs": [
+"ok",
+200
+],
+"https://aidevboard.com/openapi.yaml": [
+"ok",
+200
+],
+"https://aiformapi.com/docs/quickstart": [
+"ok",
+200
+],
+"https://aiforthai.in.th/index.php": [
+"ok",
+200
+],
+"https://aigifmaker.readthedocs.io/en/latest/": [
+"ok",
+200
+],
+"https://aikstockdata.com/en/api": [
+"ok",
+200
+],
+"https://aimastering.com/api_docs/": [
+"ok",
+200
+],
+"https://aimodelwatch.dev/api": [
+"ok",
+200
+],
+"https://airatecard.com/docs": [
+"ok",
+200
+],
+"https://airport-web.appspot.com/api/docs/": [
+"ok",
+200
+],
+"https://airportmiles.com/api": [
+"ok",
+200
+],
+"https://airtable.com/api": [
+"ok",
+200
+],
+"https://airvisual.com/api": [
+"protetta",
+429
+],
+"https://aisense.no/free-public-apis": [
+"ok",
+200
+],
+"https://aistrail.com/docs/": [
+"ok",
+200
+],
+"https://aistupidlevel.info/api-docs": [
+"ok",
+200
+],
+"https://aitokenprice.com/data": [
+"ok",
+200
+],
+"https://aitrainer.work/open-data#api": [
+"ok",
+200
+],
+"https://aletheiaapi.com/": [
+"ok",
+200
+],
+"https://allowly.ai/docs/solutions/hiring/api/": [
+"giu",
+404
+],
+"https://allratestoday.com/central-bank-rates-api/": [
+"ok",
+200
+],
+"https://allscreenshots.com": [
+"ok",
+200
+],
+"https://alpha.moss.land/developers": [
+"ok",
+200
+],
+"https://alphagrowth.io/openapi.json": [
+"ok",
+200
+],
+"https://alphai.io/developers": [
+"ok",
+200
+],
+"https://alphasmo.com/developer/docs": [
+"protetta",
+403
+],
+"https://alquran.cloud/api": [
+"ok",
+200
+],
+"https://amazonscraperapi.com": [
+"ok",
+200
+],
+"https://amiiboapi.com/": [
+"ok",
+200
+],
+"https://amlichvietnam.vn/developers": [
+"ok",
+200
+],
+"https://ampost.io/docs": [
+"ok",
+200
+],
+"https://anapioficeandfire.com/": [
+"ok",
+200
+],
+"https://aniapi.com/docs/": [
+"giu",
+"certificato"
+],
+"https://anibg.com/developers/": [
+"ok",
+200
+],
+"https://annuaire.acquy.fr/api": [
+"ok",
+200
+],
+"https://anon.li/docs/api": [
+"ok",
+200
+],
+"https://answerline.dev": [
+"ok",
+200
+],
+"https://any-api.com/nba_com/nba_com/docs/API_Description": [
+"ok",
+200
+],
+"https://anycrap.shop/developers": [
+"ok",
+200
+],
+"https://api-docs.bitrise.io/": [
+"ok",
+200
+],
+"https://api-docs.fullhunt.io/#introduction": [
+"protetta",
+403
+],
+"https://api-docs.igdb.com": [
+"ok",
+200
+],
+"https://api-docs.luchtmeetnet.nl/": [
+"ok",
+200
+],
+"https://api-docs.pgamerx.com/": [
+"giu",
+"connessione"
+],
+"https://api-mint.hoiwan.workers.dev": [
+"giu",
+404
+],
+"https://api-portal.systembolaget.se": [
+"giu",
+"connessione"
+],
+"https://api-production-24833.up.railway.app": [
+"giu",
+404
+],
+"https://api-publica.obrasgov.gestao.gov.br/obras/docs": [
+"ok",
+200
+],
+"https://api-reference.shutterstock.com/": [
+"ok",
+200
+],
+"https://api-snap.com": [
+"ok",
+200
+],
+"https://api-thirukkural.web.app/": [
+"ok",
+200
+],
+"https://api.181649.com/docs": [
+"ok",
+200
+],
+"https://api.aakhilv.me": [
+"giu",
+"certificato"
+],
+"https://api.adanos.org/docs": [
+"ok",
+200
+],
+"https://api.adviceslip.com/advice": [
+"ok",
+200
+],
+"https://api.agentdatahub.de/docs": [
+"ok",
+200
+],
+"https://api.agify.io/?name=marco": [
+"ok",
+200
+],
+"https://api.amethyste.moe/": [
+"giu",
+"timeout"
+],
+"https://api.arcsecond.io/": [
+"ok",
+200
+],
+"https://api.artic.edu/docs/": [
+"ok",
+200
+],
+"https://api.aruljohn.com/ip/json": [
+"ok",
+200
+],
+"https://api.assinafy.com.br/v1/docs": [
+"ok",
+200
+],
+"https://api.astroway.info/docs/": [
+"ok",
+200
+],
+"https://api.astroworldmc.com": [
+"ok",
+200
+],
+"https://api.attestwire.com/docs": [
+"ok",
+200
+],
+"https://api.carsxe.com/?ref=public-apis-github": [
+"ok",
+200
+],
+"https://api.catalogopolis.xyz/docs/": [
+"giu",
+"connessione"
+],
+"https://api.cdnjs.com/libraries/jquery": [
+"ok",
+200
+],
+"https://api.chaink9.com": [
+"ok",
+200
+],
+"https://api.chucknorris.io": [
+"ok",
+200
+],
+"https://api.citybik.es/v2/": [
+"ok",
+200
+],
+"https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=eur": [
+"ok",
+200
+],
+"https://api.coinpaprika.com": [
+"ok",
+200
+],
+"https://api.collinsdictionary.com/api/v1/documentation/html/": [
+"protetta",
+403
+],
+"https://api.count.ly/": [
+"ok",
+200
+],
+"https://api.covid19tracker.ca/docs/1.0/overview": [
+"ok",
+200
+],
+"https://api.creativecommons.engineering/": [
+"ok",
+200
+],
+"https://api.cts-strasbourg.eu/": [
+"ok",
+200
+],
+"https://api.danadresse.dk/docs": [
+"ok",
+200
+],
+"https://api.data.gov/": [
+"ok",
+200
+],
+"https://api.dead-drop.xyz/api/v1/docs": [
+"ok",
+200
+],
+"https://api.developer.monday.com/docs": [
+"giu",
+"connessione"
+],
+"https://api.dexpaprika.com": [
+"protetta",
+402
+],
+"https://api.divr.es/docs": [
+"ok",
+200
+],
+"https://api.doge-meme.lol/docs": [
+"giu",
+"connessione"
+],
+"https://api.domainsdb.info/": [
+"ok",
+200
+],
+"https://api.duckduckgo.com/": [
+"ok",
+200
+],
+"https://api.ergoscan.me/docs": [
+"ok",
+200
+],
+"https://api.errata.page/docs/": [
+"ok",
+200
+],
+"https://api.exchange.cryptomkt.com/": [
+"giu",
+"connessione"
+],
+"https://api.first.org/epss/": [
+"ok",
+200
+],
+"https://api.frankfurter.dev/v1/latest?base=EUR&symbols=USD,GBP": [
+"ok",
+200
+],
+"https://api.funtranslations.com/": [
+"protetta",
+403
+],
+"https://api.ganjoor.net": [
+"ok",
+200
+],
+"https://api.gawrshdarn.com": [
+"ok",
+200
+],
+"https://api.gbif.org/v1/species/match?name=Canis%20lupus": [
+"ok",
+200
+],
+"https://api.generadordni.es": [
+"ok",
+200
+],
+"https://api.gitguardian.com/doc": [
+"giu",
+404
+],
+"https://api.github.com/zen": [
+"ok",
+200
+],
+"https://api.golfcourseapi.com/docs/api/": [
+"ok",
+200
+],
+"https://api.gouv.fr/api/geoapi.html": [
+"ok",
+200
+],
+"https://api.greenscreenmemes.app/docs": [
+"ok",
+200
+],
+"https://api.hackerone.com/": [
+"ok",
+200
+],
+"https://api.halalterminal.com/docs": [
+"ok",
+200
+],
+"https://api.hypixel.net/": [
+"ok",
+200
+],
+"https://api.imgbb.com/": [
+"ok",
+200
+],
+"https://api.inaturalist.org/v1/docs/": [
+"ok",
+200
+],
+"https://api.ipify.org/?format=json": [
+"ok",
+200
+],
+"https://api.ipma.pt/open-data/": [
+"ok",
+200
+],
+"https://api.joshuaproject.net/": [
+"ok",
+200
+],
+"https://api.koreapropertydata.com/docs": [
+"ok",
+200
+],
+"https://api.kpainter.ai/openapi/v1/docs": [
+"ok",
+200
+],
+"https://api.kweather.co.kr/docs/kw-current": [
+"ok",
+200
+],
+"https://api.le-systeme-solaire.net": [
+"ok",
+200
+],
+"https://api.lifestep.io": [
+"ok",
+200
+],
+"https://api.mangadex.org/docs/": [
+"ok",
+200
+],
+"https://api.mangaupdates.com/": [
+"ok",
+200
+],
+"https://api.mapserv.utah.gov": [
+"ok",
+200
+],
+"https://api.master-setter.com": [
+"ok",
+200
+],
+"https://api.mathjs.org/": [
+"ok",
+200
+],
+"https://api.mattermost.com/": [
+"ok",
+200
+],
+"https://api.mcsrvstat.us": [
+"ok",
+200
+],
+"https://api.met.no/weatherapi/documentation": [
+"ok",
+200
+],
+"https://api.mycelium.global/docs/v1": [
+"giu",
+"timeout"
+],
+"https://api.nasa.gov": [
+"ok",
+200
+],
+"https://api.noctuasky.com/api/v1/swaggerdoc/": [
+"giu",
+"connessione"
+],
+"https://api.nsw.gov.au/": [
+"ok",
+200
+],
+"https://api.open-meteo.com/v1/forecast?latitude=41.9&longitude=12.5&current=temperature_2m": [
+"ok",
+200
+],
+"https://api.open.fec.gov/developers/": [
+"ok",
+200
+],
+"https://api.opensensemap.org/": [
+"ok",
+200
+],
+"https://api.orb-intelligence.com/docs/": [
+"giu",
+"certificato"
+],
+"https://api.portscan.com": [
+"ok",
+200
+],
+"https://api.producthunt.com/v2/docs": [
+"ok",
+200
+],
+"https://api.psxlens.com/docs": [
+"ok",
+200
+],
+"https://api.radio-browser.info/": [
+"ok",
+200
+],
+"https://api.registrum.co.uk/docs": [
+"ok",
+200
+],
+"https://api.semanticscholar.org/": [
+"ok",
+200
+],
+"https://api.slack.com/": [
+"ok",
+200
+],
+"https://api.sldx.com.br/docs/": [
+"ok",
+200
+],
+"https://api.spatialindia.com": [
+"ok",
+200
+],
+"https://api.sportsjedi.com/v1/docs": [
+"ok",
+200
+],
+"https://api.squiggle.com.au": [
+"ok",
+200
+],
+"https://api.stackexchange.com/": [
+"ok",
+200
+],
+"https://api.stockfit.io/docs": [
+"ok",
+200
+],
+"https://api.stream.cz/graphiql": [
+"giu",
+400
+],
+"https://api.sunrise-sunset.org/json?lat=41.9&lng=12.5&formatted=0": [
+"ok",
+200
+],
+"https://api.techmap.io/jobs-api": [
+"ok",
+200
+],
+"https://api.techniknews.net/ipgeo/": [
+"ok",
+200
+],
+"https://api.temsor.com/docs": [
+"ok",
+200
+],
+"https://api.tfl.gov.uk": [
+"ok",
+200
+],
+"https://api.theholisticcare.com/docs": [
+"ok",
+200
+],
+"https://api.tidesandcurrents.noaa.gov/api/prod/": [
+"ok",
+200
+],
+"https://api.tollmint.com": [
+"ok",
+200
+],
+"https://api.travelriskapi.com/ext/reference/": [
+"ok",
+200
+],
+"https://api.tronenergyfrog.com/v1/docs": [
+"ok",
+200
+],
+"https://api.uchecker.net/docs": [
+"ok",
+200
+],
+"https://api.ucitsfinder.com/": [
+"ok",
+200
+],
+"https://api.ufcalendar.com/docs": [
+"ok",
+200
+],
+"https://api.unusualunits.com/": [
+"ok",
+200
+],
+"https://api.usaspending.gov/": [
+"ok",
+200
+],
+"https://api.usefulgoodsco.com/": [
+"ok",
+200
+],
+"https://api.ustariffrates.com/openapi.json": [
+"ok",
+200
+],
+"https://api.vagalume.com.br/docs/": [
+"protetta",
+503
+],
+"https://api.virushee.com/": [
+"giu",
+"connessione"
+],
+"https://api.voygr.tech/docs": [
+"ok",
+200
+],
+"https://api.w14n.dev/v1": [
+"ok",
+200
+],
+"https://api.watchmode.com/": [
+"ok",
+200
+],
+"https://api.wattfigure.com/": [
+"ok",
+200
+],
+"https://api.websitecarbon.com/": [
+"ok",
+200
+],
+"https://api.wfstats.cf": [
+"giu",
+"connessione"
+],
+"https://api.whatmoved.co.uk/docs": [
+"ok",
+200
+],
+"https://api.whenisthenextboardexam.com/docs/": [
+"giu",
+"connessione"
+],
+"https://api.wsystem.dev/docs": [
+"ok",
+200
+],
+"https://api.youneedabudget.com/": [
+"ok",
+200
+],
+"https://api.zipcheckup.com/v1": [
+"ok",
+200
+],
+"https://api.zippopotam.us/it/10015": [
+"ok",
+200
+],
+"https://apidirect.io/docs": [
+"ok",
+200
+],
+"https://apidoc.rwlabs.org/#api-use": [
+"ok",
+200
+],
+"https://apidocs.bithumb.com/": [
+"ok",
+200
+],
+"https://apidocs.geekflare.com/docs/geekflare-api": [
+"ok",
+200
+],
+"https://apidocs.imgur.com/": [
+"ok",
+200
+],
+"https://apidocs.sirv.com/": [
+"ok",
+200
+],
+"https://apiflash.com/": [
+"ok",
+200
+],
+"https://apifreaks.com/docs": [
+"ok",
+200
+],
+"https://apify.com/fast_data_asap/job-search-api": [
+"ok",
+200
+],
+"https://apify.com/founder-experiment/us-state-government-jobs": [
+"giu",
+404
+],
+"https://apify.com/publicrecords/sports-odds-api": [
+"ok",
+200
+],
+"https://apify.com/siftsmith/company-jobs/api": [
+"ok",
+200
+],
+"https://apigratis.com.br/": [
+"protetta",
+429
+],
+"https://apiip.net/": [
+"ok",
+200
+],
+"https://apikijangportal.bnm.gov.my/": [
+"protetta",
+403
+],
+"https://apilayer.com/developers/suite": [
+"ok",
+200
+],
+"https://apillow.co/docs.html": [
+"ok",
+200
+],
+"https://apimedic.com/": [
+"giu",
+"timeout"
+],
+"https://apimetro.dev/swagger/index.html": [
+"ok",
+200
+],
+"https://apipj.com.br/docs": [
+"ok",
+200
+],
+"https://apis.guru/api-doc/": [
+"ok",
+200
+],
+"https://apis.map.kakao.com": [
+"ok",
+200
+],
+"https://apiserpent.com/docs": [
+"ok",
+200
+],
+"https://apiskins.com/api-docs": [
+"ok",
+200
+],
+"https://apistatuscheck.com/api/status": [
+"ok",
+200
+],
+"https://apitemplate.io": [
+"ok",
+200
+],
+"https://apitoolcalls.com/api/": [
+"ok",
+200
+],
+"https://apiv2.bitcoinaverage.com/": [
+"giu",
+"timeout"
+],
+"https://apiverket.se/docs": [
+"ok",
+200
+],
+"https://apizone.io/api-docs": [
+"ok",
+200
+],
+"https://apogeoapi.com": [
+"ok",
+200
+],
+"https://app.autelica.com/check/docs/api": [
+"ok",
+200
+],
+"https://app.swaggerhub.com/apis/Bandsintown/PublicAPI/3.0.0": [
+"giu",
+404
+],
+"https://app.theriver.markets/docs?s=public-apis": [
+"protetta",
+403
+],
+"https://app.traitify.com/developer": [
+"ok",
+200
+],
+"https://app.urlix.me/api": [
+"giu",
+"connessione"
+],
+"https://app.wealthnow.io/docs/introduction": [
+"giu",
+"connessione"
+],
+"https://app.zornade.com/api/": [
+"ok",
+200
+],
+"https://appac.github.io/mlb-data-api-docs/": [
+"ok",
+200
+],
+"https://aqicn.org/api/": [
+"ok",
+200
+],
+"https://archive.readme.io/docs": [
+"ok",
+200
+],
+"https://arcmira.com/docs": [
+"ok",
+200
+],
+"https://arcnautical.com/developers/": [
+"ok",
+200
+],
+"https://areacodecheck.com/phone-api": [
+"ok",
+200
+],
+"https://arkhasfeen.com/api/v1/openapi.json": [
+"ok",
+200
+],
+"https://arkleon.com": [
+"ok",
+200
+],
+"https://artificialintelligencejobs.co/developers": [
+"ok",
+200
+],
+"https://askdatacenter.com/hub/openapi.json": [
+"giu",
+404
+],
+"https://asli-fun-fact-api.herokuapp.com/": [
+"giu",
+404
+],
+"https://astro-agent.dev/llms.txt": [
+"ok",
+200
+],
+"https://astroletra.com/datos/api/": [
+"ok",
+200
+],
+"https://atlasfetch.xyz/docs": [
+"ok",
+200
+],
+"https://atomic-mail.github.io/atomic-mail-agentic/": [
+"ok",
+200
+],
+"https://attackontitanquotes.vercel.app/": [
+"ok",
+200
+],
+"https://audexum.com/docs": [
+"ok",
+200
+],
+"https://aurastream.unbiased-alpha.com/docs/": [
+"ok",
+200
+],
+"https://auregistre.fr/api": [
+"ok",
+200
+],
+"https://auroraoval.com/docs": [
+"ok",
+200
+],
+"https://austinsdomain.com/api/v1/": [
+"ok",
+200
+],
+"https://auth0.com": [
+"ok",
+200
+],
+"https://auto.dev": [
+"ok",
+200
+],
+"https://autobahn.api.bund.dev": [
+"ok",
+200
+],
+"https://autobodyshopnear.com/developers/body-shop-api": [
+"protetta",
+403
+],
+"https://avaandmed.eesti.ee/instructions/opendata-dataset-api": [
+"giu",
+"timeout"
+],
+"https://avatar.waldrand.dev": [
+"ok",
+200
+],
+"https://avatars.dicebear.com/": [
+"ok",
+200
+],
+"https://aviationstack.com/": [
+"ok",
+200
+],
+"https://ayesandnoes.co.uk/developers": [
+"protetta",
+403
+],
+"https://babydata.co.uk/api/": [
+"ok",
+200
+],
+"https://baconipsum.com/json-api/": [
+"ok",
+200
+],
+"https://baconmockup.com/": [
+"ok",
+200
+],
+"https://ballranks.com/developers": [
+"ok",
+200
+],
+"https://bandcamp.com/developer": [
+"ok",
+200
+],
+"https://banipool.com/docs/api": [
+"ok",
+200
+],
+"https://banks.complianceassessmenttool.com/docs": [
+"ok",
+200
+],
+"https://barowatch.com/docs": [
+"ok",
+200
+],
+"https://base64hub.com/docs/api/": [
+"ok",
+200
+],
+"https://basketlog-app.com/en/app/donnees": [
+"ok",
+200
+],
+"https://bayan.alwa7i.com/api": [
+"ok",
+200
+],
+"https://bazaar.abuse.ch/api/": [
+"ok",
+200
+],
+"https://bdapis.com/": [
+"ok",
+200
+],
+"https://be.12hpy.com/docs/api": [
+"ok",
+200
+],
+"https://beeceptor.com/": [
+"ok",
+200
+],
+"https://beeceptor.com/crud-api/?ref=public-api-lists": [
+"ok",
+200
+],
+"https://belfirm.be/en/docs/": [
+"ok",
+200
+],
+"https://best-tempmail.com/api": [
+"ok",
+200
+],
+"https://bestbuyapis.github.io/api-documentation/#overview": [
+"ok",
+200
+],
+"https://bestneoclouds.com/gpu-price-index/": [
+"ok",
+200
+],
+"https://beta.developer.spotify.com/documentation/web-api/": [
+"ok",
+200
+],
+"https://betbetter.world/api/": [
+"ok",
+200
+],
+"https://bettip.co.za/api/": [
+"ok",
+200
+],
+"https://bettip.co.za/fair-draw/api/": [
+"ok",
+200
+],
+"https://bewary.app/docs": [
+"ok",
+200
+],
+"https://bible-api.com/": [
+"ok",
+200
+],
+"https://bibleverse-api.com/docs/": [
+"ok",
+200
+],
+"https://bidauthor.com/agents": [
+"ok",
+200
+],
+"https://bigdataexplained.com/data": [
+"ok",
+200
+],
+"https://bikereliability.co.uk/developers": [
+"ok",
+200
+],
+"https://billionairetracker.us/developers": [
+"ok",
+200
+],
+"https://binapi24.com/": [
+"ok",
+200
+],
+"https://binaryjazz.us/genrenator-api/": [
+"ok",
+200
+],
+"https://binlist.net/": [
+"ok",
+200
+],
+"https://birdieapi.com/docs": [
+"ok",
+200
+],
+"https://biriyani.anoram.com/": [
+"protetta",
+403
+],
+"https://birkinbagstock.com/.well-known/openapi.json": [
+"ok",
+200
+],
+"https://bitcoincharts.com/about/exchanges/": [
+"giu",
+"connessione"
+],
+"https://bitcoinyield.co/docs": [
+"protetta",
+503
+],
+"https://bitculator.com/en/documentation/api/v1": [
+"ok",
+200
+],
+"https://bittrex.github.io/api/v3": [
+"giu",
+404
+],
+"https://bitview.space/api/": [
+"ok",
+200
+],
+"https://bitwarden.com/help/api/": [
+"ok",
+200
+],
+"https://bitwisebro.github.io/Marathi-Shabdakosh/": [
+"giu",
+404
+],
+"https://bitwisebro.github.io/ramayana-api/": [
+"giu",
+404
+],
+"https://bizcollect.dev": [
+"ok",
+200
+],
+"https://bkkfutar.docs.apiary.io": [
+"protetta",
+403
+],
+"https://bklink.uk/docs/api": [
+"ok",
+200
+],
+"https://blague.xyz/": [
+"protetta",
+403
+],
+"https://blazephoenix.xyz/api": [
+"ok",
+200
+],
+"https://blitapp.com/api/": [
+"ok",
+200
+],
+"https://block.io/docs/basic": [
+"ok",
+200
+],
+"https://blockfacts.io/": [
+"ok",
+200
+],
+"https://blockfrost.io/": [
+"ok",
+200
+],
+"https://blocklottos.com/openapi.json": [
+"ok",
+200
+],
+"https://blooms-production.up.railway.app/api": [
+"giu",
+404
+],
+"https://blynkapi.docs.apiary.io/#": [
+"protetta",
+403
+],
+"https://bmiapi.com/docs?ref=public-apis": [
+"ok",
+200
+],
+"https://boardgamegeek.com/wiki/page/BGG_XML_API2": [
+"protetta",
+403
+],
+"https://bobs-burgers-api-ui.herokuapp.com": [
+"protetta",
+503
+],
+"https://bobsburgersapi.com/": [
+"ok",
+200
+],
+"https://boggio-analytics.com/fp-api/": [
+"ok",
+200
+],
+"https://boleto.cloud/": [
+"ok",
+200
+],
+"https://boltpatternhq.com/mcp/": [
+"ok",
+200
+],
+"https://boozeapi.com/": [
+"ok",
+200
+],
+"https://bored-api.appbrewery.com/": [
+"ok",
+200
+],
+"https://botlero.com/api/robots": [
+"protetta",
+503
+],
+"https://botsarchive.com/docs.html": [
+"ok",
+200
+],
+"https://bouncelayer.com/docs": [
+"ok",
+200
+],
+"https://boundaryvault.getingeniousai.com/openapi.json": [
+"ok",
+200
+],
+"https://bountycheck.vercel.app": [
+"ok",
+200
+],
+"https://boxerbook.com/developers": [
+"ok",
+200
+],
+"https://brainshop.ai/": [
+"protetta",
+403
+],
+"https://brasilapi.com.br/": [
+"ok",
+200
+],
+"https://bravenewcoin.com/developers": [
+"ok",
+200
+],
+"https://breakingbadapi.com/documentation": [
+"giu",
+"connessione"
+],
+"https://breedhealthscore.com/developers/": [
+"ok",
+200
+],
+"https://brewpage.app": [
+"ok",
+200
+],
+"https://brieftape.com": [
+"ok",
+200
+],
+"https://browshot.com/api/documentation": [
+"ok",
+200
+],
+"https://btcglobe.live/join#makers": [
+"ok",
+200
+],
+"https://btugraph.com/data/": [
+"ok",
+200
+],
+"https://bucketlist.nl/samenwerken?lang=en#droom-van-de-dag": [
+"ok",
+200
+],
+"https://buddy.works/docs/api/getting-started/overview": [
+"ok",
+200
+],
+"https://buffer.com/developers/api": [
+"ok",
+200
+],
+"https://builddata.ca": [
+"ok",
+200
+],
+"https://buildpdf.co/api/docs": [
+"ok",
+200
+],
+"https://bulktranscripts.co/docs": [
+"ok",
+200
+],
+"https://bungie-net.github.io/multi/index.html": [
+"ok",
+200
+],
+"https://business.1inch.com/portal/documentation": [
+"ok",
+200
+],
+"https://buywhere.ai": [
+"ok",
+200
+],
+"https://byabbe.se/on-this-day/#/default/get__month___day__events_json": [
+"ok",
+200
+],
+"https://bytebrujo.github.io/modelfax/": [
+"ok",
+200
+],
+"https://bzsasson.github.io/traffic-camera-sources/api.html": [
+"ok",
+200
+],
+"https://cagepixel.com/api/": [
+"ok",
+200
+],
+"https://calcbloc.com/developers": [
+"ok",
+200
+],
+"https://caldays.com/api": [
+"ok",
+200
+],
+"https://calendar-api-web.vercel.app/docs": [
+"ok",
+200
+],
+"https://calendarific.com/": [
+"ok",
+200
+],
+"https://caliberapi.com/data/": [
+"ok",
+200
+],
+"https://callofdutymobile.vercel.app/": [
+"ok",
+200
+],
+"https://callook.info": [
+"ok",
+200
+],
+"https://calorieninjas.com/api": [
+"ok",
+200
+],
+"https://cambio-uruguay.com": [
+"ok",
+200
+],
+"https://canadaservicemap.ca/developers": [
+"ok",
+200
+],
+"https://canienter.com": [
+"ok",
+200
+],
+"https://cannonballdata.com/docs": [
+"ok",
+200
+],
+"https://capev2.readthedocs.io/en/latest/usage/api.html": [
+"ok",
+200
+],
+"https://capticker.com/developers": [
+"ok",
+200
+],
+"https://carapi.dev/": [
+"ok",
+200
+],
+"https://carbium.sh/docs": [
+"ok",
+200
+],
+"https://carbon-intensity.github.io/api-definitions/#carbon-intensity-api-v1-0-0": [
+"ok",
+200
+],
+"https://cardbincheck.com/bin-lookup-api": [
+"ok",
+200
+],
+"https://cardzmarketcap.com/data": [
+"ok",
+200
+],
+"https://cars.limoja.ai/api/search?q=BMW&limit=1": [
+"giu",
+404
+],
+"https://carspecsapi.com/docs": [
+"ok",
+200
+],
+"https://carto.com/": [
+"ok",
+200
+],
+"https://carvector.io/docs": [
+"ok",
+200
+],
+"https://cataas.com/": [
+"ok",
+200
+],
+"https://catboys.com/api": [
+"ok",
+200
+],
+"https://catchtheshow.herokuapp.com/api/documentation": [
+"giu",
+404
+],
+"https://catfact.ninja/": [
+"ok",
+200
+],
+"https://catfact.ninja/fact": [
+"ok",
+200
+],
+"https://cazimi.live/methodology#api": [
+"ok",
+200
+],
+"https://cbu.uz/uz/arkhiv-kursov-valyut/": [
+"ok",
+200
+],
+"https://cdldotguide.com/developers/": [
+"ok",
+200
+],
+"https://ce.judge0.com/": [
+"ok",
+200
+],
+"https://ceadigital.io/tools": [
+"ok",
+200
+],
+"https://censusev.com/api/v1": [
+"ok",
+200
+],
+"https://certifieddata.io/docs/api": [
+"ok",
+200
+],
+"https://cf-workers-demo.pianfox345.workers.dev": [
+"ok",
+200
+],
+"https://chain.link/developer-resources": [
+"ok",
+200
+],
+"https://chandan-02.github.io/anime-facts-rest-api/": [
+"ok",
+200
+],
+"https://changelogs.md": [
+"ok",
+200
+],
+"https://chargealong.io/docs/": [
+"ok",
+200
+],
+"https://chartbytes.meridian-digital.pro": [
+"ok",
+200
+],
+"https://chartsly.com/docs": [
+"ok",
+200
+],
+"https://checkedpromo.com/feed/": [
+"ok",
+200
+],
+"https://checkvatnumber.co.uk/vat-api": [
+"ok",
+200
+],
+"https://checkwaitingtimes.co.uk/developers": [
+"ok",
+200
+],
+"https://cheetaho.com/docs/getting-started/": [
+"ok",
+200
+],
+"https://chempirical.com/api/": [
+"ok",
+200
+],
+"https://chompthis.com/api/": [
+"ok",
+200
+],
+"https://circleci.com/docs/api/": [
+"ok",
+200
+],
+"https://citedby.eu/ai-access-api": [
+"ok",
+200
+],
+"https://citoapi.com/ufc-api/": [
+"ok",
+200
+],
+"https://cityalert.live/developers": [
+"ok",
+200
+],
+"https://ckan.multimediagdansk.pl/en": [
+"ok",
+200
+],
+"https://clair.im": [
+"ok",
+200
+],
+"https://classifinder.ai": [
+"ok",
+200
+],
+"https://classify-web.herokuapp.com/#/api": [
+"giu",
+404
+],
+"https://cleanuri.com/docs": [
+"giu",
+"timeout"
+],
+"https://clearbit.com/docs#logo-api": [
+"ok",
+200
+],
+"https://cleartracedata.com/docs": [
+"ok",
+200
+],
+"https://cleverutils.com/api": [
+"ok",
+200
+],
+"https://cli.com/swagger-ui/index.html?configUrl=/v3/api-docs/swagger-config": [
+"ok",
+200
+],
+"https://clickup.com/api": [
+"ok",
+200
+],
+"https://clientsbee.com": [
+"ok",
+200
+],
+"https://clinicaltables.nlm.nih.gov/apidoc/icd10cm/v3/doc.html": [
+"ok",
+200
+],
+"https://clipcloud.cliplabs.top/docs/": [
+"ok",
+200
+],
+"https://clips.vocaflare.com/": [
+"ok",
+200
+],
+"https://cloud.google.com/dialogflow/docs/": [
+"ok",
+200
+],
+"https://cloud.google.com/natural-language/docs/": [
+"ok",
+200
+],
+"https://cloud.ibm.com/apidocs/natural-language-understanding": [
+"ok",
+200
+],
+"https://cloud.ibm.com/docs/text-to-speech/getting-started.html": [
+"ok",
+200
+],
+"https://cloudbrowser.tv/docs/api": [
+"ok",
+200
+],
+"https://cloudconvert.com/api/v2": [
+"ok",
+200
+],
+"https://cloudmersive.com/convert-api": [
+"ok",
+200
+],
+"https://cloudmersive.com/validate-api": [
+"ok",
+200
+],
+"https://clutchledger.com/data/": [
+"ok",
+200
+],
+"https://cnpj.wiki/docs": [
+"giu",
+"connessione"
+],
+"https://co2offset.io/api.html": [
+"ok",
+200
+],
+"https://code.gov": [
+"giu",
+404
+],
+"https://codeberg.org/api/swagger": [
+"ok",
+200
+],
+"https://codedetectionapi.runtime.dev": [
+"giu",
+"certificato"
+],
+"https://codeforces.com/apiHelp": [
+"ok",
+200
+],
+"https://codestats.net/api-docs": [
+"ok",
+200
+],
+"https://coffee.alexflipnote.dev/": [
+"ok",
+200
+],
+"https://coinbell.org/developers": [
+"ok",
+200
+],
+"https://coinigy.docs.apiary.io": [
+"protetta",
+403
+],
+"https://coinlayer.com": [
+"ok",
+200
+],
+"https://coinlib.io/": [
+"ok",
+200
+],
+"https://coinlobster.com/developers": [
+"ok",
+200
+],
+"https://coinmarketcap.com/api/": [
+"ok",
+200
+],
+"https://coinnect.bot/docs": [
+"ok",
+200
+],
+"https://coinnudge.site/data/api-docs": [
+"giu",
+"certificato"
+],
+"https://coinremitter.com/docs": [
+"protetta",
+403
+],
+"https://coinstats.app/api-docs": [
+"ok",
+200
+],
+"https://coinxview.com/en/api-mien-phi": [
+"ok",
+200
+],
+"https://collection.cooperhewitt.org/api": [
+"protetta",
+403
+],
+"https://collectionapi.metmuseum.org/public/collection/v1/departments": [
+"ok",
+200
+],
+"https://collegecalcai.com/developers": [
+"ok",
+200
+],
+"https://collegefootballdata.com": [
+"ok",
+200
+],
+"https://collegescorecard.ed.gov/data/": [
+"protetta",
+403
+],
+"https://color.serialif.com/": [
+"ok",
+200
+],
+"https://colorid.org/api/": [
+"ok",
+200
+],
+"https://comicvine.gamespot.com/api/documentation": [
+"ok",
+200
+],
+"https://commercelogica.com/api/": [
+"ok",
+200
+],
+"https://commoditypriceapi.com/": [
+"ok",
+200
+],
+"https://compabase.com/docs/": [
+"ok",
+200
+],
+"https://compliance.bltech.tech/": [
+"ok",
+200
+],
+"https://compressgif.net/docs": [
+"ok",
+200
+],
+"https://compresso.space/developers": [
+"ok",
+200
+],
+"https://compsapi.com/docs": [
+"ok",
+200
+],
+"https://computecomparison.com/api-docs": [
+"ok",
+200
+],
+"https://congressinvests.com": [
+"ok",
+200
+],
+"https://congressionalstockbrain.com": [
+"protetta",
+402
+],
+"https://console.groq.com/docs/quickstart": [
+"ok",
+200
+],
+"https://consumersun.com/data/recalls.json": [
+"ok",
+200
+],
+"https://contaclt.com/dados/api/": [
+"ok",
+200
+],
+"https://contactlint.com/": [
+"ok",
+200
+],
+"https://contasdalia.com.br/api/": [
+"ok",
+200
+],
+"https://content.meteoblue.com/en/business-solutions/weather-apis": [
+"ok",
+200
+],
+"https://content.mofeed.org/Api/api-documentation": [
+"ok",
+200
+],
+"https://contextfetch.dev/docs": [
+"protetta",
+503
+],
+"https://contix.es/api/#herramientas": [
+"ok",
+200
+],
+"https://contratero.es/docs": [
+"ok",
+200
+],
+"https://convert.online/api-docs": [
+"ok",
+200
+],
+"https://convertfly.io/docs/api": [
+"ok",
+200
+],
+"https://cookbooksocial.app/api": [
+"ok",
+200
+],
+"https://core.ac.uk/services#api": [
+"ok",
+200
+],
+"https://core.telegram.org/api#getting-started": [
+"ok",
+200
+],
+"https://core.telegram.org/bots/api": [
+"ok",
+200
+],
+"https://corona.dnsforfamily.com/api.txt": [
+"giu",
+"connessione"
+],
+"https://coronavirus.data.gov.uk/details/developers-guide": [
+"ok",
+200
+],
+"https://corsfix.com": [
+"ok",
+200
+],
+"https://cosmodex.nuttakul-sv.workers.dev/": [
+"ok",
+200
+],
+"https://cosmyday.com/api-docs": [
+"ok",
+200
+],
+"https://countapi.xyz": [
+"giu",
+"connessione"
+],
+"https://countdownshq.com/developers": [
+"ok",
+200
+],
+"https://countrystatecity.in/": [
+"ok",
+200
+],
+"https://cov-spectrum.ethz.ch/public": [
+"ok",
+200
+],
+"https://covid-19.dataflowkit.com": [
+"ok",
+200
+],
+"https://covid19api.com/": [
+"ok",
+200
+],
+"https://covidtracker.bsg.ox.ac.uk": [
+"ok",
+200
+],
+"https://covidtracking.com/data/api/version-2": [
+"ok",
+200
+],
+"https://coworkingview.com/en/api": [
+"ok",
+200
+],
+"https://crafatar.com": [
+"ok",
+200
+],
+"https://craftmypdf.com": [
+"ok",
+200
+],
+"https://crates.io/data-access": [
+"giu",
+404
+],
+"https://crawlbrulee.com/docs": [
+"ok",
+200
+],
+"https://creativecommons.tankerkoenig.de/swagger/": [
+"ok",
+200
+],
+"https://cricketdata.org/": [
+"ok",
+200
+],
+"https://crimebrasil.com.br": [
+"ok",
+200
+],
+"https://crimedata.dev/docs": [
+"ok",
+200
+],
+"https://crob.at/api": [
+"ok",
+200
+],
+"https://cropauth-api.axolo6.workers.dev/": [
+"ok",
+200
+],
+"https://crossfitapi.com/docs": [
+"ok",
+200
+],
+"https://crossfitos.com/developers": [
+"ok",
+200
+],
+"https://crossuniverse.psychpsyo.com/apiDocs.html": [
+"ok",
+200
+],
+"https://crowdsourcerer.rebaselabs.online/docs": [
+"protetta",
+403
+],
+"https://crozax.com/press#api": [
+"ok",
+200
+],
+"https://cruise-itinerary.com/docs": [
+"ok",
+200
+],
+"https://cruisefeed.io": [
+"ok",
+200
+],
+"https://crxcavator.io/apidocs": [
+"giu",
+"connessione"
+],
+"https://cryptocurrency.cv/developers": [
+"ok",
+200
+],
+"https://cryptocycleindex.com/data/": [
+"ok",
+200
+],
+"https://cryptodataapi.com/api/docs": [
+"ok",
+200
+],
+"https://cryptokeyhole.com/data-access/": [
+"ok",
+200
+],
+"https://cryptopapi.dev/en/docs": [
+"ok",
+200
+],
+"https://csr.plus/docs/api": [
+"ok",
+200
+],
+"https://ctext.org/tools/api": [
+"ok",
+200
+],
+"https://cubeyay.com/cube-solver-api/": [
+"ok",
+200
+],
+"https://cueston.com/docs/api": [
+"ok",
+200
+],
+"https://curatorsearch.com/developers": [
+"ok",
+200
+],
+"https://curlshot.com/docs": [
+"ok",
+200
+],
+"https://currencybeacon.com/": [
+"ok",
+200
+],
+"https://currencyfreaks.com/": [
+"ok",
+200
+],
+"https://currencylayer.com": [
+"ok",
+200
+],
+"https://currencyscoop.com/api-documentation": [
+"ok",
+200
+],
+"https://currentsapi.services/": [
+"ok",
+200
+],
+"https://cutt.ly/api-documentation/cuttly-links-api": [
+"ok",
+200
+],
+"https://cuttingtoolsai.eu/api": [
+"ok",
+200
+],
+"https://cve.report/api": [
+"giu",
+522
+],
+"https://cws.correios.com.br/ajuda": [
+"ok",
+200
+],
+"https://dabloons.net/llms.txt": [
+"giu",
+"connessione"
+],
+"https://dados.gov.pt/en/recursos/desenvolvimento/referencia-api": [
+"giu",
+"timeout"
+],
+"https://dadosabertos.bcb.gov.br/": [
+"ok",
+200
+],
+"https://dadosabertos.camara.leg.br/swagger/api.html": [
+"ok",
+200
+],
+"https://dagpi.xyz": [
+"ok",
+200
+],
+"https://dailydigest.com/developers/": [
+"ok",
+200
+],
+"https://dailyfoodrecalls.com/api/": [
+"ok",
+200
+],
+"https://dailymed.nlm.nih.gov/dailymed/app-support-web-services.cfm": [
+"ok",
+200
+],
+"https://danbooru.donmai.us/wiki_pages/help:api": [
+"ok",
+200
+],
+"https://dane.gov.pl/en": [
+"giu",
+"timeout"
+],
+"https://dashboard.nbshare.io/apps/reddit/api/": [
+"ok",
+200
+],
+"https://data.ai-kit.net": [
+"ok",
+200
+],
+"https://data.boston.gov/": [
+"ok",
+200
+],
+"https://data.cms.gov/provider-data/": [
+"ok",
+200
+],
+"https://data.colorado.gov/": [
+"ok",
+200
+],
+"https://data.covid19.go.id/public/api/prov.json": [
+"giu",
+"connessione"
+],
+"https://data.covid19india.org/": [
+"ok",
+200
+],
+"https://data.cs-recruiters.com/api/": [
+"ok",
+200
+],
+"https://data.go.id/": [
+"ok",
+200
+],
+"https://data.go.th/": [
+"protetta",
+403
+],
+"https://data.gov.be/": [
+"ok",
+200
+],
+"https://data.gov.cy/?language=en": [
+"ok",
+200
+],
+"https://data.gov.cz/english/": [
+"ok",
+200
+],
+"https://data.gov.gr/": [
+"protetta",
+403
+],
+"https://data.gov.ie/pages/developers": [
+"ok",
+200
+],
+"https://data.gov.in/": [
+"protetta",
+403
+],
+"https://data.gov.in/sector/transport": [
+"protetta",
+403
+],
+"https://data.gov.lt/public/api/1": [
+"giu",
+500
+],
+"https://data.gov.sa": [
+"giu",
+"connessione"
+],
+"https://data.gov.sg/": [
+"ok",
+200
+],
+"https://data.gov.sk/en/": [
+"ok",
+200
+],
+"https://data.gov.tw/": [
+"ok",
+200
+],
+"https://data.gov.uk/": [
+"ok",
+200
+],
+"https://data.humdata.org/": [
+"ok",
+202
+],
+"https://data.ibb.gov.tr": [
+"giu",
+"timeout"
+],
+"https://data.nantesmetropole.fr/pages/home/": [
+"ok",
+200
+],
+"https://data.nasdaq.com/": [
+"ok",
+200
+],
+"https://data.nationalgrideso.com/": [
+"giu",
+"connessione"
+],
+"https://data.norge.no/dataservices": [
+"ok",
+200
+],
+"https://data.ny.gov/": [
+"ok",
+200
+],
+"https://data.oddsmagnet.com": [
+"ok",
+200
+],
+"https://data.overheid.nl/en/ondersteuning/data-publiceren/api": [
+"ok",
+200
+],
+"https://data.police.uk/docs/": [
+"ok",
+200
+],
+"https://data.public.lu": [
+"giu",
+"timeout"
+],
+"https://data.rcsb.org/": [
+"ok",
+200
+],
+"https://data.renfe.com/api/1/util/snippet/api_info.html?resource_id=a2368cff-1562-4dde-8466-9635ea3a572a": [
+"ok",
+200
+],
+"https://data.rijksmuseum.nl/": [
+"ok",
+200
+],
+"https://data.sa.gov.au/": [
+"ok",
+200
+],
+"https://data.uio.no/": [
+"ok",
+200
+],
+"https://data.wa.gov.au/": [
+"ok",
+200
+],
+"https://dataandapis.com/apis/barcode-lookup": [
+"ok",
+200
+],
+"https://dataandapis.com/apis/companies": [
+"ok",
+200
+],
+"https://dataandapis.com/apis/healthcare-providers": [
+"ok",
+200
+],
+"https://dataandapis.com/apis/ip-intelligence": [
+"ok",
+200
+],
+"https://dataandapis.com/apis/sanctions": [
+"ok",
+200
+],
+"https://datahelpdesk.worldbank.org/knowledgebase/topics/125589": [
+"ok",
+200
+],
+"https://datahub.metoffice.gov.uk/docs/": [
+"ok",
+200
+],
+"https://datamall.lta.gov.sg/content/dam/datamall/datasets/LTA_DataMall_API_User_Guide.pdf": [
+"ok",
+200
+],
+"https://datascreeniq.com": [
+"ok",
+200
+],
+"https://datausa.io/about/api/": [
+"ok",
+200
+],
+"https://date.nager.at": [
+"ok",
+200
+],
+"https://date.nager.at/api/v3/NextPublicHolidays/IT": [
+"ok",
+200
+],
+"https://dateclear.nuttakul-sv.workers.dev/": [
+"ok",
+200
+],
+"https://daten.berlin.de/": [
+"protetta",
+403
+],
+"https://dati.anticorruzione.it/opendata": [
+"protetta",
+403
+],
+"https://dati.comune.bologna.it": [
+"ok",
+200
+],
+"https://datos.gob.ar/": [
+"giu",
+502
+],
+"https://datos.gob.es/en": [
+"ok",
+200
+],
+"https://db.ygoprodeck.com/api-guide/": [
+"ok",
+200
+],
+"https://dchub.cloud/playground": [
+"ok",
+200
+],
+"https://ddownload.com/api": [
+"ok",
+200
+],
+"https://deadlinefix.com/ai-model-retirement#registry-json": [
+"ok",
+200
+],
+"https://dealmahal.com/api": [
+"ok",
+200
+],
+"https://deed.page/docs": [
+"ok",
+200
+],
+"https://deepai.org/": [
+"ok",
+200
+],
+"https://deepbluealpha.io/whale-api": [
+"ok",
+200
+],
+"https://deepchampai.com/docs/agents": [
+"ok",
+200
+],
+"https://deepdna.ai/docs/": [
+"ok",
+200
+],
+"https://defencelevel.com/index/api": [
+"ok",
+200
+],
+"https://defillama.com/docs/api": [
+"ok",
+200
+],
+"https://deividfortuna.github.io/fipe/": [
+"ok",
+200
+],
+"https://demo.totalshiftleft.ai/": [
+"ok",
+200
+],
+"https://descriptorapi.com/docs": [
+"ok",
+200
+],
+"https://designer.mocky.io/": [
+"giu",
+"certificato"
+],
+"https://detectlanguage.com/": [
+"ok",
+200
+],
+"https://dev-portal.at.govt.nz/": [
+"ok",
+200
+],
+"https://dev-portal.rappi.com/": [
+"ok",
+200
+],
+"https://dev.blablacar.com": [
+"giu",
+404
+],
+"https://dev.blockscout.com/": [
+"ok",
+200
+],
+"https://dev.cosmospay.lat/docs/api/": [
+"ok",
+200
+],
+"https://dev.fingerprintjs.com/docs": [
+"ok",
+200
+],
+"https://dev.fitbit.com/": [
+"ok",
+200
+],
+"https://dev.qweather.com/en/": [
+"ok",
+200
+],
+"https://dev.socrata.com/": [
+"ok",
+200
+],
+"https://dev.tamtam.chat/": [
+"giu",
+"timeout"
+],
+"https://dev.thedrive.ai/docs": [
+"ok",
+200
+],
+"https://dev.twitch.tv/docs": [
+"ok",
+200
+],
+"https://devcenter.heroku.com/articles/platform-api-reference/": [
+"ok",
+200
+],
+"https://develop.battle.net/documentation/guides/getting-started": [
+"ok",
+200
+],
+"https://developer-tripadvisor.com/home/": [
+"protetta",
+403
+],
+"https://developer.accuweather.com/apis": [
+"protetta",
+403
+],
+"https://developer.adzuna.com/overview": [
+"ok",
+200
+],
+"https://developer.ap.org/": [
+"ok",
+200
+],
+"https://developer.atlassian.com/bitbucket/api/2/reference/": [
+"ok",
+200
+],
+"https://developer.atlassian.com/server/jira/platform/rest-apis/": [
+"ok",
+200
+],
+"https://developer.batchdata.com": [
+"ok",
+200
+],
+"https://developer.box.com/": [
+"ok",
+200
+],
+"https://developer.brawlstars.com": [
+"ok",
+200
+],
+"https://developer.ciscospark.com": [
+"ok",
+200
+],
+"https://developer.clashofclans.com": [
+"ok",
+200
+],
+"https://developer.clashroyale.com": [
+"ok",
+200
+],
+"https://developer.company-information.service.gov.uk/": [
+"ok",
+200
+],
+"https://developer.dailymotion.com/": [
+"ok",
+200
+],
+"https://developer.dataplatform.knmi.nl/": [
+"ok",
+200
+],
+"https://developer.dribbble.com": [
+"ok",
+200
+],
+"https://developer.ebay.com/": [
+"protetta",
+403
+],
+"https://developer.edamam.com/": [
+"ok",
+200
+],
+"https://developer.edamam.com/edamam-docs-nutrition-api": [
+"ok",
+200
+],
+"https://developer.edamam.com/edamam-docs-recipe-api": [
+"ok",
+200
+],
+"https://developer.entur.org/": [
+"ok",
+200
+],
+"https://developer.foreca.com": [
+"ok",
+200
+],
+"https://developer.foursquare.com/": [
+"ok",
+200
+],
+"https://developer.gitter.im/docs/welcome": [
+"giu",
+"connessione"
+],
+"https://developer.grab.com/docs/": [
+"ok",
+200
+],
+"https://developer.haloapi.com/": [
+"ok",
+200
+],
+"https://developer.here.com": [
+"ok",
+200
+],
+"https://developer.iconfinder.com": [
+"ok",
+200
+],
+"https://developer.ilovepdf.com/": [
+"ok",
+200
+],
+"https://developer.infermedica.com/docs/": [
+"ok",
+200
+],
+"https://developer.jamendo.com/v3.0/docs": [
+"ok",
+200
+],
+"https://developer.jcdecaux.com/": [
+"ok",
+200
+],
+"https://developer.kkbox.com": [
+"ok",
+200
+],
+"https://developer.kroger.com/reference": [
+"ok",
+200
+],
+"https://developer.mapquest.com/": [
+"ok",
+200
+],
+"https://developer.marvel.com": [
+"ok",
+200
+],
+"https://developer.mercedes-benz.com/apis": [
+"ok",
+200
+],
+"https://developer.metro.net/api/": [
+"giu",
+"connessione"
+],
+"https://developer.microsoft.com/onedrive": [
+"ok",
+200
+],
+"https://developer.musixmatch.com/": [
+"ok",
+200
+],
+"https://developer.napster.com/api/v2.2": [
+"giu",
+"connessione"
+],
+"https://developer.nrel.gov/docs/solar/pvwatts/v6/": [
+"giu",
+"connessione"
+],
+"https://developer.nutritionix.com/": [
+"ok",
+200
+],
+"https://developer.nytimes.com/": [
+"ok",
+200
+],
+"https://developer.olx.pl/api/doc#section/": [
+"protetta",
+403
+],
+"https://developer.orionhealth.io/": [
+"ok",
+200
+],
+"https://developer.osf.io": [
+"ok",
+200
+],
+"https://developer.oxforddictionaries.com/": [
+"ok",
+200
+],
+"https://developer.playscan.app/docs": [
+"ok",
+200
+],
+"https://developer.postnord.com/api": [
+"ok",
+200
+],
+"https://developer.postnord.com/docs2": [
+"ok",
+200
+],
+"https://developer.pubg.com/": [
+"ok",
+200
+],
+"https://developer.rainbow.ai/": [
+"ok",
+200
+],
+"https://developer.riotgames.com/": [
+"ok",
+200
+],
+"https://developer.sabre.com/": [
+"ok",
+200
+],
+"https://developer.schiphol.nl/": [
+"ok",
+200
+],
+"https://developer.shodan.io/": [
+"ok",
+200
+],
+"https://developer.shortcut.com": [
+"ok",
+200
+],
+"https://developer.squareup.com/reference/square": [
+"ok",
+200
+],
+"https://developer.tfgm.com/": [
+"ok",
+200
+],
+"https://developer.todoist.com": [
+"ok",
+200
+],
+"https://developer.tokopedia.com/openapi/guide/#/": [
+"ok",
+200
+],
+"https://developer.tomtom.com/": [
+"ok",
+200
+],
+"https://developer.tradier.com": [
+"ok",
+200
+],
+"https://developer.translink.ca/": [
+"ok",
+200
+],
+"https://developer.transportapi.com": [
+"ok",
+200
+],
+"https://developer.twitter.com/en/docs": [
+"ok",
+200
+],
+"https://developer.uber.com/products": [
+"giu",
+404
+],
+"https://developer.usajobs.gov/": [
+"ok",
+200
+],
+"https://developer.vimeo.com/": [
+"ok",
+200
+],
+"https://developer.webump.app/": [
+"ok",
+200
+],
+"https://developer.whatpulse.org/#web-api": [
+"ok",
+200
+],
+"https://developer.wmata.com/": [
+"ok",
+200
+],
+"https://developer.wordnik.com": [
+"ok",
+200
+],
+"https://developers.aftership.com/reference/quick-start": [
+"ok",
+200
+],
+"https://developers.amadeus.com/self-service": [
+"ok",
+200
+],
+"https://developers.asana.com/docs": [
+"ok",
+200
+],
+"https://developers.bb.com.br/home": [
+"protetta",
+403
+],
+"https://developers.bitpanda.com": [
+"ok",
+200
+],
+"https://developers.brevo.com/": [
+"ok",
+200
+],
+"https://developers.civicfeed.com/": [
+"ok",
+200
+],
+"https://developers.cloudflare.com/api/": [
+"ok",
+200
+],
+"https://developers.cloudflare.com/radar/": [
+"ok",
+200
+],
+"https://developers.coinbase.com": [
+"ok",
+200
+],
+"https://developers.coinranking.com/api/documentation": [
+"ok",
+200
+],
+"https://developers.decathlon.com/products/sport-places": [
+"giu",
+"connessione"
+],
+"https://developers.decathlon.com/products/sport-vision": [
+"giu",
+"connessione"
+],
+"https://developers.decathlon.com/products/sports": [
+"giu",
+"connessione"
+],
+"https://developers.deezer.com/api": [
+"ok",
+200
+],
+"https://developers.enigma.com/docs": [
+"ok",
+200
+],
+"https://developers.epo.org/": [
+"protetta",
+403
+],
+"https://developers.facebook.com/": [
+"ok",
+200
+],
+"https://developers.fileion.com/api": [
+"ok",
+200
+],
+"https://developers.forem.com/api": [
+"ok",
+200
+],
+"https://developers.freelancer.com": [
+"ok",
+200
+],
+"https://developers.frontegg.com/ciam/api/overview": [
+"ok",
+200
+],
+"https://developers.gfycat.com/api/": [
+"giu",
+"connessione"
+],
+"https://developers.giphy.com/docs/": [
+"ok",
+200
+],
+"https://developers.glitterly.app": [
+"giu",
+525
+],
+"https://developers.google.com/analytics/": [
+"ok",
+200
+],
+"https://developers.google.com/blogger/": [
+"ok",
+200
+],
+"https://developers.google.com/books/": [
+"ok",
+200
+],
+"https://developers.google.com/docs/api/reference/rest": [
+"ok",
+200
+],
+"https://developers.google.com/drive/": [
+"ok",
+200
+],
+"https://developers.google.com/earth-engine/": [
+"ok",
+200
+],
+"https://developers.google.com/fonts/docs/developer_api": [
+"ok",
+200
+],
+"https://developers.google.com/gmail/api/": [
+"ok",
+200
+],
+"https://developers.google.com/google-apps/calendar/": [
+"ok",
+200
+],
+"https://developers.google.com/keep/api/reference/rest": [
+"ok",
+200
+],
+"https://developers.google.com/maps/": [
+"ok",
+200
+],
+"https://developers.google.com/photos": [
+"ok",
+200
+],
+"https://developers.google.com/safe-browsing/": [
+"ok",
+200
+],
+"https://developers.google.com/sheets/api/reference/rest": [
+"ok",
+200
+],
+"https://developers.google.com/slides/api/reference/rest": [
+"ok",
+200
+],
+"https://developers.google.com/speed/docs/insights/v5/get-started": [
+"ok",
+200
+],
+"https://developers.google.com/youtube/": [
+"ok",
+200
+],
+"https://developers.icy.tools/": [
+"ok",
+200
+],
+"https://developers.islamhouse.com/": [
+"ok",
+200
+],
+"https://developers.kakao.com/": [
+"ok",
+200
+],
+"https://developers.line.biz/": [
+"ok",
+200
+],
+"https://developers.mailfloss.com": [
+"ok",
+200
+],
+"https://developers.mercadolibre.cl/es_ar/api-docs-es": [
+"ok",
+200
+],
+"https://developers.naver.com/main/": [
+"ok",
+200
+],
+"https://developers.notion.com/docs/getting-started": [
+"ok",
+200
+],
+"https://developers.onesignal.com/": [
+"ok",
+200
+],
+"https://developers.pandadoc.com": [
+"ok",
+200
+],
+"https://developers.pandascore.co/": [
+"ok",
+200
+],
+"https://developers.pinterest.com/": [
+"ok",
+200
+],
+"https://developers.podio.com": [
+"ok",
+200
+],
+"https://developers.rebrandly.com/v1/docs": [
+"ok",
+200
+],
+"https://developers.revolt.chat/": [
+"ok",
+200
+],
+"https://developers.soundcloud.com/docs/api/guide": [
+"ok",
+200
+],
+"https://developers.steem.io/": [
+"ok",
+200
+],
+"https://developers.supportivekoala.com/": [
+"giu",
+"connessione"
+],
+"https://developers.teleport.org/": [
+"giu",
+"connessione"
+],
+"https://developers.tiktok.com/doc/login-kit-web": [
+"ok",
+200
+],
+"https://developers.trello.com/": [
+"ok",
+200
+],
+"https://developers.upwork.com/": [
+"protetta",
+403
+],
+"https://developers.wargaming.net/": [
+"ok",
+200
+],
+"https://developers.wetransfer.com": [
+"protetta",
+503
+],
+"https://devitjobs.uk/job_feed.xml": [
+"ok",
+200
+],
+"https://devitjobs.us/api/jobsLight": [
+"ok",
+200
+],
+"https://devlifecheck.com/developers": [
+"ok",
+200
+],
+"https://devstack.co.nz/calculators/watercare-icg": [
+"ok",
+200
+],
+"https://diagrams.so/developers": [
+"protetta",
+403
+],
+"https://dictionaryapi.com/": [
+"ok",
+200
+],
+"https://dictionaryapi.dev/": [
+"ok",
+200
+],
+"https://digimon-api.vercel.app/": [
+"ok",
+200
+],
+"https://digital.nhs.uk/developer/api-catalogue/health-a-to-z": [
+"protetta",
+403
+],
+"https://digitransit.fi/en/developers/": [
+"protetta",
+403
+],
+"https://digmyname.com/api": [
+"ok",
+200
+],
+"https://dino.markets/docs": [
+"ok",
+200
+],
+"https://dip.bundestag.de/documents/informationsblatt_zur_dip_api_v01.pdf": [
+"ok",
+200
+],
+"https://disban.io/docs": [
+"ok",
+200
+],
+"https://discgolfapi.com/docs/": [
+"ok",
+200
+],
+"https://discord.com/developers/docs/intro": [
+"ok",
+200
+],
+"https://discord.riverside.rocks/docs/index.php": [
+"giu",
+"connessione"
+],
+"https://discordtimestampgen.com/developers": [
+"ok",
+200
+],
+"https://disdex.io/api": [
+"ok",
+200
+],
+"https://disease.sh/": [
+"ok",
+200
+],
+"https://disneyapi.dev": [
+"ok",
+200
+],
+"https://disqus.com/api/docs/auth/": [
+"ok",
+200
+],
+"https://districtapi.dev/docs": [
+"ok",
+200
+],
+"https://dns.lifestep.io": [
+"ok",
+200
+],
+"https://doc.navitia.io/": [
+"ok",
+200
+],
+"https://doc.novadax.com/en-US/#introduction": [
+"protetta",
+403
+],
+"https://docmint.app.mintapis.com/docs": [
+"ok",
+200
+],
+"https://docs.0x.org/": [
+"ok",
+200
+],
+"https://docs.1club.ai/api-reference/marketplace-api": [
+"ok",
+200
+],
+"https://docs.7digital.com/reference": [
+"ok",
+200
+],
+"https://docs.abuseipdb.com/": [
+"ok",
+200
+],
+"https://docs.agnost.ai/developer-resources": [
+"ok",
+200
+],
+"https://docs.airnowapi.org/": [
+"ok",
+200
+],
+"https://docs.alpaca.markets/us/docs/about-market-data-api": [
+"ok",
+200
+],
+"https://docs.api.bible": [
+"ok",
+200
+],
+"https://docs.appgoat.ai": [
+"ok",
+200
+],
+"https://docs.aquanode.io/docs/api/marketplace": [
+"ok",
+200
+],
+"https://docs.aviationapi.com": [
+"giu",
+"connessione"
+],
+"https://docs.awesomeapi.com.br/api-de-moedas": [
+"ok",
+200
+],
+"https://docs.aylien.com/textapi/#getting-started": [
+"giu",
+"connessione"
+],
+"https://docs.bhagavadgitaapi.in": [
+"ok",
+200
+],
+"https://docs.bic-boxtech.org/": [
+"ok",
+200
+],
+"https://docs.binaryedge.io/api-v2.html": [
+"ok",
+200
+],
+"https://docs.bitfinex.com/docs": [
+"ok",
+200
+],
+"https://docs.breezometer.com/api-documentation/pollen-api/v2/": [
+"ok",
+200
+],
+"https://docs.bsky.app/": [
+"ok",
+200
+],
+"https://docs.btcturk.com/": [
+"ok",
+200
+],
+"https://docs.bugcrowd.com/api/getting-started/": [
+"ok",
+200
+],
+"https://docs.carboninterface.com/": [
+"ok",
+200
+],
+"https://docs.chronary.ai": [
+"ok",
+200
+],
+"https://docs.clarifai.com/api-guide/api-overview": [
+"giu",
+"connessione"
+],
+"https://docs.clearstreet.com/": [
+"ok",
+200
+],
+"https://docs.climatiq.io": [
+"ok",
+200
+],
+"https://docs.clipparse.com/": [
+"ok",
+200
+],
+"https://docs.cloudbees.com/docs/cloudbees-codeship/latest/api-overview/": [
+"ok",
+200
+],
+"https://docs.cohere.com/reference/about": [
+"ok",
+200
+],
+"https://docs.coinapi.io/": [
+"ok",
+200
+],
+"https://docs.coincap.io/": [
+"ok",
+200
+],
+"https://docs.coindcx.com/": [
+"ok",
+200
+],
+"https://docs.coinmico.com": [
+"ok",
+200
+],
+"https://docs.compliapi.com": [
+"ok",
+200
+],
+"https://docs.crustdata.com": [
+"ok",
+200
+],
+"https://docs.cryptapi.io/": [
+"ok",
+200
+],
+"https://docs.cueapi.ai": [
+"ok",
+200
+],
+"https://docs.daily.dev/public-api/": [
+"ok",
+200
+],
+"https://docs.databricks.com/dev-tools/api/latest/index.html": [
+"ok",
+200
+],
+"https://docs.deepscout.ai": [
+"ok",
+200
+],
+"https://docs.descripio.com": [
+"ok",
+200
+],
+"https://docs.docker.com/docker-hub/api/latest/": [
+"ok",
+200
+],
+"https://docs.dydx.exchange/": [
+"ok",
+200
+],
+"https://docs.emailrep.io/": [
+"ok",
+200
+],
+"https://docs.enrichednow.com": [
+"ok",
+200
+],
+"https://docs.firmsapi.com/": [
+"ok",
+200
+],
+"https://docs.fish.audio/api-reference/introduction": [
+"ok",
+200
+],
+"https://docs.flowdash.com/docs/api-introduction": [
+"ok",
+200
+],
+"https://docs.formfeed.dev/api/overview": [
+"ok",
+200
+],
+"https://docs.forza-api.tk": [
+"giu",
+"connessione"
+],
+"https://docs.fullcontact.com/": [
+"ok",
+200
+],
+"https://docs.gainflow.ai/guides/company-logo-api": [
+"ok",
+200
+],
+"https://docs.gemini.com/rest-api/": [
+"ok",
+200
+],
+"https://docs.genius.com/": [
+"protetta",
+403
+],
+"https://docs.getfestivo.com/docs/products/public-holidays-api/intro": [
+"giu",
+"connessione"
+],
+"https://docs.github.com/en/free-pro-team@latest/rest": [
+"ok",
+200
+],
+"https://docs.gitlab.com/ee/api/": [
+"ok",
+200
+],
+"https://docs.globalquran.com": [
+"ok",
+200
+],
+"https://docs.graphhopper.com/": [
+"ok",
+200
+],
+"https://docs.greynoise.io/reference/getcommunityip": [
+"ok",
+200
+],
+"https://docs.helium.com/api/blockchain/introduction/": [
+"ok",
+200
+],
+"https://docs.impala.travel/docs/booking-api/": [
+"protetta",
+403
+],
+"https://docs.irail.be/": [
+"ok",
+200
+],
+"https://docs.ironflow.sh": [
+"ok",
+200
+],
+"https://docs.jobspipe.dev": [
+"ok",
+200
+],
+"https://docs.keirolabs.cloud": [
+"ok",
+200
+],
+"https://docs.klarna.com/klarna-payments/": [
+"ok",
+200
+],
+"https://docs.kraken.com/exchange/guides/rest/introduction": [
+"ok",
+200
+],
+"https://docs.ksoft.si/api/lyrics-api": [
+"giu",
+"connessione"
+],
+"https://docs.kucoin.com/": [
+"ok",
+200
+],
+"https://docs.kutt.it/": [
+"giu",
+"connessione"
+],
+"https://docs.lastscanned.com": [
+"ok",
+200
+],
+"https://docs.lexigram.io/": [
+"ok",
+200
+],
+"https://docs.lightdrift.ai": [
+"ok",
+200
+],
+"https://docs.mail.gw": [
+"ok",
+200
+],
+"https://docs.mail.tm": [
+"ok",
+200
+],
+"https://docs.mapbox.com/": [
+"ok",
+200
+],
+"https://docs.mboum.com": [
+"ok",
+200
+],
+"https://docs.mhw-db.com/": [
+"ok",
+200
+],
+"https://docs.microsoft.com/en-us/graph/api/overview": [
+"ok",
+200
+],
+"https://docs.microsoft.com/en-us/linkedin/?context=linkedin/context": [
+"ok",
+200
+],
+"https://docs.microsoft.com/en-us/rest/api/azure/devops": [
+"ok",
+200
+],
+"https://docs.microsoft.com/en-us/rest/api/resourcehealth": [
+"ok",
+200
+],
+"https://docs.mintlify.com": [
+"ok",
+200
+],
+"https://docs.mistral.ai/api/": [
+"ok",
+200
+],
+"https://docs.mod.io": [
+"ok",
+200
+],
+"https://docs.moov.io/api/": [
+"ok",
+200
+],
+"https://docs.mygene.info/": [
+"ok",
+200
+],
+"https://docs.nansen.ai/api/overview": [
+"ok",
+200
+],
+"https://docs.nekos.best": [
+"ok",
+200
+],
+"https://docs.netlify.com/api/get-started/": [
+"ok",
+200
+],
+"https://docs.nicehash.com/": [
+"ok",
+200
+],
+"https://docs.nitrosend.com/api": [
+"ok",
+200
+],
+"https://docs.odds-api.io": [
+"ok",
+200
+],
+"https://docs.oikolab.com": [
+"ok",
+200
+],
+"https://docs.omophub.com": [
+"ok",
+200
+],
+"https://docs.openalex.org/": [
+"ok",
+200
+],
+"https://docs.openaq.org/": [
+"ok",
+200
+],
+"https://docs.opencollective.com/help/developers/api": [
+"ok",
+200
+],
+"https://docs.opendota.com/": [
+"ok",
+200
+],
+"https://docs.openexchangerates.org/": [
+"ok",
+200
+],
+"https://docs.opper.ai/build/gateway/drop-in-sdks": [
+"ok",
+200
+],
+"https://docs.pangolinfo.com": [
+"ok",
+200
+],
+"https://docs.paribu.com/api": [
+"ok",
+200
+],
+"https://docs.pdfdispatch.com/": [
+"ok",
+200
+],
+"https://docs.pexafy.com": [
+"ok",
+200
+],
+"https://docs.pinata.cloud/": [
+"ok",
+200
+],
+"https://docs.poloniex.com": [
+"ok",
+200
+],
+"https://docs.potterdb.com/": [
+"ok",
+200
+],
+"https://docs.predicthq.com/": [
+"ok",
+200
+],
+"https://docs.pro.coinbase.com/#api": [
+"ok",
+200
+],
+"https://docs.proweblook.com/api-reference/phone-validation": [
+"ok",
+200
+],
+"https://docs.publora.com": [
+"ok",
+200
+],
+"https://docs.requesty.ai": [
+"ok",
+200
+],
+"https://docs.revecto.dev/docs": [
+"ok",
+200
+],
+"https://docs.satnogs.org/projects/satnogs-network/en/stable/api.html": [
+"ok",
+200
+],
+"https://docs.scalereach.ai": [
+"ok",
+200
+],
+"https://docs.scanii.com/": [
+"ok",
+200
+],
+"https://docs.sendgrid.com/api-reference/": [
+"ok",
+200
+],
+"https://docs.sequenzy.com": [
+"ok",
+200
+],
+"https://docs.sharpapi.io": [
+"ok",
+200
+],
+"https://docs.shumi.ai/api-reference/introduction": [
+"ok",
+200
+],
+"https://docs.sodax.com/developers/http-api": [
+"ok",
+200
+],
+"https://docs.solana.com/developing/clients/jsonrpc-api": [
+"protetta",
+429
+],
+"https://docs.solidping.io/docs/api": [
+"ok",
+200
+],
+"https://docs.speakai.co": [
+"ok",
+200
+],
+"https://docs.sportmonks.com/cricket/": [
+"ok",
+200
+],
+"https://docs.sportmonks.com/football/": [
+"ok",
+200
+],
+"https://docs.stophy.dev": [
+"ok",
+200
+],
+"https://docs.storj.io/dcs/": [
+"ok",
+200
+],
+"https://docs.sunor.cc": [
+"ok",
+200
+],
+"https://docs.suprsend.com/reference/overview": [
+"ok",
+200
+],
+"https://docs.talordata.com/": [
+"ok",
+200
+],
+"https://docs.talroo.com/api/search": [
+"ok",
+200
+],
+"https://docs.tebex.io/plugin/": [
+"ok",
+200
+],
+"https://docs.theboardgamedb.com/": [
+"ok",
+200
+],
+"https://docs.thecatapi.com/": [
+"ok",
+200
+],
+"https://docs.together.ai/docs/quickstart": [
+"ok",
+200
+],
+"https://docs.tomorrow.io": [
+"ok",
+200
+],
+"https://docs.travis-ci.com/api/": [
+"ok",
+200
+],
+"https://docs.valr.com/": [
+"ok",
+200
+],
+"https://docs.verifnow.io": [
+"ok",
+200
+],
+"https://docs.village.ai": [
+"ok",
+200
+],
+"https://docs.virustotal.com/reference/overview": [
+"ok",
+200
+],
+"https://docs.vpndetection.io/api": [
+"ok",
+200
+],
+"https://docs.watchdata.io": [
+"ok",
+200
+],
+"https://docs.waymatrix.io/api": [
+"ok",
+200
+],
+"https://docs.wecantrack.com": [
+"ok",
+200
+],
+"https://docs.weirapp.io": [
+"ok",
+200
+],
+"https://docs.whitebit.com": [
+"ok",
+200
+],
+"https://docs.worklittle.com": [
+"ok",
+200
+],
+"https://docs.xquik.com/api-reference/overview": [
+"ok",
+200
+],
+"https://docs.zernio.com": [
+"ok",
+200
+],
+"https://docspring.com/docs/api/": [
+"ok",
+200
+],
+"https://docstruct.pages.dev": [
+"ok",
+200
+],
+"https://documentation.image-charts.com/": [
+"ok",
+200
+],
+"https://documenter.getpostman.com/view/10287440/SzYXWKPi": [
+"ok",
+200
+],
+"https://documenter.getpostman.com/view/14059948/TzecB4fH": [
+"ok",
+200
+],
+"https://documenter.getpostman.com/view/16605343/Tzm8GG7u": [
+"ok",
+200
+],
+"https://documenter.getpostman.com/view/18545278/UVJbJdKh": [
+"ok",
+200
+],
+"https://documenter.getpostman.com/view/29725199/2sAYX8KMU8": [
+"ok",
+200
+],
+"https://documenter.getpostman.com/view/664302/S1ENwy59": [
+"ok",
+200
+],
+"https://dog.ceo/api/breeds/image/random": [
+"ok",
+200
+],
+"https://dog.ceo/dog-api/": [
+"ok",
+200
+],
+"https://dogapi.dog": [
+"ok",
+200
+],
+"https://dogimage.dev/docs": [
+"ok",
+200
+],
+"https://dolarkac.com/gelistirici-api": [
+"ok",
+200
+],
+"https://domainsdb.info/": [
+"ok",
+200
+],
+"https://doqlo.com": [
+"ok",
+200
+],
+"https://dotasense.com/cheat-sheet#timing-api": [
+"ok",
+200
+],
+"https://dotsweep.com/docs": [
+"ok",
+200
+],
+"https://doughmatrix.com": [
+"ok",
+200
+],
+"https://downforjustmeoreveryone.com/api": [
+"giu",
+"connessione"
+],
+"https://drillr.ai/docs/api": [
+"ok",
+200
+],
+"https://drint.io/developers": [
+"ok",
+200
+],
+"https://dropmail.me/api/#live-demo": [
+"ok",
+200
+],
+"https://duceusapi.com/docs": [
+"ok",
+200
+],
+"https://dudelytics.com/en/dpmi/data/": [
+"ok",
+200
+],
+"https://dukengn.github.io/Dog-facts-API/": [
+"ok",
+200
+],
+"https://dummyimage.com/": [
+"ok",
+200
+],
+"https://dummyjson.com/": [
+"ok",
+200
+],
+"https://dummyproducts-api.herokuapp.com/": [
+"giu",
+404
+],
+"https://dunkapi.com/docs": [
+"ok",
+200
+],
+"https://duply.co/docs#getting-started-api": [
+"giu",
+404
+],
+"https://dwd.api.bund.dev/": [
+"ok",
+200
+],
+"https://dymo.tpeoficial.com/": [
+"ok",
+200
+],
+"https://dynapictures.com/docs/": [
+"ok",
+200
+],
+"https://earningsfeed.com/api": [
+"ok",
+200
+],
+"https://earthquake.usgs.gov/fdsnws/event/1/": [
+"ok",
+200
+],
+"https://echoes.soferity.com": [
+"ok",
+200
+],
+"https://econpulse.io": [
+"ok",
+200
+],
+"https://ecourtsindia.com/api": [
+"ok",
+200
+],
+"https://edgrapi.com/docs": [
+"ok",
+200
+],
+"https://editalmd.com/api/": [
+"ok",
+200
+],
+"https://editor.codecogs.com/docs/4-LaTeX_rendering.php": [
+"ok",
+200
+],
+"https://editpdf.tools/compress-pdf-api": [
+"ok",
+200
+],
+"https://edmedprices.com/assistants": [
+"ok",
+200
+],
+"https://eeemoji.com/api": [
+"protetta",
+429
+],
+"https://egctracker.com/docs": [
+"ok",
+200
+],
+"https://eidosspeech.xyz": [
+"ok",
+200
+],
+"https://eightballapi.com/": [
+"giu",
+"connessione"
+],
+"https://einvoiceengine.com/docs/quickstart": [
+"ok",
+200
+],
+"https://einvoicelint.com/#api": [
+"ok",
+200
+],
+"https://eklitre.pk/data/": [
+"ok",
+200
+],
+"https://election.org/data/api": [
+"ok",
+200
+],
+"https://email-spam-tester.com/api-docs/": [
+"ok",
+200
+],
+"https://email.lifestep.io": [
+"ok",
+200
+],
+"https://emaildomaincheck.com/email-api": [
+"ok",
+200
+],
+"https://emailit.com/docs/api-reference/": [
+"ok",
+200
+],
+"https://emailverifier.dev/docs/api": [
+"ok",
+200
+],
+"https://emel.city-platform.com/opendata/": [
+"giu",
+"timeout"
+],
+"https://emissaoja.com.br/docs/": [
+"ok",
+200
+],
+"https://en.fofa.info/api": [
+"ok",
+200
+],
+"https://en.ilmatieteenlaitos.fi/open-data": [
+"ok",
+200
+],
+"https://en.mailsenpai.com/dns-check-api/": [
+"ok",
+200
+],
+"https://en.wiktionary.org/w/api.php": [
+"ok",
+200
+],
+"https://endoflife.date/docs/api": [
+"ok",
+200
+],
+"https://enterno.io/en/api-docs": [
+"ok",
+200
+],
+"https://eodhd.com/": [
+"ok",
+200
+],
+"https://eosl.ai/api/": [
+"ok",
+200
+],
+"https://erstat.ca/developers": [
+"ok",
+200
+],
+"https://esi.evetech.net/ui": [
+"ok",
+200
+],
+"https://espressomap.app/agents": [
+"ok",
+200
+],
+"https://estimatetax.net/api/": [
+"ok",
+200
+],
+"https://etherscan.io/apis": [
+"protetta",
+403
+],
+"https://europepmc.org/RestfulWebService": [
+"protetta",
+403
+],
+"https://eurovalidate.com": [
+"ok",
+200
+],
+"https://ev-charging-stations-api.vercel.app/docs": [
+"ok",
+200
+],
+"https://eva.pingutil.com/": [
+"ok",
+200
+],
+"https://eventcompletion.com/agents": [
+"ok",
+200
+],
+"https://everynursejob.com/api-docs/": [
+"ok",
+200
+],
+"https://everyversion.net/api/": [
+"ok",
+200
+],
+"https://evilinsult.com/api": [
+"ok",
+200
+],
+"https://exactcup.github.io/api/": [
+"ok",
+200
+],
+"https://exchangerate.dev/docs": [
+"ok",
+200
+],
+"https://exchangerate.host": [
+"ok",
+200
+],
+"https://exchangeratesapi.io": [
+"ok",
+200
+],
+"https://excuser.herokuapp.com/": [
+"giu",
+404
+],
+"https://explore.data.parliament.uk/?learnmore=Members": [
+"ok",
+200
+],
+"https://extendsclass.com/json-storage.html": [
+"ok",
+200
+],
+"https://f1api.dev": [
+"ok",
+200
+],
+"https://faceapi.hirak.site/": [
+"protetta",
+401
+],
+"https://fairbill.nuttakul-sv.workers.dev/": [
+"ok",
+200
+],
+"https://fake-email.pro/api/docs": [
+"ok",
+200
+],
+"https://fakejson.com": [
+"ok",
+301
+],
+"https://fakenamely.com/api": [
+"ok",
+200
+],
+"https://fakerapi.it/en": [
+"ok",
+200
+],
+"https://fakestoreapi.com/": [
+"ok",
+200
+],
+"https://fakexlab.com/fake-data-api/": [
+"ok",
+200
+],
+"https://fanlinewire.com/docs": [
+"ok",
+200
+],
+"https://fastballapi.com/docs": [
+"ok",
+200
+],
+"https://fastsocial.co/instagram-api/docs": [
+"ok",
+200
+],
+"https://favicon.im": [
+"ok",
+200
+],
+"https://favicondl.com/documentation.html": [
+"ok",
+200
+],
+"https://favqs.com/api": [
+"protetta",
+403
+],
+"https://faxforagents.com/docs/": [
+"ok",
+200
+],
+"https://fdc.nal.usda.gov/": [
+"ok",
+200
+],
+"https://feriadosapi.com": [
+"ok",
+200
+],
+"https://fertilityclinics.fyi/developers": [
+"ok",
+200
+],
+"https://feutex.com/developers/api-reference/": [
+"ok",
+200
+],
+"https://ffxivcollect.com/": [
+"ok",
+200
+],
+"https://fiberup.app/data/": [
+"ok",
+200
+],
+"https://filingfirehose.com": [
+"ok",
+200
+],
+"https://fillerlists.com/data": [
+"ok",
+200
+],
+"https://filmstills.io/docs/api": [
+"ok",
+200
+],
+"https://filterlists.com": [
+"ok",
+200
+],
+"https://finage.co.uk": [
+"ok",
+200
+],
+"https://finalspaceapi.com/docs/": [
+"ok",
+200
+],
+"https://financeclearly.com/tax-rates-api/": [
+"giu",
+"connessione"
+],
+"https://financialdata.net/": [
+"protetta",
+403
+],
+"https://findlocal.community/docs": [
+"ok",
+200
+],
+"https://findsaunaplunge.com/api/": [
+"ok",
+200
+],
+"https://findwork.dev/developers/": [
+"ok",
+200
+],
+"https://fineprintanalytics.com/api": [
+"ok",
+200
+],
+"https://finlight.me": [
+"ok",
+200
+],
+"https://finnhub.io/docs/api": [
+"ok",
+200
+],
+"https://firebase.google.com/docs": [
+"ok",
+200
+],
+"https://firmbase.be/en/api/docs": [
+"ok",
+200
+],
+"https://fiscaldata.treasury.gov/api-documentation/": [
+"ok",
+200
+],
+"https://fishfish.gg/": [
+"ok",
+200
+],
+"https://fixer.io": [
+"ok",
+200
+],
+"https://fixragent.com/docs": [
+"ok",
+200
+],
+"https://flakyapi.dev": [
+"ok",
+200
+],
+"https://flatmark.dev/docs": [
+"giu",
+"connessione"
+],
+"https://flightrecorder.getingeniousai.com/openapi.json": [
+"ok",
+200
+],
+"https://floorguard-kappa.vercel.app/api/": [
+"ok",
+200
+],
+"https://flyitalyadsb.com/en/data/api/docs/": [
+"ok",
+200
+],
+"https://folderwijzer.nl/folder-api/": [
+"ok",
+200
+],
+"https://fontdownloader.org/#API": [
+"ok",
+200
+],
+"https://food-info.org/developer": [
+"protetta",
+403
+],
+"https://football-api.yuvron.online/reference": [
+"ok",
+200
+],
+"https://footballoddsapi.com/#docs": [
+"ok",
+200
+],
+"https://formatjet.com/docs": [
+"ok",
+200
+],
+"https://formulae.brew.sh/api/": [
+"ok",
+200
+],
+"https://fortnitetracker.com/site-api": [
+"protetta",
+403
+],
+"https://fourtonfish.com/project/hellosalut-api/": [
+"ok",
+200
+],
+"https://framejet.dev/docs": [
+"ok",
+200
+],
+"https://frankfurter.dev": [
+"ok",
+200
+],
+"https://fraudcoins.com/data/": [
+"ok",
+200
+],
+"https://fred.stlouisfed.org/docs/api/fred/": [
+"ok",
+200
+],
+"https://freecurrencyapi.com": [
+"ok",
+200
+],
+"https://freeforexapi.com/Home/Api": [
+"giu",
+522
+],
+"https://freegeoip.app/": [
+"ok",
+200
+],
+"https://freehire.dev/docs/api": [
+"ok",
+200
+],
+"https://freepik.com/api": [
+"protetta",
+403
+],
+"https://freeqrly.com/developers/": [
+"ok",
+200
+],
+"https://freerpc.com": [
+"ok",
+200
+],
+"https://freesound.org/docs/api/": [
+"ok",
+200
+],
+"https://freetender.net/developers": [
+"ok",
+200
+],
+"https://frontaccounting.com/fawiki/index.php?n=Devel.SimpleAPIModule": [
+"ok",
+200
+],
+"https://fruits-api.netlify.app/graphql": [
+"ok",
+200
+],
+"https://fulusly.soft9.us/developers": [
+"protetta",
+503
+],
+"https://fundbiz.co.uk/data/api/": [
+"ok",
+200
+],
+"https://fundingsignals.net/docs": [
+"ok",
+200
+],
+"https://fungenerators.com/api/facts/": [
+"ok",
+200
+],
+"https://futuresclock.com/en/data-methodology/#open-data": [
+"ok",
+200
+],
+"https://fxmacrodata.com": [
+"ok",
+200
+],
+"https://fxnewsbias.com/developers": [
+"ok",
+200
+],
+"https://fxpeek.com/en/api": [
+"ok",
+200
+],
+"https://fxratesapi.com/": [
+"ok",
+200
+],
+"https://fynepdf.com/developers/docs": [
+"ok",
+200
+],
+"https://gaduin.com/docs/api": [
+"ok",
+200
+],
+"https://galaxymovies.app/api/streaming-changes?provider=netflix": [
+"ok",
+200
+],
+"https://game.dientuductho.com/api": [
+"ok",
+200
+],
+"https://gameofthronesquotes.xyz/": [
+"ok",
+200
+],
+"https://gankdat.com/docs": [
+"ok",
+200
+],
+"https://gasrent.click/api.html": [
+"ok",
+200
+],
+"https://gate.wuqiongzhiwai.com/llms-check": [
+"ok",
+200
+],
+"https://gcrawlai.com": [
+"ok",
+200
+],
+"https://gdbrowser.com/api": [
+"protetta",
+403
+],
+"https://geiserx.github.io/Pumperly/reference/api/": [
+"ok",
+200
+],
+"https://gen.daydream.live/docs": [
+"ok",
+200
+],
+"https://gen.pro/docs#ai-agents": [
+"ok",
+200
+],
+"https://genderize.io": [
+"ok",
+200
+],
+"https://genmagic.co/developers": [
+"ok",
+200
+],
+"https://genshin.dev": [
+"ok",
+200
+],
+"https://geo.api.gouv.fr/adresse": [
+"ok",
+200
+],
+"https://geocode.xyz/api": [
+"ok",
+200
+],
+"https://geocodify.com/": [
+"ok",
+200
+],
+"https://geocoding.info/geocoding-api.aspx": [
+"ok",
+200
+],
+"https://geodata.gov.gr/en/": [
+"giu",
+"connessione"
+],
+"https://geodata.gov.hk/gs/": [
+"giu",
+"connessione"
+],
+"https://geographql.netlify.app": [
+"ok",
+200
+],
+"https://geokeo.com": [
+"ok",
+200
+],
+"https://geolocated.io/": [
+"ok",
+200
+],
+"https://geoscoreapi.com": [
+"ok",
+200
+],
+"https://getcloseknit.com/openapi.json": [
+"ok",
+200
+],
+"https://getdaleelak.com/en/api": [
+"ok",
+200
+],
+"https://getemboss.ai/docs": [
+"ok",
+200
+],
+"https://getextracto.dev": [
+"ok",
+200
+],
+"https://getfreecarcheck.co.uk/developers/docs": [
+"ok",
+200
+],
+"https://getlinkbunny.com/docs/placement-checker.md": [
+"ok",
+200
+],
+"https://getnamecheck.xyz/api/": [
+"ok",
+200
+],
+"https://getpantry.cloud/": [
+"ok",
+200
+],
+"https://getparceldata.com/api": [
+"ok",
+200
+],
+"https://getpocket.com/developer/": [
+"protetta",
+503
+],
+"https://ghibliapi.vercel.app": [
+"ok",
+200
+],
+"https://ghost.org/": [
+"ok",
+200
+],
+"https://gis.ducks.org/datasets/du-university-chapters/api": [
+"ok",
+200
+],
+"https://gita-api.vercel.app": [
+"ok",
+200
+],
+"https://github-contributions.vercel.app": [
+"ok",
+200
+],
+"https://github.blog/2011-11-10-git-io-github-url-shortener/": [
+"ok",
+200
+],
+"https://github.com/0x0is1/lowy-index-api-docs": [
+"ok",
+200
+],
+"https://github.com/15Dkatz/official_joke_api": [
+"ok",
+200
+],
+"https://github.com/1pt-co/api/blob/main/README.md": [
+"ok",
+200
+],
+"https://github.com/4chan/4chan-API": [
+"ok",
+200
+],
+"https://github.com/AIYIXIU/asianscore-xg-ledger-dataset": [
+"ok",
+200
+],
+"https://github.com/AniList/ApiV2-GraphQL-Docs": [
+"ok",
+200
+],
+"https://github.com/Cgboal/SonarSearch": [
+"ok",
+200
+],
+"https://github.com/ChelseaKR/gtfs-scorecard/blob/main/docs/api.md": [
+"ok",
+200
+],
+"https://github.com/CrossRef/rest-api-doc": [
+"ok",
+200
+],
+"https://github.com/D3vd/Meme_Api": [
+"ok",
+200
+],
+"https://github.com/Dehash-lt/api": [
+"giu",
+404
+],
+"https://github.com/DenverCoder1/readme-typing-svg": [
+"ok",
+200
+],
+"https://github.com/DiljotSG/MCU-Countdown": [
+"ok",
+200
+],
+"https://github.com/DiljotSG/MCU-Countdown/blob/develop/docs/API.md": [
+"ok",
+200
+],
+"https://github.com/EverexIO/Ethplorer/wiki/Ethplorer-API": [
+"ok",
+200
+],
+"https://github.com/F4R4N/movie-quote/": [
+"ok",
+200
+],
+"https://github.com/FayasNoushad/Short-Link-API": [
+"giu",
+404
+],
+"https://github.com/FranP-code/API-Times-Adder": [
+"ok",
+200
+],
+"https://github.com/GurbaniNow/api": [
+"giu",
+404
+],
+"https://github.com/HVTranslators/high-valyrian-api": [
+"ok",
+200
+],
+"https://github.com/HackerNews/API": [
+"ok",
+200
+],
+"https://github.com/Hipo/university-domains-list": [
+"ok",
+200
+],
+"https://github.com/IcaliaLabs/sepomex": [
+"ok",
+200
+],
+"https://github.com/IntelligenceX/SDK/blob/master/Intelligence%20X%20API.pdf": [
+"ok",
+200
+],
+"https://github.com/Jaagrav/CodeX": [
+"ok",
+200
+],
+"https://github.com/Jacobbrewer1/f1-data": [
+"ok",
+200
+],
+"https://github.com/Jacobbrewer1/golf-data-docs": [
+"ok",
+200
+],
+"https://github.com/JessVel/sakura-card-captor-api": [
+"ok",
+200
+],
+"https://github.com/Kirazul/Verome-API": [
+"ok",
+200
+],
+"https://github.com/M-Media-Group/Cartes.io/wiki/API": [
+"ok",
+200
+],
+"https://github.com/Medium/medium-api-docs": [
+"ok",
+200
+],
+"https://github.com/Phineas/lanyard": [
+"ok",
+200
+],
+"https://github.com/Real-time-finance/finance-websocket-API/": [
+"ok",
+200
+],
+"https://github.com/RealSinaSnp/FileUp": [
+"ok",
+200
+],
+"https://github.com/RocktimSaikia/anime-chan": [
+"ok",
+200
+],
+"https://github.com/SaltyTaro/vessel-check-api": [
+"ok",
+200
+],
+"https://github.com/Simperfy/Covid-19-API-Philippines-DOH": [
+"ok",
+200
+],
+"https://github.com/Skillzdunya/jobs-api": [
+"ok",
+200
+],
+"https://github.com/Smithsonian/smithsonian-openaccess": [
+"ok",
+200
+],
+"https://github.com/SolvoHQ/openunfurl": [
+"ok",
+200
+],
+"https://github.com/SpEcHiDe/IMDbOT": [
+"ok",
+200
+],
+"https://github.com/Thatskat/southpark-quotes-api": [
+"ok",
+200
+],
+"https://github.com/Tintin-Intellegence-Limited/us-liquor-license-applications#free-json-api": [
+"ok",
+200
+],
+"https://github.com/aguedo/idgen": [
+"ok",
+200
+],
+"https://github.com/andyklimczak/TheReportOfTheWeek-API": [
+"ok",
+200
+],
+"https://github.com/anuraghazra/github-readme-stats": [
+"ok",
+200
+],
+"https://github.com/arufars/api-blue-archive": [
+"ok",
+200
+],
+"https://github.com/azharimm/football-standings-api": [
+"ok",
+200
+],
+"https://github.com/azharimm/phone-specs-api": [
+"ok",
+200
+],
+"https://github.com/bartervg/barter.vg/wiki": [
+"ok",
+200
+],
+"https://github.com/beanboi7/yomomma-apiv2": [
+"ok",
+200
+],
+"https://github.com/beihaili/Get-Started-with-Web3/blob/main/docs/api.md": [
+"ok",
+200
+],
+"https://github.com/binance/binance-spot-api-docs": [
+"ok",
+200
+],
+"https://github.com/btcid/indodax-official-api-docs": [
+"ok",
+200
+],
+"https://github.com/burhanuday/cors-proxy": [
+"ok",
+200
+],
+"https://github.com/cheatsnake/emojihub": [
+"ok",
+200
+],
+"https://github.com/cheatsnake/shadify": [
+"ok",
+200
+],
+"https://github.com/cmccandless/license-api/blob/master/README.md": [
+"ok",
+200
+],
+"https://github.com/cyberboysumanjay/GaanaAPI": [
+"ok",
+200
+],
+"https://github.com/cyberboysumanjay/Inshorts-News-API": [
+"ok",
+200
+],
+"https://github.com/cyberboysumanjay/JioSaavnAPI": [
+"ok",
+200
+],
+"https://github.com/dangduycuong/vietnamese-food-api": [
+"ok",
+200
+],
+"https://github.com/davemachado/public-api": [
+"ok",
+200
+],
+"https://github.com/deltadex7/puyodb-api-deno": [
+"ok",
+200
+],
+"https://github.com/derhuerst/vbb-rest/blob/3/docs/index.md": [
+"ok",
+200
+],
+"https://github.com/didadadida93/autochess-vng-api": [
+"ok",
+200
+],
+"https://github.com/doocts/iiinu-dog-breeds-api/blob/main/docs/api.md": [
+"ok",
+200
+],
+"https://github.com/dotcomjack/the-deploy-log": [
+"ok",
+200
+],
+"https://github.com/egno/work-calendar": [
+"ok",
+200
+],
+"https://github.com/elizabethadegbaju/remotecalc": [
+"ok",
+200
+],
+"https://github.com/evz/tacofancy-api": [
+"ok",
+200
+],
+"https://github.com/fasuizu-br/brainiall-transcription-skill": [
+"giu",
+404
+],
+"https://github.com/favware/graphql-pokemon": [
+"ok",
+200
+],
+"https://github.com/fawazahmed0/cloudflare-trace-api": [
+"ok",
+200
+],
+"https://github.com/fawazahmed0/currency-api#readme": [
+"ok",
+200
+],
+"https://github.com/fawazahmed0/quran-api#readme": [
+"ok",
+200
+],
+"https://github.com/fawazsullia/password-generator/": [
+"ok",
+200
+],
+"https://github.com/fedeperin/potterapi": [
+"ok",
+200
+],
+"https://github.com/feedbin/feedbin-api": [
+"ok",
+200
+],
+"https://github.com/fingerprintjs/aev": [
+"ok",
+200
+],
+"https://github.com/fingerprintjs/botd": [
+"ok",
+200
+],
+"https://github.com/fisenkodv/dictum": [
+"ok",
+200
+],
+"https://github.com/gadael/icsdb": [
+"ok",
+200
+],
+"https://github.com/gadhagod/Hyrule-Compendium-API": [
+"ok",
+200
+],
+"https://github.com/geektao1024/social-media-image-sizes#json-over-http": [
+"ok",
+200
+],
+"https://github.com/hanchenxing1/outfit-showcase-card-api": [
+"ok",
+200
+],
+"https://github.com/harvardartmuseums/api-docs": [
+"ok",
+200
+],
+"https://github.com/henu-wang/keeprule-api": [
+"giu",
+404
+],
+"https://github.com/hexpm/specifications": [
+"ok",
+200
+],
+"https://github.com/humora2504/eu-vat-by-commodity-code": [
+"ok",
+200
+],
+"https://github.com/idigbio/idigbio-search-api/wiki": [
+"ok",
+200
+],
+"https://github.com/inspirehep/rest-api-doc": [
+"ok",
+200
+],
+"https://github.com/jamesseanwright/ron-swanson-quotes#ron-swanson-quotes-api": [
+"ok",
+200
+],
+"https://github.com/jsdelivr/data.jsdelivr.com": [
+"ok",
+200
+],
+"https://github.com/juliayxhuang/florida-man-api#readme": [
+"ok",
+200
+],
+"https://github.com/kamikazechaser/administrative-divisions-db": [
+"ok",
+200
+],
+"https://github.com/kaustubhk24/Indian-Banks-Data": [
+"ok",
+200
+],
+"https://github.com/khrlanamm/buku-indonesia#api": [
+"ok",
+200
+],
+"https://github.com/lennertVanSever/graphcountries": [
+"ok",
+200
+],
+"https://github.com/letsvalidate/api": [
+"ok",
+200
+],
+"https://github.com/lukePeavey/quotable": [
+"ok",
+200
+],
+"https://github.com/mathdroid/covid-19-api": [
+"ok",
+200
+],
+"https://github.com/mazipan/graphql-pokeapi": [
+"ok",
+200
+],
+"https://github.com/melpon/wandbox/blob/master/kennel2/API.rst": [
+"giu",
+404
+],
+"https://github.com/movebank/movebank-api-doc": [
+"ok",
+200
+],
+"https://github.com/mozilla/http-observatory/blob/master/httpobs/docs/api.md": [
+"ok",
+200
+],
+"https://github.com/mozilla/tls-observatory#api-endpoints": [
+"ok",
+200
+],
+"https://github.com/npm/registry/blob/master/docs/REGISTRY-API.md": [
+"ok",
+200
+],
+"https://github.com/onyx-digital-holdings/us-payroll-compliance-data": [
+"ok",
+200
+],
+"https://github.com/ookii-tsuki/yomi": [
+"ok",
+200
+],
+"https://github.com/opendata-stuttgart/meta/wiki/EN-APIs": [
+"ok",
+200
+],
+"https://github.com/peleda-app/favicons/blob/main/docs/API.md": [
+"giu",
+404
+],
+"https://github.com/polarspetroll/EscapeAPI": [
+"ok",
+200
+],
+"https://github.com/polarspetroll/ciprand": [
+"ok",
+200
+],
+"https://github.com/r-spacex/SpaceX-API": [
+"ok",
+200
+],
+"https://github.com/rahiakil/agents-unite": [
+"ok",
+200
+],
+"https://github.com/robertoduessmann/weather-api": [
+"ok",
+200
+],
+"https://github.com/robvanbakel/gotiny-api": [
+"ok",
+200
+],
+"https://github.com/rubensayshi/gw2spidy/wiki": [
+"ok",
+200
+],
+"https://github.com/sameerkumar18/corporate-bs-generator-api": [
+"ok",
+200
+],
+"https://github.com/sameerkumar18/geek-joke-api": [
+"ok",
+200
+],
+"https://github.com/shadowoff09/lucifer-quotes": [
+"ok",
+200
+],
+"https://github.com/shadowoff09/strangerthings-quotes": [
+"ok",
+200
+],
+"https://github.com/shevabam/breaking-bad-quotes": [
+"ok",
+200
+],
+"https://github.com/skolakoda/programming-quotes-api": [
+"ok",
+200
+],
+"https://github.com/skywave/KV78Turbo-OVAPI/wiki": [
+"ok",
+200
+],
+"https://github.com/slftool/slftool.github.io/blob/master/API.md": [
+"ok",
+200
+],
+"https://github.com/ssllabs/ssllabs-scan/blob/master/ssllabs-api-docs-v3.md": [
+"ok",
+200
+],
+"https://github.com/surhud004/Foodish#readme": [
+"ok",
+200
+],
+"https://github.com/theIYD/NaMoMemes": [
+"ok",
+200
+],
+"https://github.com/theodinproject": [
+"ok",
+200
+],
+"https://github.com/theoldreader/api": [
+"ok",
+200
+],
+"https://github.com/thm/uinames": [
+"ok",
+200
+],
+"https://github.com/thundercomb/poetrydb#readme": [
+"ok",
+200
+],
+"https://github.com/tlcheah2/stoic-quote-lambda-public-api": [
+"ok",
+200
+],
+"https://github.com/tobachat/whatsapp-api-rates#json": [
+"ok",
+200
+],
+"https://github.com/transitland/transitland-datastore/blob/master/README.md#api-endpoints": [
+"ok",
+200
+],
+"https://github.com/trifectasignals/fear-gauge-feed": [
+"ok",
+200
+],
+"https://github.com/trifectasignals/oscillator-feed": [
+"ok",
+200
+],
+"https://github.com/wgenial/cartrolandofc": [
+"ok",
+200
+],
+"https://github.com/wh-iterabb-it/meowfacts": [
+"ok",
+200
+],
+"https://github.com/workforce-data-initiative/skills-api/wiki/API-Overview": [
+"ok",
+200
+],
+"https://github.com/yogeshwaran01/web-series-quotes": [
+"ok",
+200
+],
+"https://github.com/ywalia01/dune-api": [
+"ok",
+200
+],
+"https://githubtrends.app/api/": [
+"ok",
+200
+],
+"https://gitlab.com/dword4/nhlapi": [
+"ok",
+200
+],
+"https://glazeddata.com/rent-limits/api/": [
+"ok",
+200
+],
+"https://global.si5.com.br/documentacao": [
+"ok",
+200
+],
+"https://glowjakt.se/openapi.json": [
+"ok",
+200
+],
+"https://gnews.io/": [
+"ok",
+200
+],
+"https://go.dev/ref/mod#goproxy-protocol": [
+"ok",
+200
+],
+"https://gofile.io/api": [
+"ok",
+200
+],
+"https://goldbean-api.xyz/docs": [
+"giu",
+404
+],
+"https://goldprice.dev/docs": [
+"ok",
+200
+],
+"https://goldprice.earth/api": [
+"ok",
+200
+],
+"https://google.github.io/osv.dev/api/": [
+"ok",
+200
+],
+"https://gorest.co.in/": [
+"ok",
+200
+],
+"https://govseer.com/docs/api": [
+"ok",
+200
+],
+"https://graphql.bitquery.io/ide": [
+"ok",
+200
+],
+"https://graphql.jobs/docs/api/": [
+"giu",
+"connessione"
+],
+"https://graphql.org/swapi-graphql": [
+"ok",
+200
+],
+"https://greenlitbooks.com/developers": [
+"ok",
+200
+],
+"https://grid-hub.app/developers": [
+"ok",
+200
+],
+"https://grid.rebase.energy/docs/v1": [
+"ok",
+200
+],
+"https://gridvigil.com/developers": [
+"ok",
+200
+],
+"https://grizzlybulls.com/economic-data-api": [
+"ok",
+200
+],
+"https://groundsocial.dev/docs": [
+"ok",
+200
+],
+"https://gruenstromindex.de/": [
+"ok",
+200
+],
+"https://gst-hsn-sac-api.vercel.app/docs": [
+"ok",
+200
+],
+"https://guides.dataverse.org/en/latest/api/search.html": [
+"ok",
+200
+],
+"https://guides.rubygems.org/rubygems-org-api/": [
+"ok",
+200
+],
+"https://guild.tradeuniquecapital.com/api": [
+"giu",
+"certificato"
+],
+"https://gurbanisoul.com/en/developers": [
+"ok",
+200
+],
+"https://gutendex.com/": [
+"ok",
+200
+],
+"https://gyazo.com/api/docs": [
+"ok",
+200
+],
+"https://gzw-data.vercel.app/docs/": [
+"ok",
+200
+],
+"https://habil-api.mute-bush-e248.workers.dev/docs": [
+"ok",
+200
+],
+"https://hacker-news.firebaseio.com/v0/maxitem.json": [
+"ok",
+200
+],
+"https://hackmyip.com/api": [
+"ok",
+200
+],
+"https://hail-history-noaa.netlify.app/api-docs.html": [
+"ok",
+200
+],
+"https://hailtrades.com/for-agents": [
+"ok",
+200
+],
+"https://handbook.opendata.swiss/de/content/nutzen/api-nutzen.html": [
+"ok",
+200
+],
+"https://handlesapi.com/docs": [
+"ok",
+200
+],
+"https://happyai.today/developers/": [
+"ok",
+200
+],
+"https://hashable.space/pages/api/": [
+"giu",
+"certificato"
+],
+"https://hashnode.com": [
+"ok",
+200
+],
+"https://hasura.io/opensource/": [
+"ok",
+200
+],
+"https://haulierscope.co.uk/developers": [
+"ok",
+200
+],
+"https://haveibeenpwned.com/API/v3": [
+"ok",
+200
+],
+"https://healthyfastfood.org/developers": [
+"ok",
+200
+],
+"https://hearthis.at/api/": [
+"ok",
+200
+],
+"https://helious.io/developers/": [
+"ok",
+200
+],
+"https://helipaddy.com/api/": [
+"ok",
+200
+],
+"https://help.geoiphub.com/docs/api": [
+"ok",
+200
+],
+"https://hexplace.org/developers/": [
+"protetta",
+403
+],
+"https://heyresearch.xyz/developers": [
+"ok",
+200
+],
+"https://hgbrasil.com/status/weather": [
+"ok",
+200
+],
+"https://himalayas.app/api": [
+"ok",
+200
+],
+"https://himaxym.com/developers": [
+"ok",
+200
+],
+"https://hindi-quotes.vercel.app/": [
+"protetta",
+403
+],
+"https://hipsum.co": [
+"ok",
+200
+],
+"https://hirelayer.co/api-docs": [
+"ok",
+200
+],
+"https://hol.org/docs/registry-broker/": [
+"ok",
+200
+],
+"https://holidayapi.com/": [
+"ok",
+200
+],
+"https://holidayexplore.com/api-docs/": [
+"ok",
+200
+],
+"https://hollandparkcap.com/holding-difficulty-index": [
+"ok",
+200
+],
+"https://hormuz.data-tracking.net/llms.txt": [
+"ok",
+200
+],
+"https://horoscope.deckaura.com": [
+"ok",
+200
+],
+"https://host-t.com": [
+"ok",
+200
+],
+"https://host.io": [
+"ok",
+200
+],
+"https://hostdealradar.com/ai/": [
+"ok",
+200
+],
+"https://hostdefi.com/docs/api/": [
+"ok",
+200
+],
+"https://hotstoks.com": [
+"ok",
+200
+],
+"https://hourora.app/en/developers": [
+"giu",
+404
+],
+"https://housingfeed.com/docs": [
+"ok",
+200
+],
+"https://hp-api.herokuapp.com/": [
+"giu",
+404
+],
+"https://hri.fi/en_gb/": [
+"protetta",
+403
+],
+"https://html2pdf.app/": [
+"ok",
+200
+],
+"https://http.cat/": [
+"ok",
+200
+],
+"https://http.dog/": [
+"ok",
+200
+],
+"https://http2.pro/doc/api": [
+"ok",
+200
+],
+"https://httpbin.org/": [
+"ok",
+200
+],
+"https://hub.openapihub.com/": [
+"ok",
+200
+],
+"https://huggingface.co": [
+"ok",
+200
+],
+"https://humorapi.com": [
+"ok",
+200
+],
+"https://hundredthrun-compute-desk.pages.dev/open-data": [
+"ok",
+200
+],
+"https://hunter.io/api": [
+"ok",
+200
+],
+"https://huobiapi.github.io/docs/spot/v1/en/": [
+"ok",
+200
+],
+"https://hyperserve.io/": [
+"ok",
+200
+],
+"https://hytale-api.com/": [
+"ok",
+200
+],
+"https://hytale.one/developers": [
+"ok",
+200
+],
+"https://i6eal.de/en/tools/data/": [
+"ok",
+200
+],
+"https://iban-analyzer.com/free-iban-api": [
+"ok",
+200
+],
+"https://ibanforge.com/docs": [
+"ok",
+200
+],
+"https://icanhazdadjoke.com/api": [
+"ok",
+200
+],
+"https://icanhazepoch.com": [
+"ok",
+200
+],
+"https://icon.horse": [
+"ok",
+200
+],
+"https://iconify.design/docs/api/": [
+"ok",
+200
+],
+"https://idphotosnap.com/api/specs": [
+"ok",
+200
+],
+"https://iexcloud.io/docs/api/": [
+"giu",
+"timeout"
+],
+"https://iextrading.com/developer/": [
+"ok",
+200
+],
+"https://ilmenite.dev/docs": [
+"ok",
+200
+],
+"https://imagg.cc/api/": [
+"ok",
+200
+],
+"https://imagga.com/": [
+"ok",
+200
+],
+"https://imdb-api.com/": [
+"giu",
+"connessione"
+],
+"https://img.icons8.com/": [
+"ok",
+200
+],
+"https://imgflip.com/api": [
+"ok",
+200
+],
+"https://immoanalyse.pro/api-docs": [
+"ok",
+200
+],
+"https://improvmx.com/api": [
+"ok",
+200
+],
+"https://imsea.herokuapp.com/": [
+"giu",
+404
+],
+"https://inboxsink.com/docs": [
+"ok",
+200
+],
+"https://index.commoncrawl.org/": [
+"ok",
+200
+],
+"https://indexagentica.com/agents/": [
+"ok",
+200
+],
+"https://india-gi-tags-api.vercel.app/docs": [
+"ok",
+200
+],
+"https://india-lgd-index-api.vercel.app/docs": [
+"ok",
+200
+],
+"https://indianpincode.com/": [
+"giu",
+"certificato"
+],
+"https://indiarestros.com/api/docs": [
+"ok",
+200
+],
+"https://inferindex.dev/en/api": [
+"ok",
+200
+],
+"https://info.arxiv.org/help/api/user-manual.html": [
+"ok",
+200
+],
+"https://infranode.dev": [
+"ok",
+200
+],
+"https://infura.io/product/ethereum": [
+"ok",
+200
+],
+"https://inspiration.goprogram.ai/docs/": [
+"giu",
+"connessione"
+],
+"https://instatus.com/help/api": [
+"ok",
+200
+],
+"https://intel.degenscan.io/carry": [
+"ok",
+200
+],
+"https://intel.degenscan.io/docs": [
+"ok",
+200
+],
+"https://intel.fencer.dev/docs": [
+"ok",
+200
+],
+"https://intel.twzrd.xyz": [
+"ok",
+200
+],
+"https://internetaesthetics.com/agents/#files": [
+"ok",
+200
+],
+"https://internetdb.shodan.io/docs": [
+"ok",
+200
+],
+"https://interpol.api.bund.dev/": [
+"ok",
+200
+],
+"https://intrinio.com/": [
+"ok",
+200
+],
+"https://investboard.com/calculators/api": [
+"ok",
+200
+],
+"https://invoicein.peculiar.systems/": [
+"ok",
+200
+],
+"https://invovate.com/api": [
+"ok",
+200
+],
+"https://invowerk.dev/docs": [
+"ok",
+200
+],
+"https://ip-api.com/docs": [
+"ok",
+200
+],
+"https://ip-api.io": [
+"ok",
+200
+],
+"https://ip-fast.com/docs/": [
+"ok",
+200
+],
+"https://ip.app": [
+"ok",
+200
+],
+"https://ip.tn3w.dev/docs": [
+"ok",
+200
+],
+"https://ip2country.info": [
+"ok",
+200
+],
+"https://ip2geo.dev": [
+"ok",
+200
+],
+"https://ip99.com/api": [
+"ok",
+200
+],
+"https://ipapi.co/": [
+"ok",
+200
+],
+"https://ipapi.co/api/#introduction": [
+"ok",
+200
+],
+"https://ipapi.com/": [
+"ok",
+200
+],
+"https://ipapi.is/developers.html": [
+"ok",
+200
+],
+"https://ipasis.com/docs": [
+"ok",
+200
+],
+"https://ipfind.io": [
+"protetta",
+403
+],
+"https://ipfinder.io/": [
+"ok",
+200
+],
+"https://ipgeolocationapi.com/": [
+"ok",
+200
+],
+"https://ipgeolocationapi.io/docs": [
+"giu",
+521
+],
+"https://ipguardian.net/docs": [
+"ok",
+200
+],
+"https://ipidb.com/docs": [
+"ok",
+200
+],
+"https://ipinfo.io/": [
+"ok",
+200
+],
+"https://ipinfo.io/developers": [
+"ok",
+200
+],
+"https://ipkit.dev/docs": [
+"ok",
+200
+],
+"https://iplocation.hirak.site/": [
+"ok",
+200
+],
+"https://iplogs.com/docs": [
+"ok",
+200
+],
+"https://ipscanner.io/api-documentation": [
+"ok",
+200
+],
+"https://ipsnapshot.com/ip-lookup-api": [
+"ok",
+200
+],
+"https://ipstack.com/": [
+"ok",
+200
+],
+"https://ipv4.fr/docs.html": [
+"ok",
+200
+],
+"https://ipwhois.io/documentation": [
+"ok",
+200
+],
+"https://ipwhois.net/blacklist/docs": [
+"ok",
+200
+],
+"https://irisnet.de/api/": [
+"giu",
+404
+],
+"https://ironfang.com/render/docs": [
+"ok",
+200
+],
+"https://isevenapi.xyz/": [
+"ok",
+200
+],
+"https://isgenai.com/api": [
+"protetta",
+503
+],
+"https://isitdownstatus.com": [
+"protetta",
+429
+],
+"https://isitsafetotravel.org/en/api/": [
+"ok",
+200
+],
+"https://ismalicious.com/api-docs": [
+"ok",
+200
+],
+"https://ismarketup.com/climate": [
+"ok",
+200
+],
+"https://iso3166-2-api.vercel.app/api": [
+"ok",
+200
+],
+"https://iso3166-updates.vercel.app/api": [
+"ok",
+200
+],
+"https://isro.vercel.app": [
+"ok",
+200
+],
+"https://itsthisforthat.com/api.php": [
+"giu",
+522
+],
+"https://itunes.apple.com/search?term=battisti&limit=1": [
+"ok",
+200
+],
+"https://jamframe.com/docs/api/": [
+"ok",
+200
+],
+"https://japan-places.local-connect-design.trade/": [
+"ok",
+200
+],
+"https://japanneighborhoods.com/developers": [
+"ok",
+200
+],
+"https://jaydemks.github.io/bidledger/api.html": [
+"ok",
+200
+],
+"https://jikan.moe": [
+"ok",
+200
+],
+"https://jina.ai": [
+"ok",
+200
+],
+"https://jobicy.com/jobs-rss-feed": [
+"ok",
+200
+],
+"https://jobopportunitiesapi.org/docs": [
+"ok",
+200
+],
+"https://jobsbylevel.com/developers": [
+"ok",
+200
+],
+"https://jobsglitch.com/developer": [
+"ok",
+200
+],
+"https://jobsuche.api.bund.dev/": [
+"ok",
+200
+],
+"https://jobven.com/docs/getting-started": [
+"ok",
+200
+],
+"https://join-lemmy.org/api/main": [
+"ok",
+200
+],
+"https://joint-research-centre.ec.europa.eu/pvgis-photovoltaic-geographical-information-system/getting-started-pvgis/api-non-interactive-service": [
+"ok",
+200
+],
+"https://jointextkit.com/docs": [
+"ok",
+200
+],
+"https://jokes.one/api/joke/": [
+"ok",
+200
+],
+"https://jooble.org/api/about": [
+"protetta",
+403
+],
+"https://json2jsonp.com/": [
+"ok",
+200
+],
+"https://json2video.com": [
+"ok",
+200
+],
+"https://jsonbin.io": [
+"ok",
+200
+],
+"https://jsondiff.tools/json-diff/#json-diff-api": [
+"ok",
+200
+],
+"https://jsonfabrica.com/docs/api-reference": [
+"ok",
+200
+],
+"https://jsoning.com/api/": [
+"ok",
+200
+],
+"https://jsonplaceholder.typicode.com": [
+"ok",
+200
+],
+"https://jsonplaceholder.typicode.com/todos/1": [
+"ok",
+200
+],
+"https://jstash.app/docs/": [
+"ok",
+200
+],
+"https://justmeme.wtf/api-docs": [
+"ok",
+200
+],
+"https://justtranscribe.ai/developers": [
+"ok",
+200
+],
+"https://k7labs.dev/dates/": [
+"ok",
+200
+],
+"https://kaijuconverter.com/api-docs": [
+"ok",
+200
+],
+"https://kalenderblick.de/api/": [
+"ok",
+200
+],
+"https://kanari.io/en/api": [
+"ok",
+200
+],
+"https://kanye.rest": [
+"ok",
+200
+],
+"https://kavel.readthedocs.io/": [
+"ok",
+200
+],
+"https://kdp-intelligence-api.vercel.app/docs": [
+"giu",
+404
+],
+"https://keen.io/": [
+"ok",
+200
+],
+"https://keyset.cloud/kurtaxe/api/": [
+"ok",
+200
+],
+"https://keyvalue.immanuel.co/": [
+"ok",
+200
+],
+"https://kickoffapi.com": [
+"ok",
+200
+],
+"https://kimiquotes.herokuapp.com/doc": [
+"giu",
+404
+],
+"https://kinopipe.com/docs": [
+"ok",
+200
+],
+"https://kiprio.com/ai-detect-api": [
+"ok",
+200
+],
+"https://kiprio.com/email-validation-api": [
+"ok",
+200
+],
+"https://kiprio.com/html-to-pdf-api": [
+"ok",
+200
+],
+"https://kiprio.com/ip-api": [
+"ok",
+200
+],
+"https://kiprio.com/og-api": [
+"ok",
+200
+],
+"https://kiprio.com/screenshot-api": [
+"ok",
+200
+],
+"https://kiprio.com/ssl-api": [
+"ok",
+200
+],
+"https://kiprio.com/v1/email-validate": [
+"giu",
+410
+],
+"https://kiprio.com/v1/postcode": [
+"giu",
+400
+],
+"https://kiprio.com/v1/translate": [
+"giu",
+410
+],
+"https://kitsu.docs.apiary.io/": [
+"protetta",
+403
+],
+"https://kontests.net/api": [
+"ok",
+200
+],
+"https://kontragentpro.ru/api/v2/docs": [
+"ok",
+200
+],
+"https://koubo-radar-ivory.vercel.app/agents/": [
+"ok",
+200
+],
+"https://krakenkeys.com/api-docs": [
+"ok",
+200
+],
+"https://kroki.io": [
+"ok",
+200
+],
+"https://ksefekburczymucha.pl/api/bank/": [
+"ok",
+200
+],
+"https://kvartiry-phuket.com/otkrytye-dannye/#english": [
+"ok",
+200
+],
+"https://l2calendar.com/api/servers": [
+"ok",
+200
+],
+"https://labelclerk.com/docs/": [
+"ok",
+200
+],
+"https://labelixa.com/docs/api": [
+"ok",
+200
+],
+"https://labs.ig.com/gettingstarted": [
+"ok",
+200
+],
+"https://lacuna.mergeinc.workers.dev/agents.md": [
+"ok",
+200
+],
+"https://lagrandecarte.fr/api-doc": [
+"ok",
+200
+],
+"https://langbly.com/docs": [
+"ok",
+200
+],
+"https://languagelayer.com/": [
+"ok",
+200
+],
+"https://lansary.com/agents/": [
+"ok",
+200
+],
+"https://latestat.com/api": [
+"ok",
+200
+],
+"https://launch.pics": [
+"ok",
+200
+],
+"https://launchlibrary.net/docs/1.3/api.html": [
+"ok",
+200
+],
+"https://laya.harshad.eu.org": [
+"ok",
+200
+],
+"https://lcboapi.com/": [
+"giu",
+"connessione"
+],
+"https://le-teen.com/api": [
+"ok",
+200
+],
+"https://leadgen.adrianhomelab.com/docs": [
+"ok",
+200
+],
+"https://leadmerlin.com/docs/": [
+"ok",
+200
+],
+"https://learn.microsoft.com/en-us/nuget/api/overview": [
+"ok",
+200
+],
+"https://leekcf-hinter-api.leekcf.workers.dev": [
+"ok",
+200
+],
+"https://legal.ge/api/openapi.json": [
+"ok",
+200
+],
+"https://letscountapi.com": [
+"giu",
+"connessione"
+],
+"https://lexifina.com/api/global-law": [
+"ok",
+200
+],
+"https://lhncbc.nlm.nih.gov/RxNav/APIs/RxNormAPIs.html": [
+"ok",
+200
+],
+"https://lianex.ai/developers": [
+"ok",
+200
+],
+"https://libraries.io/api": [
+"ok",
+200
+],
+"https://libretranslate.com/docs": [
+"ok",
+200
+],
+"https://lichess.org/api": [
+"ok",
+200
+],
+"https://liftradar.eu/api": [
+"ok",
+200
+],
+"https://lightningpdf.dev/docs": [
+"ok",
+200
+],
+"https://lineupatlas.com/en/data-partners": [
+"ok",
+200
+],
+"https://liquilens-undertow.com/developers/": [
+"ok",
+200
+],
+"https://liquilens.in/developers/": [
+"ok",
+200
+],
+"https://listenbrainz.readthedocs.io/en/latest/users/api/index.html": [
+"ok",
+200
+],
+"https://litport.net/docs/free-proxy-api": [
+"ok",
+200
+],
+"https://liveliness.neetix.in/api-reference": [
+"ok",
+200
+],
+"https://liveordown.com/developers": [
+"ok",
+200
+],
+"https://lix.li/api": [
+"ok",
+200
+],
+"https://llmlatency.dev/data": [
+"ok",
+200
+],
+"https://llmtr.com/docs/en/quickstart/": [
+"ok",
+200
+],
+"https://lob.com/": [
+"ok",
+200
+],
+"https://localbitcoins.com/api-docs/": [
+"giu",
+404
+],
+"https://localgov.jp/": [
+"protetta",
+503
+],
+"https://localscreenshot.com": [
+"ok",
+200
+],
+"https://locationiq.org/docs/": [
+"ok",
+200
+],
+"https://locio.com.au/docs/": [
+"ok",
+200
+],
+"https://locrank.com/api/": [
+"ok",
+200
+],
+"https://logoapi.sh/docs": [
+"ok",
+200
+],
+"https://logoapi.sh/favicon": [
+"ok",
+200
+],
+"https://logokit.com": [
+"ok",
+200
+],
+"https://logs.to/": [
+"ok",
+200
+],
+"https://longevityworldcup.com/api/data/athletes": [
+"ok",
+200
+],
+"https://lordicon.com/": [
+"ok",
+200
+],
+"https://lorem-api.com/": [
+"ok",
+200
+],
+"https://loremfile.dev/docs/manifest": [
+"ok",
+200
+],
+"https://lotterydata.io/": [
+"ok",
+200
+],
+"https://lottizen.com/api": [
+"ok",
+200
+],
+"https://loupe.legal/data#agents": [
+"ok",
+200
+],
+"https://lua-decompiler.ferib.dev/": [
+"giu",
+"connessione"
+],
+"https://lucasfox.dev/odds/docs/": [
+"giu",
+410
+],
+"https://lucyd.trade/api-docs": [
+"ok",
+200
+],
+"https://lumify.ai/docs": [
+"ok",
+200
+],
+"https://lurkapi.com/docs": [
+"ok",
+200
+],
+"https://lyricsfeast.com/charts-api.html": [
+"protetta",
+403
+],
+"https://lyricsovh.docs.apiary.io": [
+"protetta",
+403
+],
+"https://macaddress.io/api": [
+"giu",
+522
+],
+"https://macadress.com/mac-address-api": [
+"ok",
+200
+],
+"https://machinetutors.com/api": [
+"ok",
+200
+],
+"https://macrostrat.org/api": [
+"ok",
+200
+],
+"https://macvendorcheck.com/mac-address-lookup-api": [
+"ok",
+200
+],
+"https://madeonsol.com/developer": [
+"ok",
+200
+],
+"https://mailboxlayer.com": [
+"ok",
+200
+],
+"https://mailchimp.com/developer/": [
+"ok",
+200
+],
+"https://mailfornet.com/api": [
+"ok",
+200
+],
+"https://mailmint.app.mintapis.com/docs": [
+"ok",
+200
+],
+"https://mailsac.com/docs/api": [
+"ok",
+200
+],
+"https://mailtester.ninja/api/": [
+"ok",
+200
+],
+"https://mailtrap.io": [
+"ok",
+200
+],
+"https://major.io/icanhazip-com-faq/": [
+"ok",
+200
+],
+"https://makespdf.com/docs/api": [
+"ok",
+200
+],
+"https://maldatabase.com/api-doc.html": [
+"ok",
+200
+],
+"https://malshare.com/doc.php": [
+"ok",
+200
+],
+"https://malwagon.com/docs/api": [
+"giu",
+"connessione"
+],
+"https://mandateguard.getingeniousai.com/openapi.json": [
+"ok",
+200
+],
+"https://mandi-api.vercel.app/docs": [
+"ok",
+200
+],
+"https://manual.obis.org/access": [
+"ok",
+200
+],
+"https://map.longdo.com/docs/": [
+"ok",
+200
+],
+"https://mapaoswiatowa.pl/dla-deweloperow": [
+"ok",
+200
+],
+"https://mapatlas.eu/": [
+"ok",
+200
+],
+"https://mapbase.dev/": [
+"ok",
+200
+],
+"https://mapmira.com/docs/": [
+"ok",
+200
+],
+"https://mapricot.com/docs/": [
+"ok",
+200
+],
+"https://marginpad.io/free-crypto-api/": [
+"ok",
+200
+],
+"https://mario-kart-tour-api.herokuapp.com/": [
+"giu",
+404
+],
+"https://markbase.co": [
+"ok",
+200
+],
+"https://markerapi.com": [
+"ok",
+200
+],
+"https://marketsopen.today/datasets": [
+"ok",
+200
+],
+"https://marketstack.com/": [
+"ok",
+200
+],
+"https://maskbreak.com/api": [
+"ok",
+200
+],
+"https://matchwire.win/docs/": [
+"ok",
+200
+],
+"https://math.tools/api/numbers/": [
+"ok",
+200
+],
+"https://mcp.10ml.com/openapi.json": [
+"ok",
+200
+],
+"https://mediastack.com": [
+"ok",
+200
+],
+"https://medlineplus.gov/about/developers/geneticsdatafilesapi/": [
+"ok",
+200
+],
+"https://meducateapi.com/docs": [
+"ok",
+200
+],
+"https://meetkatalis.com/apis": [
+"ok",
+200
+],
+"https://mega.io/developers": [
+"ok",
+200
+],
+"https://meirra.com/api": [
+"ok",
+200
+],
+"https://meltema.com/docs": [
+"giu",
+"timeout"
+],
+"https://memecoin-launch-production.up.railway.app/api": [
+"ok",
+200
+],
+"https://memeidea.com/api/": [
+"ok",
+200
+],
+"https://mememaker.github.io/API/": [
+"ok",
+200
+],
+"https://memesio.com/developers/api": [
+"ok",
+200
+],
+"https://mempool.space/api": [
+"ok",
+200
+],
+"https://mercury.postlight.com/web-parser/": [
+"protetta",
+403
+],
+"https://meridian.mountainwave.ai/docs": [
+"ok",
+200
+],
+"https://messari.io/api": [
+"protetta",
+429
+],
+"https://messengerx.rtfd.io": [
+"ok",
+200
+],
+"https://metal-sentinel.com/endpoints": [
+"ok",
+200
+],
+"https://metmuseum.github.io/": [
+"ok",
+200
+],
+"https://miconvert.com/en/api-docs#marketplace": [
+"ok",
+200
+],
+"https://micro-jaymock.now.sh/": [
+"ok",
+200
+],
+"https://microenv.com/": [
+"ok",
+200
+],
+"https://microlink.io": [
+"ok",
+200
+],
+"https://microsaas-agent-api.vercel.app/openapi.json": [
+"protetta",
+403
+],
+"https://mineseedfinder.vercel.app/seedfinder": [
+"ok",
+200
+],
+"https://mobileapi.dev/docs/": [
+"ok",
+200
+],
+"https://mockae.com/": [
+"ok",
+200
+],
+"https://mockerito.com/?ref=public-api-lists": [
+"ok",
+200
+],
+"https://modelpartfinder.com/docs/api": [
+"giu",
+530
+],
+"https://moderatorlabs.com/docs": [
+"ok",
+200
+],
+"https://mojoauth.com": [
+"ok",
+200
+],
+"https://molicheck.com/api": [
+"ok",
+200
+],
+"https://monerometrics.net": [
+"ok",
+200
+],
+"https://monit.ly/api-docs": [
+"ok",
+200
+],
+"https://monitor-the-situation.com/developers": [
+"ok",
+200
+],
+"https://mono.co/": [
+"ok",
+200
+],
+"https://moradas.dev/docs": [
+"ok",
+200
+],
+"https://mortgagecalculator.me/developers": [
+"ok",
+200
+],
+"https://morvs.ai/api/": [
+"ok",
+200
+],
+"https://mostexpensivewatches.net/api": [
+"ok",
+200
+],
+"https://mothersdaycalendar.com/en/api/": [
+"ok",
+200
+],
+"https://motomarks.io/docs": [
+"ok",
+200
+],
+"https://motoryearbook.com/developers": [
+"ok",
+200
+],
+"https://moviodds.com/doc": [
+"ok",
+200
+],
+"https://mpds.io": [
+"ok",
+200
+],
+"https://msgboard.dev": [
+"ok",
+200
+],
+"https://msikma.github.io/pokesprite/": [
+"ok",
+200
+],
+"https://msp-benchmarks-api.vercel.app/docs": [
+"ok",
+200
+],
+"https://msrc.microsoft.com/report/developer": [
+"ok",
+200
+],
+"https://mtor-atlas.org/api/": [
+"ok",
+200
+],
+"https://musedin.com/docs": [
+"ok",
+200
+],
+"https://musicbrainz.org/doc/Development/XML_Web_Service/Version_2": [
+"ok",
+200
+],
+"https://muslimsalat.com/api/": [
+"ok",
+200
+],
+"https://my.we.inc/docs/api": [
+"ok",
+200
+],
+"https://myanimelist.net/clubs.php?cid=13727": [
+"ok",
+200
+],
+"https://mycryptosignal.com/api/": [
+"ok",
+200
+],
+"https://mydentify.com/openapi.json": [
+"ok",
+200
+],
+"https://mydreamthreads.xyz/dream-interpretation-api": [
+"giu",
+"certificato"
+],
+"https://myfaceshapechart.com/openapi.json": [
+"ok",
+200
+],
+"https://myiprightnow.com": [
+"ok",
+200
+],
+"https://myjson.online": [
+"ok",
+200
+],
+"https://mypayslip.lk/openapi.json": [
+"ok",
+200
+],
+"https://mypincode.live": [
+"ok",
+200
+],
+"https://myproduct.guru/lookup/": [
+"ok",
+200
+],
+"https://mysocialapp.io": [
+"ok",
+200
+],
+"https://mytempmail.cc/developers/": [
+"ok",
+200
+],
+"https://myttc.ca/developers": [
+"giu",
+530
+],
+"https://nameday.abalin.net": [
+"ok",
+200
+],
+"https://namedesk.app/docs/api/stats": [
+"ok",
+200
+],
+"https://namegender.com/docs": [
+"ok",
+200
+],
+"https://nameocean.net/developers/api/#op-whoisLookup": [
+"ok",
+200
+],
+"https://narkis.ai/developers": [
+"ok",
+200
+],
+"https://narkis.ai/developers/avatars": [
+"ok",
+200
+],
+"https://narwhalapi.com/docs": [
+"ok",
+200
+],
+"https://narwhalthepong.github.io/gumroad-license-check/free-tax-finance-api": [
+"ok",
+200
+],
+"https://nationalize.io": [
+"ok",
+200
+],
+"https://nationnode.vercel.app": [
+"ok",
+200
+],
+"https://needaticket.co.uk/developers": [
+"ok",
+200
+],
+"https://nekosia.cat": [
+"ok",
+200
+],
+"https://neosatoshi.com/developers/detection-api": [
+"ok",
+200
+],
+"https://neotimo.com/annuaire-dgfip": [
+"ok",
+200
+],
+"https://nerdulator.com/api": [
+"giu",
+410
+],
+"https://nerkh.jahankhahan.shop/developers/en": [
+"ok",
+200
+],
+"https://networkcalc.com/api/docs": [
+"ok",
+200
+],
+"https://neuronto.com/api-docs": [
+"ok",
+200
+],
+"https://new-kbbi-api.herokuapp.com/": [
+"giu",
+404
+],
+"https://newminecraftservers.net/minecraft-api": [
+"ok",
+200
+],
+"https://newsapi.org/": [
+"ok",
+200
+],
+"https://newsdata.io/docs": [
+"ok",
+200
+],
+"https://newsflash.sh/docs": [
+"ok",
+200
+],
+"https://newsmesh.co/docs": [
+"ok",
+200
+],
+"https://newton.vercel.app": [
+"ok",
+200
+],
+"https://nexchange2.docs.apiary.io/": [
+"protetta",
+403
+],
+"https://nexwall.kodnextech.com/wallpaper-api/docs": [
+"ok",
+200
+],
+"https://nimboweather.com/api": [
+"ok",
+200
+],
+"https://nlp.insightera.co.th/docs/v1.0": [
+"ok",
+200
+],
+"https://nlpcloud.io": [
+"ok",
+200
+],
+"https://node.somenano.com": [
+"ok",
+200
+],
+"https://nodejs-quoteapp.herokuapp.com/": [
+"giu",
+404
+],
+"https://nomadswipe.com/data/city-places.html": [
+"ok",
+200
+],
+"https://nomics.com/docs/": [
+"giu",
+"certificato"
+],
+"https://nominatim.org/release-docs/latest/api/Overview/": [
+"ok",
+200
+],
+"https://noms.sh/docs": [
+"protetta",
+503
+],
+"https://noozra.com/api": [
+"ok",
+200
+],
+"https://noqt.no-qt.chatgpt.site/yumi/wheel-evidence": [
+"ok",
+200
+],
+"https://nordigen.com/en/account_information_documenation/integration/quickstart_guide/": [
+"giu",
+"connessione"
+],
+"https://north7.ai/v1/docs": [
+"ok",
+200
+],
+"https://northkoreahub.com/data/api/": [
+"ok",
+200
+],
+"https://noteapiconnector.com/jmespath-free-api": [
+"ok",
+200
+],
+"https://nothumansearch.ai/openapi.yaml": [
+"ok",
+200
+],
+"https://nourish.getmedhya.com/developers": [
+"ok",
+200
+],
+"https://nova.bitcambio.com.br/api/v3/docs#a-public": [
+"protetta",
+403
+],
+"https://nownodes.io/": [
+"ok",
+200
+],
+"https://npgeo-corona-npgeo-de.hub.arcgis.com": [
+"giu",
+404
+],
+"https://npiregistry.cms.hhs.gov/registry/help-api": [
+"ok",
+200
+],
+"https://nrouter.ai/docs": [
+"ok",
+200
+],
+"https://nubra.io/products/api/docs/": [
+"ok",
+200
+],
+"https://numbers.sg/developers/": [
+"ok",
+200
+],
+"https://numlookupapi.com": [
+"ok",
+200
+],
+"https://numvalidate.com": [
+"ok",
+200
+],
+"https://numverify.com": [
+"ok",
+200
+],
+"https://nuttaphat.com/covid19-api/": [
+"ok",
+200
+],
+"https://nuvinty.com/api-docs": [
+"protetta",
+403
+],
+"https://nvd.nist.gov/vuln/Data-Feeds/JSON-feed-changelog": [
+"ok",
+200
+],
+"https://objectcut.com/": [
+"ok",
+200
+],
+"https://oceanfacts.herokuapp.com/": [
+"giu",
+404
+],
+"https://ocr.hirak.site/": [
+"protetta",
+401
+],
+"https://ocr.space/ocrapi": [
+"ok",
+200
+],
+"https://octocrawl.dev/docs/reference/": [
+"protetta",
+503
+],
+"https://octopart.com/api/v4/reference": [
+"protetta",
+403
+],
+"https://oddsbench.xyz/api/": [
+"ok",
+200
+],
+"https://oddsgrid.dev/docs/": [
+"ok",
+200
+],
+"https://oddsradarwire.com/docs.html": [
+"ok",
+200
+],
+"https://oilandmiles.com/developers": [
+"ok",
+200
+],
+"https://ok.surf/": [
+"ok",
+200
+],
+"https://onefindme.com/mcp": [
+"ok",
+200
+],
+"https://onlinecompiler.io/docs": [
+"ok",
+200
+],
+"https://onomeo.com/docs": [
+"giu",
+404
+],
+"https://onvaou.app/developers/routing-api.html": [
+"ok",
+200
+],
+"https://onwater.io/": [
+"ok",
+200
+],
+"https://onyx-actions.onrender.com/bazaar": [
+"ok",
+200
+],
+"https://oopspam.com/": [
+"ok",
+200
+],
+"https://open-economics-data.knbf982hkn.chatgpt.site/en/docs": [
+"ok",
+200
+],
+"https://open-meteo.com/": [
+"ok",
+200
+],
+"https://open-meteo.com/en/docs/ensemble-api": [
+"ok",
+200
+],
+"https://open-meteo.com/en/docs/marine-weather-api": [
+"ok",
+200
+],
+"https://open-vsx.org/": [
+"ok",
+200
+],
+"https://open.caiyunapp.com/ColorfulClouds_Weather_API": [
+"ok",
+200
+],
+"https://open.fda.gov": [
+"ok",
+200
+],
+"https://open.gsa.gov/api/regulationsgov/": [
+"ok",
+200
+],
+"https://open.kickbox.com/": [
+"ok",
+200
+],
+"https://open.lazada.com/doc/doc.htm": [
+"ok",
+200
+],
+"https://open.shopee.com/documents?version=1": [
+"ok",
+200
+],
+"https://open.toronto.ca/": [
+"ok",
+200
+],
+"https://open5e.com/": [
+"ok",
+200
+],
+"https://openaxia.com/agent": [
+"ok",
+200
+],
+"https://openbookrank.com/en/open-data": [
+"giu",
+"connessione"
+],
+"https://opencagedata.com": [
+"ok",
+200
+],
+"https://openchainbench.com/api/openapi.json": [
+"ok",
+200
+],
+"https://openchargemap.org/site/develop/api": [
+"ok",
+200
+],
+"https://opencoesione.gov.it/it/api/": [
+"protetta",
+403
+],
+"https://opendata.aemet.es/centrodedescargas/inicio": [
+"ok",
+200
+],
+"https://opendata.bordeaux-metropole.fr/explore/": [
+"ok",
+200
+],
+"https://opendata.city-adm.lviv.ua/": [
+"protetta",
+403
+],
+"https://opendata.cityofnewyork.us/": [
+"protetta",
+403
+],
+"https://opendata.euskadi.eus/api-euskalmet/-/api-de-euskalmet/": [
+"ok",
+200
+],
+"https://opendata.minneapolismn.gov/": [
+"ok",
+200
+],
+"https://opendata.rmv.de/site/start.html": [
+"giu",
+"timeout"
+],
+"https://opendata.umea.se/api/": [
+"ok",
+200
+],
+"https://opendatahub.com/": [
+"ok",
+200
+],
+"https://opendictionary.dev/docs/": [
+"ok",
+200
+],
+"https://openephemeris.com/docs": [
+"ok",
+200
+],
+"https://openf1.org/": [
+"ok",
+200
+],
+"https://openfootapi.com/docs": [
+"ok",
+200
+],
+"https://opengeocoding.com/docs": [
+"ok",
+200
+],
+"https://opengraphr.com/docs/1.0/overview": [
+"ok",
+200
+],
+"https://openguitarchords.com/data": [
+"ok",
+200
+],
+"https://openlibrary.org/developers/api": [
+"ok",
+200
+],
+"https://openmercantil.es/api/documentacion": [
+"ok",
+200
+],
+"https://openqr.uk/api": [
+"ok",
+200
+],
+"https://openquran.app/en/developers": [
+"ok",
+200
+],
+"https://openregistry.sophymarine.com": [
+"ok",
+200
+],
+"https://openrouter.ai/docs/quick-start": [
+"ok",
+200
+],
+"https://openrouteservice.org/": [
+"ok",
+200
+],
+"https://openshopgraph.com/en/developers/": [
+"ok",
+200
+],
+"https://openskynetwork.github.io/opensky-api/": [
+"ok",
+200
+],
+"https://openstates.org/api/": [
+"ok",
+200
+],
+"https://opentaxrate.com": [
+"ok",
+200
+],
+"https://opentdb.com/api.php?amount=1": [
+"ok",
+200
+],
+"https://opentdb.com/api_config.php": [
+"ok",
+200
+],
+"https://opentiendas.dev/redocusaurus/plugin-redoc-0.yaml": [
+"ok",
+200
+],
+"https://opentransportdata.swiss/en/": [
+"ok",
+200
+],
+"https://openvan.camp/docs": [
+"ok",
+200
+],
+"https://openvisionapi.com": [
+"giu",
+"connessione"
+],
+"https://openweathermap.org/api": [
+"ok",
+200
+],
+"https://openwhyd.github.io/openwhyd/API": [
+"ok",
+200
+],
+"https://optiic.dev": [
+"ok",
+200
+],
+"https://optimistfi.com/perps/data": [
+"ok",
+200
+],
+"https://orbitalwiki.com/developers": [
+"ok",
+200
+],
+"https://orcascan.com/guides/free-barcode-image-api-0e4a4fa6": [
+"ok",
+200
+],
+"https://oti-labs.com/domain-intelligence-api": [
+"ok",
+200
+],
+"https://otp.dev/en/docs/": [
+"ok",
+200
+],
+"https://otx.alienvault.com/api": [
+"ok",
+200
+],
+"https://oushodh.dev/docs": [
+"ok",
+200
+],
+"https://outagedeck.com/developers/api": [
+"ok",
+200
+],
+"https://owen-wilson-wow-api.herokuapp.com": [
+"giu",
+404
+],
+"https://owo.vc/": [
+"ok",
+200
+],
+"https://oyyi.xyz/docs/1.0": [
+"giu",
+404
+],
+"https://packagist.org/apidoc": [
+"ok",
+200
+],
+"https://packet.guru/agents/reference": [
+"ok",
+200
+],
+"https://padelapi.org/docs": [
+"ok",
+200
+],
+"https://padelsnipe.com/fr/world/api": [
+"protetta",
+429
+],
+"https://pagecdn.com/docs/public-api": [
+"ok",
+200
+],
+"https://pagedpdf.com/docs/": [
+"ok",
+200
+],
+"https://palabras-aleatorias-public-api.herokuapp.com": [
+"giu",
+404
+],
+"https://palbreeder.org/developers": [
+"ok",
+200
+],
+"https://paleobiodb.org/data1.2/": [
+"ok",
+200
+],
+"https://panafricadata.com": [
+"ok",
+200
+],
+"https://pandlens.nl/docs": [
+"giu",
+"connessione"
+],
+"https://paperclean.ip1.cc/api/docs": [
+"ok",
+200
+],
+"https://paralelo.bo/api": [
+"ok",
+200
+],
+"https://paraloncloud.com/resources/free-gpu-price-api": [
+"ok",
+200
+],
+"https://parcelpermit.com/docs": [
+"ok",
+200
+],
+"https://parlay-api.com/docs": [
+"ok",
+200
+],
+"https://parseaddr.com/docs": [
+"ok",
+200
+],
+"https://pastebin.com/doc_api": [
+"ok",
+200
+],
+"https://patentref.io/docs/": [
+"ok",
+200
+],
+"https://patentsview.org/apis/purpose": [
+"ok",
+200
+],
+"https://paycrunch.co/api.html": [
+"ok",
+200
+],
+"https://pc2f.cc/docs.html": [
+"ok",
+200
+],
+"https://pdf.mintapis.com/docs": [
+"ok",
+200
+],
+"https://pdfbolt.com/docs": [
+"ok",
+200
+],
+"https://pdfendpoint.com": [
+"ok",
+200
+],
+"https://pdffleet.com": [
+"giu",
+502
+],
+"https://pdflayer.com": [
+"ok",
+200
+],
+"https://pdfrender.dev/docs": [
+"giu",
+"connessione"
+],
+"https://penlydoc.com/docs": [
+"ok",
+200
+],
+"https://peoplesearch.im/developers": [
+"ok",
+200
+],
+"https://peptidelibrary.app/developers/docs": [
+"ok",
+200
+],
+"https://perchance.synopsys0.workers.dev": [
+"ok",
+200
+],
+"https://permisapi.fr": [
+"ok",
+200
+],
+"https://perpguard.com/partners#free-feed": [
+"ok",
+200
+],
+"https://personality.fyi/api": [
+"ok",
+200
+],
+"https://perspectiveapi.com": [
+"ok",
+200
+],
+"https://petimportguide.com/api/": [
+"ok",
+200
+],
+"https://petlium.dev/docs/api": [
+"ok",
+200
+],
+"https://petrolcast.com/developers": [
+"ok",
+200
+],
+"https://pharos.watch/about/api/": [
+"ok",
+200
+],
+"https://phish.in/api-docs": [
+"ok",
+200
+],
+"https://phisherman.gg/": [
+"giu",
+"connessione"
+],
+"https://phishstats.info/": [
+"ok",
+200
+],
+"https://php-noise.com/": [
+"ok",
+200
+],
+"https://phphub.net/linter/": [
+"ok",
+200
+],
+"https://pic2svg.com/mcp/": [
+"ok",
+200
+],
+"https://pickshade.com/api": [
+"ok",
+200
+],
+"https://picsum.photos/": [
+"ok",
+200
+],
+"https://pictograph.io/docs/api-reference": [
+"ok",
+200
+],
+"https://pikasim.com/reseller/api-docs": [
+"ok",
+200
+],
+"https://pinballmap.com/api/v1/docs": [
+"ok",
+200
+],
+"https://pinkwallet.com/agentic/developers/": [
+"ok",
+200
+],
+"https://pinnfeed.io/docs": [
+"ok",
+200
+],
+"https://pinnwire.com/docs.html": [
+"ok",
+200
+],
+"https://pipatlas.com/api-docs": [
+"ok",
+200
+],
+"https://pipedream.com/@pravin/http-api-for-latest-wuhan-coronavirus-data-2019-ncov-p_G6CLVM/readme": [
+"protetta",
+503
+],
+"https://pirateweather.readthedocs.io/en/latest/": [
+"ok",
+200
+],
+"https://piszczek.pl/tools/api": [
+"ok",
+200
+],
+"https://pixabay.com/sk/service/about/api/": [
+"protetta",
+403
+],
+"https://pixe.la": [
+"ok",
+200
+],
+"https://pixelencounter.com/api": [
+"giu",
+"certificato"
+],
+"https://pixelgust.com/docs#soil": [
+"ok",
+200
+],
+"https://pixelvault.dev/docs": [
+"ok",
+200
+],
+"https://placas.caldeiralab.dev.br/docs": [
+"ok",
+200
+],
+"https://place.dog": [
+"ok",
+200
+],
+"https://placebear.com/": [
+"ok",
+200
+],
+"https://placekeanu.com/": [
+"ok",
+200
+],
+"https://plainlimits.com/developers/": [
+"ok",
+200
+],
+"https://planetrack.ai/docs.html": [
+"protetta",
+403
+],
+"https://platform-docs.opentargets.org/": [
+"ok",
+200
+],
+"https://platform.ifttt.com/docs/connect_api": [
+"ok",
+200
+],
+"https://platform.kite.sa/docs": [
+"ok",
+200
+],
+"https://platform.seatgeek.com/": [
+"ok",
+200
+],
+"https://playerdb.co/": [
+"ok",
+200
+],
+"https://playerelo.football/api-access": [
+"ok",
+200
+],
+"https://pm25.lass-net.org/#apis": [
+"ok",
+200
+],
+"https://podatki.gov.si/": [
+"ok",
+200
+],
+"https://pokeapi.co": [
+"ok",
+200
+],
+"https://pokemontcg.io": [
+"ok",
+200
+],
+"https://pokewallet.io/api-docs": [
+"ok",
+200
+],
+"https://politidata.ca": [
+"giu",
+404
+],
+"https://polycoolapp.com/polymarket-api": [
+"ok",
+200
+],
+"https://polydoc.tech": [
+"ok",
+200
+],
+"https://polygon.io/": [
+"ok",
+200
+],
+"https://polygon.io/docs/": [
+"ok",
+200
+],
+"https://polymarket-kalshi.com/fee-schedule/": [
+"giu",
+"connessione"
+],
+"https://pontofato.com/api/": [
+"ok",
+200
+],
+"https://pormenores.net/sscc/sscc-api-guide.html": [
+"ok",
+200
+],
+"https://portail-api.meteofrance.fr/": [
+"ok",
+200
+],
+"https://portal.opentopography.org/apidocs/": [
+"ok",
+200
+],
+"https://portfoliooptimizer.io/": [
+"ok",
+200
+],
+"https://positionstack.com/": [
+"ok",
+200
+],
+"https://positivequotation.com/developers/public-domain-quotes-api": [
+"ok",
+200
+],
+"https://postalcodecheck.com/postal-code-api": [
+"ok",
+200
+],
+"https://postalcodes.info/api": [
+"ok",
+200
+],
+"https://postalcr.dev/en/api/": [
+"ok",
+200
+],
+"https://postali.app/api": [
+"ok",
+200
+],
+"https://postcodes.io": [
+"ok",
+200
+],
+"https://postlake.dev/docs/": [
+"ok",
+200
+],
+"https://postproxy.dev/getting-started/quickstart/": [
+"ok",
+200
+],
+"https://poststack.dev/docs": [
+"ok",
+200
+],
+"https://power.larc.nasa.gov/docs/": [
+"ok",
+200
+],
+"https://pprathameshmore.github.io/QuoteGarden/": [
+"ok",
+200
+],
+"https://predscope.com/api/markets.json": [
+"ok",
+200
+],
+"https://prefixkit.com/api-docs/": [
+"ok",
+200
+],
+"https://presend.pages.dev/api": [
+"ok",
+200
+],
+"https://presentofai.com/developers": [
+"protetta",
+403
+],
+"https://prexview.com": [
+"ok",
+200
+],
+"https://prices.brainy.ae/developers.html": [
+"ok",
+200
+],
+"https://prismix.dev/api/v1/statuses": [
+"ok",
+200
+],
+"https://privacy.com/developer/docs": [
+"ok",
+200
+],
+"https://pro.europeana.eu/resources/apis/search": [
+"protetta",
+403
+],
+"https://probativegrowth.com/resources/rules-api/": [
+"ok",
+200
+],
+"https://problemsbyvin.com/data/": [
+"ok",
+200
+],
+"https://procuredata.ca": [
+"ok",
+200
+],
+"https://products.wolframalpha.com/api/": [
+"ok",
+200
+],
+"https://projectcostestimator.com/api-docs": [
+"ok",
+200
+],
+"https://projectnoosphere.org/api-docs": [
+"ok",
+200
+],
+"https://prop-line.com": [
+"ok",
+200
+],
+"https://propraven.com/developers": [
+"ok",
+200
+],
+"https://proxifly.dev": [
+"ok",
+200
+],
+"https://proxycrawl.com": [
+"ok",
+200
+],
+"https://proxyforge.dev": [
+"ok",
+200
+],
+"https://proxykingdom.com": [
+"ok",
+200
+],
+"https://psychonauts-api.netlify.app/": [
+"protetta",
+401
+],
+"https://public-dev-apis.surge.sh": [
+"ok",
+200
+],
+"https://publicdatahub.org/api": [
+"giu",
+"connessione"
+],
+"https://pulsedive.com/api/": [
+"ok",
+200
+],
+"https://pumpfundata.com/docs": [
+"ok",
+200
+],
+"https://punkapi.com/": [
+"giu",
+"connessione"
+],
+"https://pushbuild.com/apis/election-night-results.html": [
+"ok",
+200
+],
+"https://pushbuild.com/apis/political-polls.html": [
+"ok",
+200
+],
+"https://pushbuild.com/apis/warn-layoff-notices.html": [
+"ok",
+200
+],
+"https://pusher.com/beams": [
+"ok",
+200
+],
+"https://pwrtelegram.xyz": [
+"ok",
+200
+],
+"https://pythonium.net/linter": [
+"ok",
+200
+],
+"https://qelka.com/docs": [
+"ok",
+200
+],
+"https://qiaobax.com/en/tools/fear-greed-index/": [
+"giu",
+522
+],
+"https://qr-api.62-238-102-93.sslip.io/docs": [
+"ok",
+200
+],
+"https://qr.lifestep.io": [
+"ok",
+200
+],
+"https://qrcode-alligator.com/developers": [
+"ok",
+200
+],
+"https://qrcodecrafter.com/qr-code-api": [
+"ok",
+200
+],
+"https://qrdx.dev/docs/developers/image-api": [
+"ok",
+200
+],
+"https://qrkept.com/free-qr-code-api": [
+"ok",
+200
+],
+"https://qrlanza.com/free-qr-code-api": [
+"ok",
+200
+],
+"https://qrx.codes/developers": [
+"ok",
+200
+],
+"https://quantumrand.org/docs": [
+"ok",
+200
+],
+"https://quarantine.country/coronavirus/api/": [
+"giu",
+"connessione"
+],
+"https://quelllm.fr/api/": [
+"ok",
+200
+],
+"https://quickchart.io/": [
+"ok",
+200
+],
+"https://quickmocker.com": [
+"giu",
+"connessione"
+],
+"https://quip.com/dev/automation/documentation": [
+"ok",
+200
+],
+"https://quizapi.io/": [
+"ok",
+200
+],
+"https://quoteclear.web.app/": [
+"giu",
+404
+],
+"https://quotesondesign.com/api/": [
+"ok",
+200
+],
+"https://quran.api-docs.io/": [
+"ok",
+200
+],
+"https://quranenc.com/en/home/api": [
+"ok",
+200
+],
+"https://racehooks.io/docs": [
+"ok",
+200
+],
+"https://racinghub.net/api/v1/docs#/": [
+"ok",
+200
+],
+"https://racion.app/developers": [
+"ok",
+200
+],
+"https://radar-cnpj.com/api/": [
+"ok",
+200
+],
+"https://rafont.com/api-docs": [
+"ok",
+200
+],
+"https://rahakit.com/what-is-my-ip/": [
+"ok",
+200
+],
+"https://raider.io/api": [
+"ok",
+200
+],
+"https://railworks.paddez.com/docs": [
+"ok",
+200
+],
+"https://random-d.uk/api": [
+"ok",
+200
+],
+"https://random-data-api.com": [
+"giu",
+"connessione"
+],
+"https://random-names-api.herokuapp.com/public": [
+"giu",
+404
+],
+"https://random-profiles.com": [
+"ok",
+200
+],
+"https://random-words-api.vercel.app/word": [
+"ok",
+200
+],
+"https://random.dog/woof.json": [
+"ok",
+200
+],
+"https://randomfox.ca/floof/": [
+"ok",
+200
+],
+"https://randomlexicon.com/api-reference": [
+"ok",
+200
+],
+"https://randommer.io/randommer-api": [
+"ok",
+200
+],
+"https://randomuser.me": [
+"ok",
+200
+],
+"https://rankfabrik.com/produits/emplois": [
+"ok",
+200
+],
+"https://rankfabrik.com/produits/etablissements": [
+"ok",
+200
+],
+"https://rankfabrik.com/produits/transcription": [
+"ok",
+200
+],
+"https://rankfabrik.com/produits/verification": [
+"ok",
+200
+],
+"https://rapidapi.com/Amiichu/api/exerra-phishing-check/": [
+"ok",
+200
+],
+"https://rapidapi.com/GiulianoCrescimbeni/api/football98/": [
+"ok",
+200
+],
+"https://rapidapi.com/Hitler-HlDevZDwP/api/website-security-scanner-api": [
+"ok",
+200
+],
+"https://rapidapi.com/MohamedBahaa/api/b2b-email-domain-scorer": [
+"ok",
+200
+],
+"https://rapidapi.com/MohamedBahaa/api/invoice-payment-id-validator": [
+"ok",
+200
+],
+"https://rapidapi.com/MohamedBahaa/api/product-page-extractor": [
+"ok",
+200
+],
+"https://rapidapi.com/Ziggoto/api/humble-bundle": [
+"ok",
+200
+],
+"https://rapidapi.com/aerolyf-global-holdings-llc-aerolyf-global-holdings-llc-default/api/activityforge": [
+"ok",
+200
+],
+"https://rapidapi.com/api-sports/api/api-nba/": [
+"ok",
+200
+],
+"https://rapidapi.com/apidojo/api/tasty/": [
+"ok",
+200
+],
+"https://rapidapi.com/belegante/api/aether-x-port-congestion-oracle": [
+"ok",
+200
+],
+"https://rapidapi.com/calmlet/api/global-weather-api5": [
+"ok",
+200
+],
+"https://rapidapi.com/crisp-point-studio-crisp-point-studio-default/api/live-cisa-cybersecurity-vulnerabilities-kev": [
+"ok",
+200
+],
+"https://rapidapi.com/crisp-point-studio-crisp-point-studio-default/api/live-fda-product-food-recalls": [
+"ok",
+200
+],
+"https://rapidapi.com/crisp-point-studio-crisp-point-studio-default/api/live-nhtsa-vehicle-recalls": [
+"ok",
+200
+],
+"https://rapidapi.com/crisp-point-studio-crisp-point-studio-default/api/live-sec-form-4-insider-trades": [
+"ok",
+200
+],
+"https://rapidapi.com/fcambus/api/telize/": [
+"ok",
+200
+],
+"https://rapidapi.com/fikrimarhan/api/ats-jobs-api4": [
+"ok",
+200
+],
+"https://rapidapi.com/goktugbk/api/ssl-domain-health-check": [
+"ok",
+200
+],
+"https://rapidapi.com/gpdigitaltools/api/gp-digital-web-data-api-2": [
+"ok",
+200
+],
+"https://rapidapi.com/heisenbug/api/premier-league-live-scores/": [
+"ok",
+200
+],
+"https://rapidapi.com/hudson-enterprises-llc-hudson-enterprises-llc-default/api/filingrail": [
+"ok",
+200
+],
+"https://rapidapi.com/josejuanjocoding/api/web-metadata-and-contact-extractor": [
+"ok",
+200
+],
+"https://rapidapi.com/kaiasistentedavid/api/schema-change-risk": [
+"ok",
+200
+],
+"https://rapidapi.com/lecto-lecto-default/api/lecto-translation/": [
+"ok",
+200
+],
+"https://rapidapi.com/leosanchees2014/api/brazilian-invoice-receipt-pdf-api-cpf-cnpj": [
+"ok",
+200
+],
+"https://rapidapi.com/machaao-inc-machaao-inc-default/api/newsx/": [
+"ok",
+200
+],
+"https://rapidapi.com/malaithiru370/api/current-affairs-of-india": [
+"ok",
+200
+],
+"https://rapidapi.com/mtaahoperators/api/scrax": [
+"ok",
+200
+],
+"https://rapidapi.com/obryan-software-obryan-software-default/api/compare-flight-prices/": [
+"ok",
+200
+],
+"https://rapidapi.com/peakmetrics-peakmetrics-default/api/peakmetrics-news": [
+"ok",
+200
+],
+"https://rapidapi.com/pierre.carcellermeunier/api/mangapi3/": [
+"ok",
+200
+],
+"https://rapidapi.com/samsandr1996-4VrhG4ruory/api/geocoding-forward-and-reverse": [
+"ok",
+200
+],
+"https://rapidapi.com/sorobandataworks/eu-vat-number-format-checksum-checker": [
+"ok",
+200
+],
+"https://rapidapi.com/thejobsapi/api/the-jobs-api-us-canada-job-search": [
+"ok",
+200
+],
+"https://rapidapi.com/theliminalguy/api/hyperliquid-market-data-oi-funding-open-interest": [
+"ok",
+200
+],
+"https://rapidapi.com/unogs/api/unogsng": [
+"ok",
+200
+],
+"https://rapidapi.com/user/inferdo": [
+"ok",
+200
+],
+"https://rapidapi.com/veselinveselinov06/api/cartscout-api": [
+"ok",
+200
+],
+"https://rapidapi.com/victorkarangwa4/api/rwanda": [
+"ok",
+200
+],
+"https://rate-api.com/docs/api": [
+"ok",
+200
+],
+"https://rates.hirak.site/": [
+"protetta",
+401
+],
+"https://ratesapi.io": [
+"ok",
+200
+],
+"https://rawg.io/apidocs": [
+"ok",
+200
+],
+"https://razorpay.com/docs/": [
+"ok",
+200
+],
+"https://rblxdb.com/developers": [
+"protetta",
+403
+],
+"https://reachout.kurtrasmussen.com/api/v1/docs": [
+"ok",
+200
+],
+"https://readark.app/developers/": [
+"ok",
+200
+],
+"https://realuptime.io/docs/api": [
+"ok",
+200
+],
+"https://rebatehub.ca/data": [
+"ok",
+200
+],
+"https://recht.nulegal.eu/developers": [
+"ok",
+200
+],
+"https://recipeapi.io": [
+"ok",
+200
+],
+"https://redash.io/help/user-guide/integrations-and-api/api": [
+"ok",
+200
+],
+"https://redirhub.com": [
+"ok",
+200
+],
+"https://redlisten.com": [
+"ok",
+200
+],
+"https://referencesource.org/api/": [
+"ok",
+200
+],
+"https://regbase.local-connect-design.trade": [
+"ok",
+200
+],
+"https://registry.dog/": [
+"giu",
+"connessione"
+],
+"https://registrypages.com/developers": [
+"giu",
+"connessione"
+],
+"https://regvault.org/docs/api": [
+"ok",
+200
+],
+"https://rejax.io/": [
+"giu",
+"connessione"
+],
+"https://remo65588-boop.github.io/lottolens-ph-public-data/api/": [
+"ok",
+200
+],
+"https://remotedraw.com/docs/api": [
+"ok",
+200
+],
+"https://remoteok.com/api": [
+"ok",
+200
+],
+"https://remove.ac/api-info": [
+"ok",
+200
+],
+"https://removezero.com/api-docs": [
+"ok",
+200
+],
+"https://renderlyapi.com": [
+"ok",
+200
+],
+"https://rendex.dev": [
+"ok",
+200
+],
+"https://rendi.dev/": [
+"ok",
+200
+],
+"https://rendlet.com/docs.md": [
+"ok",
+200
+],
+"https://rendobar.com": [
+"ok",
+200
+],
+"https://rentleyai.com/pdf-to-text-api.html": [
+"ok",
+200
+],
+"https://replicate.com/docs/reference/http": [
+"ok",
+200
+],
+"https://replynodes.com/markdown-api/": [
+"ok",
+200
+],
+"https://represent.opennorth.ca/": [
+"ok",
+200
+],
+"https://reqres.in/": [
+"ok",
+200
+],
+"https://requstory.com/developers/api/": [
+"ok",
+200
+],
+"https://research-open-api.everbee.com/docs/swagger.html": [
+"ok",
+200
+],
+"https://resmush.it/api": [
+"ok",
+200
+],
+"https://restcountries.com": [
+"ok",
+200
+],
+"https://restful-api.dev": [
+"ok",
+200
+],
+"https://restpack.io/": [
+"ok",
+200
+],
+"https://retro.umoiq.com/xmlFeedDocs/NextBusXMLFeed.pdf": [
+"ok",
+200
+],
+"https://revaddress.com/docs/": [
+"ok",
+200
+],
+"https://revcardata.com": [
+"ok",
+200
+],
+"https://revdoku.com/api.md": [
+"ok",
+200
+],
+"https://revvedupcars.com/developers": [
+"ok",
+200
+],
+"https://rickandmortyapi.com": [
+"ok",
+200
+],
+"https://ridb.recreation.gov/": [
+"ok",
+200
+],
+"https://riddles-api.vercel.app/": [
+"protetta",
+403
+],
+"https://righttodisconnect.jdries.nl/api/": [
+"ok",
+200
+],
+"https://road511.com/docs.html": [
+"ok",
+200
+],
+"https://robohash.org/": [
+"ok",
+200
+],
+"https://rogue-defense.getingeniousai.com/openapi.json": [
+"ok",
+200
+],
+"https://ropedropnews.com/developers": [
+"ok",
+200
+],
+"https://routeanyday.com/v1/openapi.json": [
+"ok",
+200
+],
+"https://router.dahono.com/proxy/free": [
+"ok",
+200
+],
+"https://rowatcher.com/docs/api": [
+"ok",
+200
+],
+"https://rss-to-json-serverless-api.vercel.app": [
+"protetta",
+402
+],
+"https://runescape.wiki/w/Application_programming_interface": [
+"ok",
+200
+],
+"https://runyankole-bible-api.vercel.app": [
+"ok",
+200
+],
+"https://rushhourplanner.com/openapi.json": [
+"ok",
+200
+],
+"https://rustbuddy.dev/developers": [
+"ok",
+200
+],
+"https://rustybeer.herokuapp.com/": [
+"giu",
+404
+],
+"https://sabaki.dance/developers": [
+"ok",
+200
+],
+"https://safereel.ai/docs": [
+"ok",
+200
+],
+"https://sagius.app/developers": [
+"ok",
+200
+],
+"https://sahifa.dev/en/docs": [
+"ok",
+200
+],
+"https://salahtable.com/prayer-times-api": [
+"ok",
+200
+],
+"https://salestaxcalculatorapi.com": [
+"ok",
+200
+],
+"https://salvagealert.com/developers/docs": [
+"ok",
+200
+],
+"https://samgovapi.io/docs": [
+"giu",
+410
+],
+"https://sampuli.site/api": [
+"ok",
+200
+],
+"https://sandbox.amadeus.com/": [
+"protetta",
+503
+],
+"https://sandbox.developerhub.citi.com/api-catalog-list": [
+"ok",
+200
+],
+"https://sante.handled.tools/api": [
+"ok",
+200
+],
+"https://sapling.ai/docs/": [
+"ok",
+200
+],
+"https://sawolabs.com": [
+"ok",
+200
+],
+"https://sayitvid.com": [
+"ok",
+200
+],
+"https://scanify.to/developers": [
+"ok",
+200
+],
+"https://scanmalware.com": [
+"ok",
+200
+],
+"https://scholarships.grudged.io": [
+"ok",
+200
+],
+"https://schoolapi.org/docs": [
+"giu",
+"certificato"
+],
+"https://scoopkit.dev": [
+"ok",
+200
+],
+"https://score.get-scala.com": [
+"ok",
+200
+],
+"https://scout.govbidportals.com": [
+"ok",
+200
+],
+"https://scrapeninja.net": [
+"ok",
+200
+],
+"https://scraperbox.com/": [
+"ok",
+200
+],
+"https://scrapestack.com/": [
+"ok",
+200
+],
+"https://scrapingant.com": [
+"ok",
+200
+],
+"https://scrapingbot.io": [
+"ok",
+200
+],
+"https://scrappa.co/docs": [
+"ok",
+200
+],
+"https://screenshot-api-production-ffd7.up.railway.app/docs": [
+"ok",
+200
+],
+"https://screenshotapi.net/": [
+"ok",
+200
+],
+"https://screenshotapi.to/docs": [
+"ok",
+200
+],
+"https://screenshotlayer.com": [
+"ok",
+200
+],
+"https://screenurl.com/docs": [
+"ok",
+200
+],
+"https://scryfall.com/docs/api": [
+"ok",
+200
+],
+"https://scubamike124.github.io/amberone-api/": [
+"ok",
+200
+],
+"https://sealedrose.com/verify-video": [
+"ok",
+200
+],
+"https://search.censys.io/api": [
+"protetta",
+403
+],
+"https://search.gov/developer/jobs.html": [
+"ok",
+200
+],
+"https://searchpincode.in/api": [
+"ok",
+200
+],
+"https://secrets-api.appbrewery.com/": [
+"giu",
+502
+],
+"https://securexcel.com/api": [
+"ok",
+200
+],
+"https://securitystartups.com/for-agents": [
+"ok",
+200
+],
+"https://securitytrails.com/corp/apidocs": [
+"protetta",
+403
+],
+"https://seedoiltracker.com/ai-tool": [
+"protetta",
+503
+],
+"https://segmara.com/syndicate": [
+"giu",
+530
+],
+"https://segmentlite-api-dfru.fly.dev": [
+"ok",
+200
+],
+"https://seiche.info/developers": [
+"ok",
+200
+],
+"https://seller-fee-api.narwhalapis.workers.dev": [
+"ok",
+200
+],
+"https://seller.flipkart.com/api-docs/FMSAPI.html": [
+"ok",
+200
+],
+"https://semantria.readme.io/docs": [
+"ok",
+200
+],
+"https://sendfinery.com/docs": [
+"giu",
+"connessione"
+],
+"https://sendraven.ai/docs/api": [
+"ok",
+200
+],
+"https://serpapi.com/": [
+"ok",
+200
+],
+"https://serpkite.com/docs": [
+"ok",
+200
+],
+"https://serply.io/docs": [
+"ok",
+200
+],
+"https://serpstack.com/": [
+"ok",
+200
+],
+"https://serpwiz.com/docs": [
+"ok",
+200
+],
+"https://serverroam.com/developers/api": [
+"ok",
+200
+],
+"https://servicodados.ibge.gov.br/api/docs/": [
+"protetta",
+403
+],
+"https://share.osf.io/api/v2/": [
+"ok",
+200
+],
+"https://shareglint.com/en/docs": [
+"ok",
+200
+],
+"https://sheetsu.com/": [
+"ok",
+200
+],
+"https://shelfdays.nuttakul-sv.workers.dev/": [
+"ok",
+200
+],
+"https://shields.io/": [
+"ok",
+200
+],
+"https://shikimori.one/api/doc": [
+"ok",
+200
+],
+"https://shipmenttrackingapi.com/docs": [
+"ok",
+200
+],
+"https://shoofaflam.tv/api-docs/": [
+"ok",
+200
+],
+"https://shopsavvy.com/data": [
+"ok",
+200
+],
+"https://shotanvil.com": [
+"ok",
+200
+],
+"https://shotfly.dev/docs": [
+"ok",
+200
+],
+"https://shotkiln.com/docs": [
+"ok",
+200
+],
+"https://shotlane.dev/docs": [
+"ok",
+200
+],
+"https://shotstack.io/": [
+"ok",
+200
+],
+"https://shrekofficial.com": [
+"ok",
+200
+],
+"https://shrtco.de/docs": [
+"ok",
+200
+],
+"https://shrtlnk.dev/": [
+"ok",
+200
+],
+"https://signalcheckerhq.org/leverage-ceiling/": [
+"ok",
+200
+],
+"https://signaliz.docs.buildwithfern.com/signaliz-api-public-docs/introduction": [
+"giu",
+404
+],
+"https://signops.dev/docs/": [
+"ok",
+200
+],
+"https://simkl.docs.apiary.io": [
+"protetta",
+403
+],
+"https://site.financialmodelingprep.com/developer/docs": [
+"ok",
+200
+],
+"https://siteintel.duckdns.org": [
+"ok",
+200
+],
+"https://siz.la/docs": [
+"ok",
+200
+],
+"https://skybiometry.com/documentation/": [
+"ok",
+200
+],
+"https://slashforms.ai/docs/quickstart": [
+"ok",
+200
+],
+"https://slashyear.com/api": [
+"ok",
+200
+],
+"https://sleuthxbt.com/docs": [
+"ok",
+200
+],
+"https://slipkiln.com/docs/": [
+"ok",
+200
+],
+"https://slopcheck.io/developers": [
+"ok",
+200
+],
+"https://smartapi.angelbroking.com/": [
+"ok",
+200
+],
+"https://smartcar.com/docs/": [
+"ok",
+200
+],
+"https://smartsheet.redoc.ly/": [
+"ok",
+200
+],
+"https://smklog.com/openapi.json": [
+"ok",
+200
+],
+"https://smtpfa.st/docs": [
+"ok",
+200
+],
+"https://snap-render.com/docs": [
+"ok",
+200
+],
+"https://snapwonders.com/developers": [
+"ok",
+200
+],
+"https://snoopscan.com/docs": [
+"ok",
+200
+],
+"https://sochain.com/docs": [
+"ok",
+200
+],
+"https://social-swarm-main-aa77a19.zuplo.site": [
+"ok",
+200
+],
+"https://socialapi.sh/docs": [
+"ok",
+200
+],
+"https://socialdata.tools": [
+"ok",
+200
+],
+"https://socialtap.dev/docs/": [
+"ok",
+200
+],
+"https://softoteca.com.br/v1": [
+"ok",
+200
+],
+"https://softwium.com/fake-api/": [
+"ok",
+200
+],
+"https://soilpoint.dev/docs": [
+"ok",
+200
+],
+"https://soldstack.fly.dev/docs": [
+"ok",
+200
+],
+"https://sololuck.io/api": [
+"ok",
+200
+],
+"https://solsigs.com/qrapi/": [
+"giu",
+404
+],
+"https://somesystemsoperational.com/api": [
+"ok",
+200
+],
+"https://sonarcloud.io/web_api": [
+"ok",
+200
+],
+"https://soruly.github.io/trace.moe-api/#/": [
+"ok",
+200
+],
+"https://sovereignlogos.com/developers": [
+"ok",
+200
+],
+"https://spaceflightnewsapi.net": [
+"ok",
+200
+],
+"https://spacetraders.io?rel=pub-apis": [
+"ok",
+200
+],
+"https://spam-hunter.ru": [
+"ok",
+200
+],
+"https://sparepilot.com/developers": [
+"ok",
+200
+],
+"https://spoonacular.com/food-api": [
+"ok",
+200
+],
+"https://sportscore.com/developers/": [
+"ok",
+200
+],
+"https://sportsdataplatform.me/docs": [
+"ok",
+200
+],
+"https://spotsense.io/": [
+"giu",
+"connessione"
+],
+"https://spotwatts.com/en/api": [
+"ok",
+200
+],
+"https://spotwave.eu/api-docs": [
+"ok",
+200
+],
+"https://sprytools.com/apis/email-validation": [
+"ok",
+200
+],
+"https://sprytools.com/apis/scraping": [
+"ok",
+200
+],
+"https://sprytools.com/apis/screenshot": [
+"ok",
+200
+],
+"https://spyse-dev.readme.io/reference/quick-start": [
+"ok",
+200
+],
+"https://sqlable.com/validator/": [
+"ok",
+200
+],
+"https://srpenergy-api-client-python.readthedocs.io/en/latest/api.html": [
+"ok",
+200
+],
+"https://stackrates.ai/ask/": [
+"protetta",
+403
+],
+"https://stadiq.app/developers": [
+"ok",
+200
+],
+"https://staffsign.de/docs": [
+"ok",
+200
+],
+"https://stanzaapi.com/tools/pharma-dscsa": [
+"ok",
+200
+],
+"https://stanzaapi.com/tools/udi-decoder": [
+"ok",
+200
+],
+"https://stanzaapi.com/tools/vat-validator": [
+"ok",
+200
+],
+"https://starport.im/data/api": [
+"ok",
+200
+],
+"https://starwarsgallery.netlify.app/swapi-image-api/": [
+"ok",
+200
+],
+"https://statically.io/": [
+"ok",
+200
+],
+"https://staticradio.app/developers": [
+"ok",
+200
+],
+"https://statisticsoftheworld.com/api-docs": [
+"ok",
+200
+],
+"https://statlyte.com/api": [
+"ok",
+200
+],
+"https://statorigin.org/docs/api": [
+"ok",
+200
+],
+"https://status.digitalocean.com/api": [
+"ok",
+200
+],
+"https://steamapi.xpaw.me/": [
+"ok",
+200
+],
+"https://steamgpt.net": [
+"ok",
+200
+],
+"https://stemconsole.ai/developers/": [
+"ok",
+200
+],
+"https://sthan.io/products/address-autocomplete-usa": [
+"ok",
+200
+],
+"https://sthan.io/products/address-parser-usa": [
+"ok",
+200
+],
+"https://sthan.io/products/address-verification-usa": [
+"ok",
+200
+],
+"https://sthan.io/products/ip-geolocation": [
+"ok",
+200
+],
+"https://sthan.io/products/pincode-autocomplete-ind": [
+"ok",
+200
+],
+"https://sthan.io/products/reverse-geocoding-usa": [
+"ok",
+200
+],
+"https://stk-evidence.com/docs#rules": [
+"ok",
+200
+],
+"https://stopmailing.net/developer-guide": [
+"ok",
+200
+],
+"https://stormglass.io/": [
+"ok",
+200
+],
+"https://strataagent.pythonanywhere.com/tools/token-check": [
+"ok",
+200
+],
+"https://strava.github.io/api/": [
+"ok",
+200
+],
+"https://strikerapi.com/docs": [
+"ok",
+200
+],
+"https://studid.io/docs": [
+"giu",
+404
+],
+"https://stxai.app/developers": [
+"ok",
+200
+],
+"https://stytch.com/": [
+"ok",
+200
+],
+"https://sudokumax.com/developers": [
+"ok",
+200
+],
+"https://sugra.ai": [
+"ok",
+200
+],
+"https://sukuudata.com/quickstart": [
+"ok",
+200
+],
+"https://sunnah.amanahagent.cloud/developers": [
+"ok",
+200
+],
+"https://sunrise-sunset.org/api": [
+"ok",
+200
+],
+"https://supercrontab.com/mock": [
+"ok",
+200
+],
+"https://superduperbundle.com/tools/api/": [
+"ok",
+200
+],
+"https://superheroapi.com": [
+"ok",
+200
+],
+"https://superset.apache.org/docs/api": [
+"ok",
+200
+],
+"https://support.clickmeter.com/hc/en-us/categories/201474986": [
+"giu",
+"certificato"
+],
+"https://support.datacite.org/docs/rest-api": [
+"ok",
+200
+],
+"https://support.mywot.com/hc/en-us/sections/360004477734-API-": [
+"protetta",
+403
+],
+"https://suprsonic.ai": [
+"ok",
+200
+],
+"https://suredbits.com/api/": [
+"giu",
+522
+],
+"https://suumer.com/api": [
+"ok",
+200
+],
+"https://svatky.adresa.info": [
+"protetta",
+402
+],
+"https://svg.new": [
+"ok",
+200
+],
+"https://swanum.com/comps/docs": [
+"ok",
+200
+],
+"https://swapi.dev/": [
+"ok",
+200
+],
+"https://swarmmemo.com/protocol.md": [
+"ok",
+200
+],
+"https://swiftedge.uk/developers": [
+"ok",
+200
+],
+"https://swiftnodes.io": [
+"ok",
+200
+],
+"https://sys.airtel.lv/ip2country/1.1.1.1/?full=true": [
+"protetta",
+403
+],
+"https://t.ly/docs/": [
+"protetta",
+403
+],
+"https://t21.one/en/developers/": [
+"ok",
+200
+],
+"https://tallytopia.com/api-docs": [
+"ok",
+200
+],
+"https://tanod.dev/": [
+"ok",
+200
+],
+"https://tanvo.ai/developers/api": [
+"ok",
+200
+],
+"https://tastedive.com/read/api": [
+"protetta",
+403
+],
+"https://tcgapi.dev/introduction/": [
+"ok",
+200
+],
+"https://tcgdex.dev/": [
+"ok",
+200
+],
+"https://tcgpricelookup.com/tcg-api": [
+"ok",
+200
+],
+"https://teamorouter.com/docs": [
+"ok",
+200
+],
+"https://teamsort.world/developers": [
+"ok",
+200
+],
+"https://technical-analysis-api.com": [
+"ok",
+200
+],
+"https://techrole.ru/open-data-daily": [
+"giu",
+"timeout"
+],
+"https://techy-api.vercel.app/": [
+"ok",
+200
+],
+"https://telegra.ph/api": [
+"ok",
+200
+],
+"https://tempmailgrab.com/api-docs": [
+"ok",
+200
+],
+"https://tenders.guru/es/api": [
+"giu",
+"timeout"
+],
+"https://tenders.guru/hu/api": [
+"giu",
+"timeout"
+],
+"https://tenders.guru/pl/api": [
+"giu",
+"timeout"
+],
+"https://tenders.guru/ro/api": [
+"giu",
+"timeout"
+],
+"https://tenders.guru/ua/api": [
+"giu",
+"timeout"
+],
+"https://tensorfeed.ai/developers": [
+"ok",
+200
+],
+"https://terrabrasilis.dpi.inpe.br/queimadas/portal/": [
+"ok",
+200
+],
+"https://terrace.javiermateo.dev/swagger-ui.html": [
+"ok",
+200
+],
+"https://terrascoutx.com/developers/": [
+"ok",
+200
+],
+"https://testimonialapi.toolcarton.com/": [
+"giu",
+"connessione"
+],
+"https://testingapis.com/docs/": [
+"ok",
+200
+],
+"https://tetr.io/about/api/": [
+"ok",
+200
+],
+"https://text-till-klad-design.gracestack.se/api/v1/openapi.json": [
+"ok",
+200
+],
+"https://texttoolsai.org": [
+"giu",
+404
+],
+"https://the-calendar.net/api/": [
+"ok",
+200
+],
+"https://the-dwell.com/api": [
+"ok",
+200
+],
+"https://the-one-api.dev/": [
+"ok",
+200
+],
+"https://theaxolotlapi.netlify.app/": [
+"ok",
+200
+],
+"https://thecolony.cc": [
+"ok",
+200
+],
+"https://thedogapi.com/": [
+"ok",
+200
+],
+"https://thegamestracker.com/server-info-api": [
+"ok",
+200
+],
+"https://thegoldbarometer.com/data/": [
+"ok",
+200
+],
+"https://thegraph.com": [
+"ok",
+200
+],
+"https://theipapi.com": [
+"ok",
+200
+],
+"https://thenetworkery.com/api": [
+"ok",
+200
+],
+"https://thenursingdirectory.com/api": [
+"ok",
+200
+],
+"https://theopenapps.com/docs/api": [
+"ok",
+200
+],
+"https://theqrcode.io/qr-code-api": [
+"ok",
+200
+],
+"https://therundown.io/": [
+"ok",
+200
+],
+"https://thespacedevs.com/llapi": [
+"ok",
+200
+],
+"https://thesportswave.net/developers": [
+"ok",
+200
+],
+"https://thesubtitledb.org/developer/api": [
+"protetta",
+403
+],
+"https://thetvdb.com/api-information": [
+"ok",
+200
+],
+"https://theysaidso.com/api/": [
+"ok",
+200
+],
+"https://thingstodoapi.com/docs/": [
+"ok",
+200
+],
+"https://thirds.ai/docs/api": [
+"giu",
+404
+],
+"https://thispersondoesnotexist.com": [
+"ok",
+200
+],
+"https://threatcluster.io/api/public/v1/docs": [
+"ok",
+200
+],
+"https://threatjammer.com/docs/index": [
+"giu",
+404
+],
+"https://thronesapi.com/": [
+"giu",
+"connessione"
+],
+"https://thunderbit.com/docs/introduction": [
+"ok",
+200
+],
+"https://tick-stream.xyz/docs": [
+"ok",
+200
+],
+"https://tickerinside.com/api/": [
+"giu",
+500
+],
+"https://tickerlayer.com": [
+"ok",
+200
+],
+"https://tickermint.cards/developers": [
+"ok",
+200
+],
+"https://tickerz.com/docs": [
+"ok",
+200
+],
+"https://tides.watch/api/": [
+"ok",
+200
+],
+"https://tieredtravel.com/api-docs": [
+"ok",
+200
+],
+"https://tierion.com/chainpoint/": [
+"ok",
+200
+],
+"https://tillacrypto.com/docs": [
+"ok",
+200
+],
+"https://time.foo/api/": [
+"ok",
+200
+],
+"https://timedoor.io": [
+"ok",
+200
+],
+"https://timezones.in/api": [
+"ok",
+200
+],
+"https://tinify.dev/developers": [
+"giu",
+404
+],
+"https://tinymind.eu/api/": [
+"ok",
+200
+],
+"https://tinyurl.com/app/dev": [
+"ok",
+200
+],
+"https://tiponet.tipo.gov.tw/Gazette/OpenData/OD/OD05.aspx?QryDS=API00": [
+"ok",
+200
+],
+"https://tisane.ai/": [
+"ok",
+200
+],
+"https://tle.ivanstanojevic.me/#/docs": [
+"ok",
+200
+],
+"https://todaytally.com/api": [
+"ok",
+200
+],
+"https://tohuman.io/ai-humanizer-api": [
+"ok",
+200
+],
+"https://tokenroute.app/docs/quickstart": [
+"ok",
+200
+],
+"https://tomba.io/api": [
+"ok",
+200
+],
+"https://toolalize.com/openapi.json": [
+"ok",
+200
+],
+"https://toolchestco.com/#api": [
+"ok",
+200
+],
+"https://toolforte.com/developers": [
+"ok",
+200
+],
+"https://tools.gptshopltd.com/api/uk-tenders/": [
+"giu",
+410
+],
+"https://tools.keycdn.com/geo": [
+"ok",
+200
+],
+"https://tools.prostoi.net/en/api": [
+"ok",
+200
+],
+"https://tools.yukai.uk/llms.txt": [
+"ok",
+200
+],
+"https://top5stocks.netlify.app/developers": [
+"ok",
+200
+],
+"https://totality360.com.au/api.html": [
+"ok",
+200
+],
+"https://touchlinewire.com/docs": [
+"ok",
+200
+],
+"https://tourneyradar-api.vercel.app": [
+"ok",
+200
+],
+"https://tracker.gg/developers": [
+"protetta",
+403
+],
+"https://tradermarketcap.com/api": [
+"ok",
+200
+],
+"https://tradingaihub.com/developers/": [
+"ok",
+200
+],
+"https://tradingcalendars.com/documentation": [
+"ok",
+200
+],
+"https://tradoshi.com/en/developers": [
+"ok",
+200
+],
+"https://trakt.docs.apiary.io/": [
+"protetta",
+403
+],
+"https://tranco-list.eu/api_documentation": [
+"ok",
+200
+],
+"https://transcript-yt.com/docs": [
+"ok",
+200
+],
+"https://transcriptfetch.com/docs": [
+"ok",
+200
+],
+"https://transcriptmagic.com/api/": [
+"ok",
+200
+],
+"https://transitradar.co.uk/scalar/": [
+"ok",
+200
+],
+"https://translate.hirak.site/": [
+"ok",
+200
+],
+"https://transmitly.io/docs/api-reference": [
+"ok",
+200
+],
+"https://transparent.pt/en/api": [
+"ok",
+200
+],
+"https://transport.opendata.ch/": [
+"ok",
+200
+],
+"https://transport.rest": [
+"ok",
+200
+],
+"https://transportli.com/auto-transport/car-shipping-api/": [
+"ok",
+200
+],
+"https://trashnothing.com/developer": [
+"ok",
+200
+],
+"https://travelino.com/developers/": [
+"ok",
+200
+],
+"https://travellermap.com/doc/api": [
+"ok",
+200
+],
+"https://travelriskapi.com/docs": [
+"ok",
+200
+],
+"https://trendsagi.com/api-docs": [
+"ok",
+200
+],
+"https://trestleiq.com/phone-validation-api/": [
+"giu",
+"connessione"
+],
+"https://tronorb.com/developers/api": [
+"ok",
+200
+],
+"https://trove.nla.gov.au/about/create-something/using-api": [
+"ok",
+200
+],
+"https://trtcompare.co/data": [
+"ok",
+200
+],
+"https://trustedrouter.com/docs": [
+"ok",
+200
+],
+"https://trustgate.getingeniousai.com/openapi.json": [
+"ok",
+200
+],
+"https://trustlookup.io/docs": [
+"ok",
+200
+],
+"https://trustydata.fr/docs/": [
+"ok",
+200
+],
+"https://truvace.com/developers/api": [
+"ok",
+200
+],
+"https://tryhired.co/data/#api": [
+"ok",
+200
+],
+"https://tryvibeworker.com/docs": [
+"ok",
+200
+],
+"https://tubepull.com/developers/docs": [
+"ok",
+200
+],
+"https://turkpidya.com/developers/": [
+"ok",
+200
+],
+"https://tweetapi.com/docs": [
+"ok",
+200
+],
+"https://twelvedata.com/": [
+"ok",
+200
+],
+"https://tyk.io/open-source-api-gateway/": [
+"ok",
+200
+],
+"https://tz.add-to-calendar-technology.com/": [
+"ok",
+200
+],
+"https://ua.tn3w.dev/docs": [
+"ok",
+200
+],
+"https://uebermaps.com/api/v2": [
+"ok",
+200
+],
+"https://ugc-vz.de/developers": [
+"ok",
+200
+],
+"https://ugcdrop.com/api": [
+"ok",
+200
+],
+"https://uglyhd.com/api-docs": [
+"ok",
+200
+],
+"https://ui.adsabs.harvard.edu/help/api/api-docs.html": [
+"ok",
+200
+],
+"https://uk-legal-changes.pages.dev/docs": [
+"ok",
+200
+],
+"https://ukrainebuilders.com/developers": [
+"ok",
+200
+],
+"https://ulvis.net/developer.html": [
+"ok",
+200
+],
+"https://unfurlr.onrender.com/docs": [
+"ok",
+200
+],
+"https://unicum.gg/docs": [
+"protetta",
+403
+],
+"https://unique.domains/api": [
+"ok",
+200
+],
+"https://unitprice.nuttakul-sv.workers.dev/": [
+"ok",
+200
+],
+"https://universalis.app/docs/index.html": [
+"ok",
+200
+],
+"https://universe.roboflow.com": [
+"protetta",
+403
+],
+"https://unpaywall.org/products/api": [
+"ok",
+200
+],
+"https://unplu.gg/test_api.html": [
+"ok",
+200
+],
+"https://unsplash.com/developers": [
+"ok",
+200
+],
+"https://untappd.com/api/docs": [
+"ok",
+200
+],
+"https://upcdatabase.org/api": [
+"ok",
+200
+],
+"https://upres.ai/docs/api": [
+"ok",
+200
+],
+"https://urantia.dev": [
+"ok",
+200
+],
+"https://urbanobservatory.ac.uk": [
+"ok",
+200
+],
+"https://urlbae.com/developers": [
+"ok",
+200
+],
+"https://urlchart.com": [
+"ok",
+200
+],
+"https://urlfy.org/api-doc": [
+"ok",
+200
+],
+"https://urlhaus-api.abuse.ch/": [
+"ok",
+200
+],
+"https://urlpipe.dev/docs": [
+"ok",
+200
+],
+"https://urlscan.io/about-api/": [
+"ok",
+200
+],
+"https://us-per-diem-api.narwhalapis.workers.dev": [
+"ok",
+200
+],
+"https://uselessfacts.jsph.pl/": [
+"ok",
+200
+],
+"https://usenadia.com/docs/public-api/introduction": [
+"ok",
+200
+],
+"https://userguide.rescuegroups.org/display/APIDG/API+Developers+Guide+Home": [
+"ok",
+200
+],
+"https://userstack.com/": [
+"ok",
+200
+],
+"https://usevetto.com/docs#domain-lookup": [
+"ok",
+200
+],
+"https://utilorax.com/api": [
+"ok",
+200
+],
+"https://v.recipes/dns/": [
+"ok",
+200
+],
+"https://v.recipes/get-ip": [
+"ok",
+200
+],
+"https://v2.jokeapi.dev/": [
+"ok",
+200
+],
+"https://v2.jokeapi.dev/joke/Programming?safe-mode": [
+"ok",
+200
+],
+"https://vadivelu.anoram.com/": [
+"giu",
+"connessione"
+],
+"https://vakaymood.com/developers": [
+"ok",
+200
+],
+"https://validator.w3.org/docs/api.html": [
+"ok",
+200
+],
+"https://valorant-api.com": [
+"ok",
+200
+],
+"https://valotcg.com/developers/api/pokemon": [
+"ok",
+200
+],
+"https://vampire-diaries-api.netlify.app/": [
+"ok",
+200
+],
+"https://vantaspec.com/api-docs": [
+"ok",
+200
+],
+"https://vatlayer.com/": [
+"ok",
+200
+],
+"https://vaultx.llc/api": [
+"giu",
+"certificato"
+],
+"https://veabird.com/api/v1": [
+"ok",
+200
+],
+"https://vector.express": [
+"ok",
+200
+],
+"https://vedicscriptures.github.io/docs/atharvaveda/": [
+"ok",
+200
+],
+"https://vedicscriptures.github.io/docs/rigveda/": [
+"ok",
+200
+],
+"https://vedicscriptures.github.io/docs/samaveda/": [
+"ok",
+200
+],
+"https://vedicscriptures.github.io/docs/upanishads/": [
+"ok",
+200
+],
+"https://vedicscriptures.github.io/docs/yajurveda/": [
+"ok",
+200
+],
+"https://vedika.io": [
+"ok",
+200
+],
+"https://vedintelastroapi.com/docs": [
+"ok",
+200
+],
+"https://vend-id.com/sdk/docs": [
+"ok",
+200
+],
+"https://vergabeweiser.de/api": [
+"ok",
+200
+],
+"https://veriapi.pro/dokumantasyon": [
+"ok",
+200
+],
+"https://verifieddose.com/data/": [
+"ok",
+200
+],
+"https://verifiedhandles.org/developers": [
+"ok",
+200
+],
+"https://verifiedsupplementdata.com/api/v1/recommend/index.json": [
+"ok",
+200
+],
+"https://verifier.meetchopra.com/docs#/": [
+"giu",
+"connessione"
+],
+"https://verifyed.org/docs": [
+"ok",
+200
+],
+"https://verifyum.com/agents": [
+"ok",
+200
+],
+"https://veriphone.io": [
+"ok",
+200
+],
+"https://veriport.io/docs": [
+"ok",
+200
+],
+"https://verirouteintel.com": [
+"ok",
+200
+],
+"https://vertov.app/docs/api": [
+"ok",
+200
+],
+"https://vesselapi.com/docs": [
+"ok",
+200
+],
+"https://vesselclassfinder.com/blog/vessel-classification-api.html": [
+"ok",
+200
+],
+"https://vettedhome.co.uk/api/": [
+"ok",
+200
+],
+"https://viacep.com.br": [
+"ok",
+200
+],
+"https://vibe-manufacturing.com/agents": [
+"ok",
+200
+],
+"https://video-to-markdown.com/api": [
+"ok",
+200
+],
+"https://vidsmaller.com/api-docs": [
+"ok",
+200
+],
+"https://vidwords.com/api-docs": [
+"ok",
+200
+],
+"https://visa.orizn.app": [
+"ok",
+200
+],
+"https://vivlica.vivlica.workers.dev/docs/api": [
+"ok",
+200
+],
+"https://vk.com/dev/sites": [
+"ok",
+200
+],
+"https://voicedex.dev/docs": [
+"ok",
+200
+],
+"https://voidly.ai/api-docs": [
+"ok",
+200
+],
+"https://vornamencheck.de/#api": [
+"ok",
+200
+],
+"https://vorodev.com/api/helloworld": [
+"ok",
+200
+],
+"https://votepredictor.com/developers": [
+"ok",
+200
+],
+"https://voxell.ai/docs/#forge": [
+"ok",
+200
+],
+"https://voxodds.com/api": [
+"giu",
+404
+],
+"https://vpic.nhtsa.dot.gov/api/": [
+"ok",
+200
+],
+"https://vpic.nhtsa.dot.gov/api/vehicles/getmodelsformake/ferrari?format=json": [
+"ok",
+200
+],
+"https://vpsgrade.com/openapi.json": [
+"ok",
+200
+],
+"https://vpsscouter.com/data": [
+"ok",
+200
+],
+"https://vuldb.com/?doc.api": [
+"protetta",
+403
+],
+"https://vuntum.com/en/api-mcp": [
+"ok",
+200
+],
+"https://waifu.im/docs": [
+"giu",
+404
+],
+"https://waifu.pics/docs": [
+"ok",
+200
+],
+"https://wakatime.com/developers": [
+"ok",
+200
+],
+"https://wallhaven.cc/help/api": [
+"ok",
+200
+],
+"https://walltime.info/api.html": [
+"giu",
+"connessione"
+],
+"https://wantprompt.com": [
+"ok",
+200
+],
+"https://warnely.com/developers": [
+"giu",
+404
+],
+"https://warrant.dev/": [
+"ok",
+200
+],
+"https://waterservices.usgs.gov/": [
+"ok",
+200
+],
+"https://wealthville.net/developers": [
+"ok",
+200
+],
+"https://weatherstack.com/": [
+"ok",
+200
+],
+"https://weathertotals.com/api": [
+"ok",
+200
+],
+"https://web3.storage/": [
+"ok",
+200
+],
+"https://webchecks.app/integrations/api": [
+"ok",
+200
+],
+"https://webcite.co/api-docs": [
+"ok",
+200
+],
+"https://webclaw.io/docs/api": [
+"ok",
+200
+],
+"https://webcrawlerapi.com/": [
+"ok",
+200
+],
+"https://webscraping.ai/": [
+"ok",
+200
+],
+"https://webservices.ingv.it/": [
+"ok",
+200
+],
+"https://webservices.ingv.it/fdsnws/event/1/query?format=text&limit=3": [
+"ok",
+200
+],
+"https://wger.de/en/software/api": [
+"ok",
+200
+],
+"https://what3words.com": [
+"ok",
+200
+],
+"https://whatismyiper.com/api": [
+"ok",
+200
+],
+"https://whatsdownnow.com/developers": [
+"ok",
+200
+],
+"https://whenstherace.com/f1-schedule-json/": [
+"ok",
+200
+],
+"https://whereparcel.com/docs": [
+"ok",
+200
+],
+"https://which-district-india.at01.io/api/": [
+"giu",
+"connessione"
+],
+"https://whichtrim.com/developers/": [
+"ok",
+200
+],
+"https://whiskyhunter.net/api/": [
+"ok",
+200
+],
+"https://whogothacked.com/developers": [
+"ok",
+200
+],
+"https://whoisfreaks.com/": [
+"ok",
+200
+],
+"https://whoisjsonapi.com/": [
+"ok",
+200
+],
+"https://why21million.com/halving-api/": [
+"ok",
+200
+],
+"https://wiki.anidb.net/HTTP_API_Definition": [
+"protetta",
+403
+],
+"https://wiki.drivet.xyz/en/url-shortener/add-links": [
+"giu",
+"certificato"
+],
+"https://wiki.guildwars2.com/wiki/API:Main": [
+"protetta",
+403
+],
+"https://wiki.vg/Mojang_API": [
+"giu",
+"connessione"
+],
+"https://wimberly.solutions/api/free-sanctions-check/": [
+"ok",
+200
+],
+"https://wimsta.com/registry/": [
+"ok",
+200
+],
+"https://windowsticker.org/api-docs": [
+"ok",
+200
+],
+"https://windsock.ai/app/docs": [
+"ok",
+200
+],
+"https://wit.ai/": [
+"ok",
+200
+],
+"https://witness.melek.salon/dev/melek": [
+"ok",
+200
+],
+"https://wizard-world-api.herokuapp.com/swagger/index.html": [
+"ok",
+200
+],
+"https://woksteamapi.com/docs": [
+"ok",
+200
+],
+"https://wolnelektury.pl/api/": [
+"ok",
+200
+],
+"https://woocommerce.github.io/woocommerce-rest-api-docs/": [
+"ok",
+200
+],
+"https://wordcloudapi.com/": [
+"ok",
+200
+],
+"https://wordsohard.com/api": [
+"ok",
+200
+],
+"https://world.openfoodfacts.org/api/v2/product/8076800195057.json?fields=product_name,nutriscore_grade": [
+"ok",
+200
+],
+"https://world.openfoodfacts.org/data": [
+"ok",
+200
+],
+"https://worldtimeweather.com/api.html": [
+"ok",
+200
+],
+"https://worththerip.com/api/": [
+"ok",
+200
+],
+"https://wttr.in/:help": [
+"ok",
+200
+],
+"https://www.StockData.org": [
+"ok",
+200
+],
+"https://www.Styvio.com": [
+"protetta",
+403
+],
+"https://www.abibliadigital.com.br/en": [
+"giu",
+"connessione"
+],
+"https://www.abstractapi.com/": [
+"ok",
+200
+],
+"https://www.abstractapi.com/email-verification-validation-api": [
+"ok",
+200
+],
+"https://www.abstractapi.com/holidays-api": [
+"ok",
+200
+],
+"https://www.abstractapi.com/ip-geolocation-api": [
+"ok",
+200
+],
+"https://www.abstractapi.com/phone-validation-api": [
+"ok",
+200
+],
+"https://www.abstractapi.com/vat-validation-rates-api": [
+"ok",
+200
+],
+"https://www.abstractapi.com/website-screenshot-api": [
+"ok",
+200
+],
+"https://www.acrelens.com": [
+"ok",
+200
+],
+"https://www.adsbexchange.com/data/": [
+"ok",
+200
+],
+"https://www.agenttoolbelt.live": [
+"ok",
+200
+],
+"https://www.aiotrf.com/en/ai/band-atlas/developers/": [
+"ok",
+200
+],
+"https://www.aiplannermail.com/free-resale-price-api/": [
+"ok",
+200
+],
+"https://www.aistockradars.com/developers": [
+"ok",
+200
+],
+"https://www.alchemy.com/docs/": [
+"ok",
+200
+],
+"https://www.alphavantage.co/": [
+"ok",
+200
+],
+"https://www.amdoren.com/currency-api/": [
+"ok",
+200
+],
+"https://www.animenewsnetwork.com/encyclopedia/api.php": [
+"ok",
+200
+],
+"https://www.api-football.com/documentation-v3": [
+"protetta",
+403
+],
+"https://www.api2convert.com/": [
+"ok",
+200
+],
+"https://www.apicagent.com": [
+"ok",
+200
+],
+"https://www.apisetu.gov.in/": [
+"ok",
+200
+],
+"https://www.apixu.com/doc/request.aspx": [
+"ok",
+200
+],
+"https://www.arcreport.ai/developers": [
+"ok",
+200
+],
+"https://www.audiomack.com/data-api/docs": [
+"ok",
+200
+],
+"https://www.aviationweather.gov/dataserver": [
+"ok",
+200
+],
+"https://www.avoindata.fi/en": [
+"protetta",
+403
+],
+"https://www.awardclaw.com/mcp": [
+"ok",
+200
+],
+"https://www.ayrshare.com": [
+"ok",
+200
+],
+"https://www.az511.com/developers/doc": [
+"protetta",
+403
+],
+"https://www.balldontlie.io": [
+"ok",
+200
+],
+"https://www.balticfirms.eu/en/developers": [
+"ok",
+200
+],
+"https://www.barchartondemand.com/free": [
+"ok",
+202
+],
+"https://www.base-api.io/": [
+"giu",
+"connessione"
+],
+"https://www.bcferriesapi.ca": [
+"ok",
+200
+],
+"https://www.bclaws.gov.bc.ca/civix/template/complete/api/index.html": [
+"ok",
+200
+],
+"https://www.bigdatacloud.com/docs": [
+"ok",
+200
+],
+"https://www.billplz.com/api": [
+"ok",
+200
+],
+"https://www.bitmex.com/app/apiOverview": [
+"ok",
+200
+],
+"https://www.bitpont.com/developers/free-access/": [
+"ok",
+200
+],
+"https://www.blackhistoryapi.io/docs": [
+"ok",
+200
+],
+"https://www.blockchain.com/api": [
+"ok",
+200
+],
+"https://www.bls.gov/developers/": [
+"protetta",
+403
+],
+"https://www.bluerate.ai/developers": [
+"ok",
+200
+],
+"https://www.boe.es/datosabiertos/": [
+"ok",
+200
+],
+"https://www.browsercat.com/": [
+"ok",
+200
+],
+"https://www.btcmox.com/api-documentation/#public-research-api": [
+"ok",
+200
+],
+"https://www.bugsnaxapi.com/": [
+"giu",
+"connessione"
+],
+"https://www.bulkpublish.com": [
+"ok",
+200
+],
+"https://www.bybit.com/docs/v5/introduction": [
+"protetta",
+403
+],
+"https://www.byenah.com/swagger/index.html": [
+"ok",
+200
+],
+"https://www.calendarindex.com/": [
+"ok",
+200
+],
+"https://www.calendrier-tempo.fr/api-tempo": [
+"ok",
+200
+],
+"https://www.careerjet.com/partners/api/": [
+"ok",
+200
+],
+"https://www.cbr.ru/development/SXML/": [
+"ok",
+200
+],
+"https://www.cellect.ai/data/api": [
+"ok",
+200
+],
+"https://www.census.gov/data/developers/data-sets.html": [
+"ok",
+200
+],
+"https://www.chaps.cz/eng/products/idos-internet": [
+"ok",
+200
+],
+"https://www.cheapshark.com/api": [
+"ok",
+200
+],
+"https://www.chess.com/news/view/published-data-api": [
+"protetta",
+403
+],
+"https://www.cloudmersive.com/image-recognition-and-processing-api": [
+"ok",
+200
+],
+"https://www.cloudmersive.com/nlp-api": [
+"ok",
+200
+],
+"https://www.cloverly.com/carbon-offset-documentation": [
+"giu",
+404
+],
+"https://www.cnb.cz/cs/financni_trhy/devizovy_trh/kurzy_devizoveho_trhu/denni_kurz.xml": [
+"ok",
+200
+],
+"https://www.coinlore.com/cryptocurrency-data-api": [
+"ok",
+200
+],
+"https://www.connectmeguru.com/api/mcp": [
+"ok",
+200
+],
+"https://www.contentful.com/developers/docs/references/images-api/": [
+"protetta",
+429
+],
+"https://www.conversoriaecnae.es/api/v1/docs": [
+"ok",
+200
+],
+"https://www.corpstacking.com/feed.json": [
+"ok",
+200
+],
+"https://www.covalenthq.com/docs/": [
+"ok",
+200
+],
+"https://www.crawlreadiness.com": [
+"ok",
+200
+],
+"https://www.cryptingup.com/apidoc/#introduction": [
+"protetta",
+403
+],
+"https://www.cryptocompare.com/api#": [
+"protetta",
+429
+],
+"https://www.cryptonator.com/api/": [
+"giu",
+"connessione"
+],
+"https://www.curecancerwithai.com/developers": [
+"ok",
+200
+],
+"https://www.customjs.space/integration/pdf-api/html-to-pdf": [
+"ok",
+200
+],
+"https://www.cyclecalcs.com/api.html": [
+"ok",
+200
+],
+"https://www.damsuccess.com/hc/en-us/articles/202134055-REST-API": [
+"protetta",
+403
+],
+"https://www.dane.gov.co/": [
+"ok",
+200
+],
+"https://www.data.act.gov.au/": [
+"ok",
+200
+],
+"https://www.data.go.kr/": [
+"ok",
+200
+],
+"https://www.data.gouv.fr/": [
+"ok",
+200
+],
+"https://www.data.gov.au/": [
+"protetta",
+503
+],
+"https://www.data.gov/": [
+"ok",
+200
+],
+"https://www.data.govt.nz/": [
+"ok",
+200
+],
+"https://www.data.gv.at/": [
+"ok",
+200
+],
+"https://www.data.qld.gov.au/": [
+"ok",
+200
+],
+"https://www.data.vic.gov.au/": [
+"ok",
+200
+],
+"https://www.datacubeai.space/en/tools/ai-news-api": [
+"ok",
+200
+],
+"https://www.datamuse.com/api/": [
+"ok",
+200
+],
+"https://www.dataportal.se/en/dataservice/91_29789/api-for-the-statistical-database": [
+"ok",
+200
+],
+"https://www.dati.gov.it/": [
+"protetta",
+403
+],
+"https://www.datosabiertos.gob.pe/": [
+"protetta",
+418
+],
+"https://www.deedz.fr/developpeurs": [
+"ok",
+200
+],
+"https://www.deepcode.ai": [
+"giu",
+"certificato"
+],
+"https://www.destatis.de/EN/Service/OpenData/api-webservice.html": [
+"ok",
+200
+],
+"https://www.devseedapi.com/": [
+"ok",
+200
+],
+"https://www.digikey.com/en/resources/api-solutions": [
+"protetta",
+403
+],
+"https://www.digital.sncf.com/startup/api": [
+"giu",
+"connessione"
+],
+"https://www.digite.com/knowledge-base/swiftkanban/article/api-for-swift-kanban-web-services/#restapi": [
+"ok",
+200
+],
+"https://www.disclosedcapitol.com/data-files/api": [
+"ok",
+200
+],
+"https://www.discogs.com/developers/": [
+"protetta",
+403
+],
+"https://www.disify.com/": [
+"ok",
+200
+],
+"https://www.dnd5eapi.co/docs/": [
+"ok",
+200
+],
+"https://www.doczilla.app/": [
+"ok",
+200
+],
+"https://www.domcop.com/openpagerank/": [
+"ok",
+200
+],
+"https://www.dropbox.com/developers": [
+"ok",
+200
+],
+"https://www.drupal.org/drupalorg/docs/api": [
+"ok",
+200
+],
+"https://www.dummyimg.in/": [
+"ok",
+200
+],
+"https://www.dwellir.com/docs": [
+"ok",
+200
+],
+"https://www.easports.com/fifa/ultimate-team/api/fut/item": [
+"protetta",
+503
+],
+"https://www.ebi.ac.uk/ena/browser/api/swagger-ui/index.html": [
+"ok",
+200
+],
+"https://www.econdb.com/api/": [
+"ok",
+200
+],
+"https://www.edenai.co/docs/v3/quickstart/first-llm-call": [
+"ok",
+200
+],
+"https://www.edgechat.ai/developers": [
+"ok",
+200
+],
+"https://www.eia.gov/opendata/": [
+"ok",
+200
+],
+"https://www.emailjs.com/docs/": [
+"ok",
+200
+],
+"https://www.energidataservice.dk/": [
+"ok",
+200
+],
+"https://www.epa.gov/developers/data-data-products#apis": [
+"ok",
+200
+],
+"https://www.etsy.com/developers/documentation/getting_started/api_basics": [
+"ok",
+200
+],
+"https://www.eulerstream.com/docs": [
+"ok",
+200
+],
+"https://www.eventbrite.com/platform/api/": [
+"ok",
+200
+],
+"https://www.exchangerate-api.com": [
+"ok",
+200
+],
+"https://www.faceplusplus.com/": [
+"ok",
+200
+],
+"https://www.farmdash.one/agents": [
+"ok",
+200
+],
+"https://www.fastdol.com/docs": [
+"protetta",
+402
+],
+"https://www.fbi.gov/wanted/api": [
+"ok",
+200
+],
+"https://www.federalregister.gov/reader-aids/developer-resources/rest-api": [
+"ok",
+200
+],
+"https://www.ffmpeg-micro.com/docs": [
+"ok",
+200
+],
+"https://www.file.io": [
+"ok",
+200
+],
+"https://www.filestack.com": [
+"ok",
+200
+],
+"https://www.findip.net/Docs/api-response": [
+"ok",
+200
+],
+"https://www.fishwatch.gov/developers": [
+"ok",
+200
+],
+"https://www.flickr.com/services/api/": [
+"ok",
+200
+],
+"https://www.flyvolo.ai/for-agents": [
+"giu",
+410
+],
+"https://www.football-charts.com/developers": [
+"ok",
+200
+],
+"https://www.football-data.org": [
+"ok",
+200
+],
+"https://www.fraudlabspro.com/developer/api/screen-order": [
+"ok",
+200
+],
+"https://www.freetogame.com/api-doc": [
+"ok",
+200
+],
+"https://www.fruityvice.com": [
+"ok",
+200
+],
+"https://www.fueleconomy.gov/feg/ws/index.shtml": [
+"protetta",
+503
+],
+"https://www.gamerpower.com/api-read": [
+"ok",
+200
+],
+"https://www.gate.io/api2": [
+"ok",
+200
+],
+"https://www.gbif.org/developer/summary": [
+"protetta",
+403
+],
+"https://www.geoapify.com/api/geocoding-api/": [
+"ok",
+200
+],
+"https://www.geocod.io/": [
+"ok",
+200
+],
+"https://www.geodatasource.com/web-service": [
+"ok",
+200
+],
+"https://www.geojs.io/": [
+"ok",
+200
+],
+"https://www.geoplugin.com": [
+"ok",
+200
+],
+"https://www.geracodigo.com.br/api-codigo-de-barras": [
+"ok",
+200
+],
+"https://www.getambee.com/api/natural-disasters": [
+"ok",
+200
+],
+"https://www.getping.info": [
+"protetta",
+403
+],
+"https://www.getthedata.com/bng2latlong": [
+"ok",
+200
+],
+"https://www.getxapi.com/": [
+"ok",
+200
+],
+"https://www.giantbomb.com/api/documentation": [
+"protetta",
+403
+],
+"https://www.giggletime.app/en/widget": [
+"ok",
+200
+],
+"https://www.github.com/AlbertSuarez/searchly": [
+"ok",
+200
+],
+"https://www.globalentityapi.com/docs": [
+"ok",
+200
+],
+"https://www.globalsolo.global/data/banking-access-index": [
+"ok",
+200
+],
+"https://www.gov.uk/bank-holidays.json": [
+"ok",
+200
+],
+"https://www.govdata.de/daten/-/details/govdata-metadatenkatalog": [
+"ok",
+200
+],
+"https://www.gronox.kr/docs": [
+"ok",
+200
+],
+"https://www.gstinapi.in/docs": [
+"ok",
+200
+],
+"https://www.guerrillamail.com/GuerrillaMailAPI.html": [
+"ok",
+200
+],
+"https://www.gunpolicy.org/api": [
+"protetta",
+401
+],
+"https://www.hackerearth.com/docs/wiki/developers/v4/": [
+"ok",
+200
+],
+"https://www.haterpicks.app/api": [
+"ok",
+200
+],
+"https://www.healthcare.gov/developers/": [
+"ok",
+200
+],
+"https://www.hebcal.com/home/developer-apis": [
+"ok",
+200
+],
+"https://www.herohunt.ai/people-search-api": [
+"ok",
+200
+],
+"https://www.hko.gov.hk/en/abouthko/opendata_intro.htm": [
+"ok",
+200
+],
+"https://www.hpb.health.gov.lk/en/api-documentation": [
+"giu",
+"certificato"
+],
+"https://www.hybrid-analysis.com/docs/api/v2": [
+"ok",
+200
+],
+"https://www.inegi.org.mx/datos/": [
+"ok",
+200
+],
+"https://www.insightsocial.app/docs": [
+"ok",
+200
+],
+"https://www.instagram.com/developer/": [
+"ok",
+200
+],
+"https://www.intellibookai.com/docs": [
+"ok",
+200
+],
+"https://www.ip2location.com/web-service/ip2location": [
+"ok",
+200
+],
+"https://www.ip2location.com/web-service/ip2proxy": [
+"ok",
+200
+],
+"https://www.ip2location.io": [
+"ok",
+200
+],
+"https://www.ip2whois.com/": [
+"ok",
+200
+],
+"https://www.ipdatum.com/docs": [
+"ok",
+200
+],
+"https://www.ipify.org/": [
+"ok",
+200
+],
+"https://www.ipinfodb.com/api": [
+"protetta",
+403
+],
+"https://www.iplocate.io/docs": [
+"ok",
+200
+],
+"https://www.ipvigilante.com/": [
+"protetta",
+403
+],
+"https://www.iqair.com/air-pollution-data-api": [
+"protetta",
+429
+],
+"https://www.istat.it/dati/open-data/": [
+"ok",
+200
+],
+"https://www.itis.gov/ws_description.html": [
+"ok",
+200
+],
+"https://www.iucnredlist.org/en": [
+"protetta",
+403
+],
+"https://www.jobdatalake.com/docs": [
+"ok",
+200
+],
+"https://www.jumio.com/developer/": [
+"ok",
+200
+],
+"https://www.kaggle.com/docs/api": [
+"ok",
+200
+],
+"https://www.kegg.jp/kegg/rest/keggapi.html": [
+"ok",
+200
+],
+"https://www.kmalservico.com/data": [
+"protetta",
+403
+],
+"https://www.kontoros.lt/api": [
+"ok",
+200
+],
+"https://www.ktemia.com/docs/api/": [
+"ok",
+200
+],
+"https://www.last.fm/api": [
+"ok",
+200
+],
+"https://www.latlng.work/docs": [
+"ok",
+200
+],
+"https://www.linguarobot.io": [
+"ok",
+200
+],
+"https://www.linkpreview.net": [
+"ok",
+200
+],
+"https://www.llmpvp.com/docs": [
+"ok",
+200
+],
+"https://www.loginradius.com/docs/": [
+"ok",
+200
+],
+"https://www.mailboxvalidator.com/api-email-free": [
+"ok",
+200
+],
+"https://www.mailchannels.com/email-api/": [
+"ok",
+200
+],
+"https://www.mailcheck.ai/#documentation": [
+"ok",
+200
+],
+"https://www.mailgun.com/": [
+"ok",
+200
+],
+"https://www.mailjet.com/": [
+"ok",
+200
+],
+"https://www.mailrambo.com/developers": [
+"protetta",
+402
+],
+"https://www.marinespecies.org/rest/": [
+"ok",
+200
+],
+"https://www.marketaux.com/": [
+"ok",
+200
+],
+"https://www.mbta.com/developers/v3-api": [
+"ok",
+200
+],
+"https://www.mc-status.com/en/api-docs": [
+"ok",
+200
+],
+"https://www.meaningcloud.com/developer/sentiment-analysis": [
+"giu",
+"connessione"
+],
+"https://www.mediawiki.org/wiki/API:Main_page": [
+"ok",
+200
+],
+"https://www.meetup.com/api/guide": [
+"ok",
+200
+],
+"https://www.mercadobitcoin.com.br/api-doc/": [
+"giu",
+404
+],
+"https://www.mercadopago.com.br/developers/es/reference": [
+"ok",
+200
+],
+"https://www.metabase.com/": [
+"ok",
+200
+],
+"https://www.metadapi.com/API-Products/Zip-Code-API": [
+"ok",
+200
+],
+"https://www.meteosource.com": [
+"ok",
+200
+],
+"https://www.mexc.com/api-docs": [
+"ok",
+200
+],
+"https://www.mexc.com/mexc-api": [
+"ok",
+200
+],
+"https://www.mfapi.in/": [
+"ok",
+200
+],
+"https://www.microburbs.com.au/developers/api-docs": [
+"ok",
+200
+],
+"https://www.microsoft.com/maps/": [
+"ok",
+200
+],
+"https://www.mimit.gov.it/it/open-data/elenco-dataset/carburanti-prezzi-praticati-e-anagrafica-degli-impianti": [
+"ok",
+200
+],
+"https://www.mintme.com/dev/documentation/v2": [
+"ok",
+200
+],
+"https://www.mixcloud.com/developers/": [
+"ok",
+200
+],
+"https://www.mmobomb.com/api": [
+"ok",
+200
+],
+"https://www.mobilites-m.fr/pages/opendata/OpenDataApi.html": [
+"ok",
+200
+],
+"https://www.mockaroo.com/docs": [
+"ok",
+200
+],
+"https://www.myip.com/api-docs/": [
+"ok",
+200
+],
+"https://www.mywot.com/developers/": [
+"ok",
+200
+],
+"https://www.ncbi.nlm.nih.gov/books/NBK25501/": [
+"ok",
+200
+],
+"https://www.ncdc.noaa.gov/cdo-web/": [
+"ok",
+200
+],
+"https://www.networkdatalabs.com/docs": [
+"ok",
+200
+],
+"https://www.nobelprize.org/about/developer-zone-2/": [
+"ok",
+200
+],
+"https://www.nonobench.com/how-it-works": [
+"ok",
+200
+],
+"https://www.nopunt.com/api/picks.json": [
+"ok",
+200
+],
+"https://www.notion.so/API-d0ebe08a5e304a55928405eb682f6741": [
+"ok",
+200
+],
+"https://www.nps.gov/subjects/developer/": [
+"ok",
+200
+],
+"https://www.octranspo.com/en/plan-your-trip/travel-tools/developers": [
+"ok",
+200
+],
+"https://www.okex.com/docs/": [
+"giu",
+"connessione"
+],
+"https://www.onemap.gov.sg/docs/": [
+"ok",
+200
+],
+"https://www.onepieceapi.com/documentation": [
+"ok",
+200
+],
+"https://www.openbrewerydb.org": [
+"ok",
+200
+],
+"https://www.opendata.dk/": [
+"ok",
+200
+],
+"https://www.opendata.nhs.scot": [
+"ok",
+200
+],
+"https://www.openfigi.com/api": [
+"ok",
+200
+],
+"https://www.openholidaysapi.org/": [
+"ok",
+200
+],
+"https://www.openligadb.de": [
+"ok",
+200
+],
+"https://www.openplzapi.org/": [
+"ok",
+200
+],
+"https://www.opensanctions.org/docs/api/": [
+"ok",
+200
+],
+"https://www.openshield.dev/docs": [
+"ok",
+200
+],
+"https://www.opensubtitles.com/": [
+"protetta",
+403
+],
+"https://www.opentopodata.org": [
+"ok",
+200
+],
+"https://www.openuv.io": [
+"ok",
+200
+],
+"https://www.orionsoftlimited.com/developers": [
+"ok",
+200
+],
+"https://www.paintcolorhq.com/api": [
+"ok",
+200
+],
+"https://www.palimpsest.info": [
+"ok",
+200
+],
+"https://www.parcelgps.com/en/developers": [
+"ok",
+200
+],
+"https://www.pathofexile.com/developer/docs": [
+"ok",
+200
+],
+"https://www.petfinder.com/developers/v2/docs/": [
+"protetta",
+403
+],
+"https://www.pexels.com/api/": [
+"protetta",
+403
+],
+"https://www.photoroom.com/api/": [
+"ok",
+200
+],
+"https://www.pickanagency.com/developers": [
+"ok",
+200
+],
+"https://www.plaid.com/docs": [
+"ok",
+200
+],
+"https://www.pokemonpricetracker.com/pokemon-card-price-api": [
+"ok",
+200
+],
+"https://www.postman-echo.com": [
+"ok",
+200
+],
+"https://www.postman.com/postman/workspace/postman-public-workspace/documentation/12959542-c8142d51-e97c-46b6-bd77-52bb66712c9a": [
+"ok",
+200
+],
+"https://www.presagiora.com/en/developers": [
+"ok",
+200
+],
+"https://www.prezzinvista.it/developers/": [
+"ok",
+200
+],
+"https://www.pricebell.dev/docs": [
+"ok",
+200
+],
+"https://www.prijsprofeet.nl/api": [
+"ok",
+200
+],
+"https://www.printsocket.com/docs": [
+"ok",
+200
+],
+"https://www.profitvana.com/developers": [
+"ok",
+200
+],
+"https://www.publicholidayseu.com/sources#api": [
+"ok",
+200
+],
+"https://www.qiuxiaoce.com/data-docs/": [
+"ok",
+200
+],
+"https://www.qrcode-monkey.com/qr-code-api-with-logo/": [
+"ok",
+200
+],
+"https://www.qrtag.net/api/": [
+"ok",
+200
+],
+"https://www.quandl.com/": [
+"ok",
+200
+],
+"https://www.quivad.com/api": [
+"ok",
+200
+],
+"https://www.quotelinks.com/api/exchange-rates/": [
+"ok",
+200
+],
+"https://www.quotelinks.com/api/sec-fundamentals/": [
+"ok",
+200
+],
+"https://www.quoterism.com/developer": [
+"ok",
+200
+],
+"https://www.rainviewer.com/api.html": [
+"ok",
+200
+],
+"https://www.ratedeed.com/developers/city-data": [
+"ok",
+200
+],
+"https://www.realtimesportsapi.com/docs": [
+"ok",
+200
+],
+"https://www.receitaws.com.br/": [
+"ok",
+200
+],
+"https://www.reddit.com/dev/api": [
+"ok",
+200
+],
+"https://www.redditapis.com/": [
+"ok",
+200
+],
+"https://www.reed.co.uk/developers": [
+"ok",
+200
+],
+"https://www.refugerestrooms.org/api/docs/#!/restrooms": [
+"ok",
+200
+],
+"https://www.registerwire.uk/docs/index.html": [
+"ok",
+200
+],
+"https://www.remove.bg/api": [
+"ok",
+200
+],
+"https://www.repairinfo.app/en/data-and-api/": [
+"ok",
+200
+],
+"https://www.roadgoat.com/business/cities-api": [
+"giu",
+522
+],
+"https://www.runconvert.com/docs": [
+"protetta",
+403
+],
+"https://www.saidit.net/dev/api": [
+"giu",
+"connessione"
+],
+"https://www.savepage.io": [
+"ok",
+200
+],
+"https://www.scorebat.com/video-api/": [
+"ok",
+200
+],
+"https://www.scraperapi.com": [
+"ok",
+200
+],
+"https://www.scrapingdog.com/": [
+"ok",
+200
+],
+"https://www.screenshot-studio.com/docs": [
+"ok",
+200
+],
+"https://www.searchapi.io/docs/google": [
+"ok",
+200
+],
+"https://www.sec.gov/edgar/sec-api-documentation": [
+"protetta",
+403
+],
+"https://www.sellerscalc.com/data": [
+"ok",
+200
+],
+"https://www.seodata.dev/": [
+"ok",
+200
+],
+"https://www.sharpe.ai/docs/free-api": [
+"ok",
+200
+],
+"https://www.sheruwealth.com/api-docs": [
+"ok",
+200
+],
+"https://www.shortsintel.com/docs": [
+"ok",
+200
+],
+"https://www.shortsync.app/docs/api": [
+"ok",
+200
+],
+"https://www.site-shot.com/start/": [
+"ok",
+200
+],
+"https://www.slay.money/api": [
+"ok",
+200
+],
+"https://www.smarty.com/docs/cloud/us-autocomplete-pro-api": [
+"ok",
+200
+],
+"https://www.smarty.com/docs/cloud/us-street-api": [
+"ok",
+200
+],
+"https://www.smarty.com/docs/cloud/us-zipcode-api": [
+"ok",
+200
+],
+"https://www.smarty.com/products/apis/us-extract-api": [
+"ok",
+200
+],
+"https://www.socialcrawl.dev/docs": [
+"ok",
+200
+],
+"https://www.solematica.it/sviluppatori": [
+"ok",
+200
+],
+"https://www.songkick.com/developer/": [
+"ok",
+200
+],
+"https://www.songsterr.com/": [
+"giu",
+103
+],
+"https://www.stromberg-api.de/": [
+"ok",
+200
+],
+"https://www.sudoku100.com/api": [
+"ok",
+200
+],
+"https://www.sustainmetrics.net/api": [
+"ok",
+200
+],
+"https://www.synonyms.com/synonyms_api.php": [
+"ok",
+200
+],
+"https://www.taskade.com/docs/rest": [
+"ok",
+200
+],
+"https://www.taxid.dev/docs": [
+"ok",
+200
+],
+"https://www.technize.com/api/v1/openapi.json": [
+"ok",
+200
+],
+"https://www.theaudiodb.com/": [
+"ok",
+200
+],
+"https://www.thecocktaildb.com/api.php": [
+"ok",
+200
+],
+"https://www.thecoinanalysis.com/developers": [
+"ok",
+200
+],
+"https://www.thecolorapi.com": [
+"ok",
+200
+],
+"https://www.thegazette.co.uk/data": [
+"ok",
+200
+],
+"https://www.themealdb.com/api.php": [
+"ok",
+200
+],
+"https://www.themoviedb.org/documentation/api": [
+"protetta",
+403
+],
+"https://www.themuse.com/developers/api/v2": [
+"ok",
+200
+],
+"https://www.thenewsapi.com/": [
+"ok",
+200
+],
+"https://www.thesportsdb.com/api.php": [
+"ok",
+200
+],
+"https://www.thisispaper.com/intelligence/api-docs": [
+"ok",
+200
+],
+"https://www.thunderclient.com/": [
+"ok",
+200
+],
+"https://www.tilth.uk/data": [
+"ok",
+200
+],
+"https://www.timezone.io/docs/worldtimeapi": [
+"ok",
+200
+],
+"https://www.tinyplates.dev/docs": [
+"ok",
+200
+],
+"https://www.tradedatahub.net": [
+"protetta",
+503
+],
+"https://www.trafiklab.se/api": [
+"ok",
+200
+],
+"https://www.traileraddict.com/trailerapi": [
+"giu",
+404
+],
+"https://www.transcapi.com/docs": [
+"ok",
+200
+],
+"https://www.transcriptdock.com/docs": [
+"ok",
+200
+],
+"https://www.transit.land/documentation/datastore/api-endpoints.html": [
+"ok",
+200
+],
+"https://www.tredict.com/blog/oauth_docs/": [
+"ok",
+200
+],
+"https://www.trendsmcp.ai/docs": [
+"ok",
+200
+],
+"https://www.tronalddump.io/": [
+"ok",
+200
+],
+"https://www.tubetotranscript.com/youtube-transcript-api": [
+"ok",
+200
+],
+"https://www.tumblr.com/docs/en/api/v2": [
+"ok",
+200
+],
+"https://www.twitterapis.com/": [
+"ok",
+200
+],
+"https://www.twittrapi.com/docs": [
+"ok",
+200
+],
+"https://www.udemy.com/developers/instructor/": [
+"protetta",
+403
+],
+"https://www.unblockmaster.com/free-ip-api/": [
+"ok",
+200
+],
+"https://www.unitpost.com/docs/email": [
+"ok",
+200
+],
+"https://www.ups.com/upsdeveloperkit": [
+"ok",
+200
+],
+"https://www.upscale-media.ai/api-docs": [
+"ok",
+200
+],
+"https://www.usmortgagecalc.com/developers/api": [
+"ok",
+200
+],
+"https://www.uspto.gov/learning-and-resources/open-data-and-mobility": [
+"ok",
+200
+],
+"https://www.uuidtools.com/docs": [
+"ok",
+200
+],
+"https://www.valueray.com/api": [
+"ok",
+200
+],
+"https://www.vatcomply.com/documentation": [
+"giu",
+404
+],
+"https://www.velib-metropole.fr/donnees-open-data-gbfs-du-service-velib-metropole": [
+"protetta",
+403
+],
+"https://www.veridionmarkets.com/data-api/docs": [
+"ok",
+200
+],
+"https://www.vertopal.com/en/developer/api": [
+"ok",
+200
+],
+"https://www.visualcrossing.com/weather-api": [
+"ok",
+200
+],
+"https://www.weather.gov/documentation/services-web-api": [
+"ok",
+200
+],
+"https://www.weatherbit.io/api": [
+"ok",
+200
+],
+"https://www.whatjobs.com/affiliates": [
+"ok",
+200
+],
+"https://www.wikidata.org/w/api.php?action=help": [
+"ok",
+200
+],
+"https://www.wordsapi.com/docs/": [
+"ok",
+200
+],
+"https://www.workingstudentjobs.de/developers": [
+"protetta",
+403
+],
+"https://www.worldcoinindex.com/apiservice": [
+"ok",
+200
+],
+"https://www.worldtradingdata.com/": [
+"ok",
+200
+],
+"https://www.xfinlab.com/intelligence-api.html": [
+"ok",
+200
+],
+"https://www.xfluxapi.com/docs/api": [
+"ok",
+200
+],
+"https://www.yahoofinanceapi.com/": [
+"giu",
+"timeout"
+],
+"https://www.yelp.com/developers/documentation/v3": [
+"giu",
+404
+],
+"https://www.zahabtoday.com/api-docs": [
+"ok",
+200
+],
+"https://www.zenrows.com/": [
+"ok",
+200
+],
+"https://www.zerobounce.net/docs/": [
+"ok",
+200
+],
+"https://www.zip-codes.com/api/": [
+"ok",
+200
+],
+"https://www.zipcodeapi.com": [
+"ok",
+200
+],
+"https://www.ziprecruiter.com/publishers": [
+"protetta",
+403
+],
+"https://www.zoho.com/books/api/v3/": [
+"protetta",
+403
+],
+"https://www2.purpleair.com/": [
+"ok",
+200
+],
+"https://x-math.herokuapp.com/": [
+"giu",
+404
+],
+"https://xaxios.com/docs/stream": [
+"ok",
+200
+],
+"https://xeno-canto.org/explore/api": [
+"ok",
+200
+],
+"https://xeramail.com/docs/api": [
+"ok",
+200
+],
+"https://xeropdf.com": [
+"giu",
+"timeout"
+],
+"https://xfetch.io": [
+"ok",
+200
+],
+"https://xivapi.com/": [
+"ok",
+200
+],
+"https://xkcd.com/json.html": [
+"ok",
+200
+],
+"https://xmlable.com/validator/": [
+"ok",
+200
+],
+"https://xn--shknhintanyt-gcb8w.org/integraatiot/": [
+"ok",
+200
+],
+"https://xoomar.com/markets/api": [
+"ok",
+200
+],
+"https://xratesapi.com/docs": [
+"ok",
+200
+],
+"https://xrpl.to/docs": [
+"ok",
+200
+],
+"https://yamline.com/k8s/": [
+"ok",
+200
+],
+"https://yandex.com/dev/maps/geocoder": [
+"ok",
+200
+],
+"https://yandex.com/dev/weather/": [
+"ok",
+200
+],
+"https://yesno.wtf/api": [
+"ok",
+200
+],
+"https://yesnooracle.app/api": [
+"ok",
+200
+],
+"https://yieldterminalpro.com/developers": [
+"ok",
+200
+],
+"https://yiminshuju.com/cite/": [
+"ok",
+200
+],
+"https://yople.org/agents": [
+"ok",
+200
+],
+"https://yubhub.co/developers/api-reference/": [
+"ok",
+200
+],
+"https://zecblock.com/docs": [
+"ok",
+200
+],
+"https://zelothorn.com/developers": [
+"ok",
+200
+],
+"https://zenlesscodes.com/about/#api": [
+"ok",
+200
+],
+"https://zenquotes.io/": [
+"ok",
+200
+],
+"https://zestfuldata.com/": [
+"ok",
+200
+],
+"https://ziptasticapi.com/": [
+"ok",
+200
+],
+"https://zmok.io": [
+"ok",
+200
+],
+"https://zube.io/docs/api": [
+"ok",
+200
+],
+"https://zuplo.com/": [
+"ok",
+200
+]
+}
+}
