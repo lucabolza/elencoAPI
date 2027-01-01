@@ -83,18 +83,18 @@ function creaMotore(righe, categorie, testoSinonimi) {
       const grezza = q.trim().replace(/\s+/g, ' ');
       for (const [a, b] of FRASI) q = q.replace(new RegExp(' ' + a + ' ', 'g'), ' ' + b + ' ');
       let w = [...new Set(q.split(' ').filter(Boolean))]; const utili = w.filter(x => !VUOTE.has(x)); if (utili.length) w = utili; else if (w.every(x => VUOTE.has(x)) && !w.some(x => nomi.includes(x))) w = [];
-      const punti = new Map(), trovate = new Map();
+      const punti = new Map(), trovate = new Map(), nelLuogo = new Set(); let luogoDetto = '';
       w = w.slice(0, 10).map(x => {
         let c = collegate(x);
         if (!c.size) { const y = correggi(x); if (y) { correzioni.push([x, y]); c = collegate(y); x = y } }
         return [x, c, LUOGHI.has(x)];
       });
       const utiliW = w.filter(x => x[1].size), soggetti = utiliW.filter(x => !x[2]).length;
-      for (const [, c, luogo] of utiliW) {
+      for (const [x0, c, luogo] of utiliW) { if (luogo && soggetti) luogoDetto = x0;
         const qui = new Map(); let forti = 0; for (const x of c.keys()) for (const q of IDX.get(x).values()) if (q > 1) forti++; const deboli = forti < 3;
         for (const [x, p] of c) { if (x.length > 2) mostra.add(x); for (const [i, peso] of IDX.get(x)) { if (peso == 1 && !deboli) continue; const v = p * Math.sqrt(peso); if ((qui.get(i) || 0) < v) qui.set(i, v) } }
         const idf = Math.log(1 + N / qui.size);
-        for (const [i, v] of qui) { punti.set(i, (punti.get(i) || 0) + v * idf); if (!luogo || !soggetti) trovate.set(i, (trovate.get(i) || 0) + 1) }
+        for (const [i, v] of qui) { punti.set(i, (punti.get(i) || 0) + v * idf); if (luogo && soggetti) nelLuogo.add(i); if (!luogo || !soggetti) trovate.set(i, (trovate.get(i) || 0) + 1) }
       }
       // i luoghi danno punti ma non escludono; gli altri termini servono tutti, salvo pochi risultati
       const tot = soggetti || utiliW.length; let piene = 0; for (const n of trovate.values()) if (n == tot) piene++;
@@ -106,7 +106,7 @@ function creaMotore(righe, categorie, testoSinonimi) {
         esiti.push([i, v, n == tot]);
       }
       const nPiene = esiti.filter(x => x[2]).length;
-      return { vuota: !w.length, esiti: new Map(esiti), intenti, correzioni, piene: nPiene, parziali: new Set(esiti.filter(x => !x[2]).map(x => x[0])), ignorate: w.filter(x => !x[1].size).map(x => x[0]), mostra: [...mostra] };
+      return { vuota: !w.length, esiti: new Map(esiti), intenti, correzioni, piene: nPiene, luogo: luogoDetto, nelLuogo, parziali: new Set(esiti.filter(x => !x[2]).map(x => x[0])), ignorate: w.filter(x => !x[1].size).map(x => x[0]), mostra: [...mostra] };
     }
   };
 }
