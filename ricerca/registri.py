@@ -68,3 +68,4 @@ def uno(f):
 os.makedirs('ricerca/registri',exist_ok=True)
 with ThreadPoolExecutor(12) as g:
     for r in g.map(uno,[wikidata,mcp,olanda,ukgov,francia,re3data,smartapi,biotools,gbfs,gtfs,stac,erddap,oparl,socrata,cataloghi,dateno,brasile,freepublic]):print(*r,flush=True)
+# seconda prova
