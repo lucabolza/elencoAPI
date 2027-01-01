@@ -77,6 +77,7 @@ function draw(){
  const w=q.split(/\s+/).filter(Boolean);
  let L=base.filter(r=>(cat<0||r[0]==cat)&&w.every(x=>has(r,x)));
  if(q)L.sort((a,b)=>norm(b[1]).includes(q)-norm(a[1]).includes(q)||b[6]-a[6]);
+ L.sort((a,b)=>(st(a)=='giu')-(st(b)=='giu'));
  $('h').textContent=cat<0?'Risultati':C[cat][0];
  $('d').textContent=cat<0?'':C[cat][1]+' Idee: '+C[cat][2].charAt(0).toLowerCase()+C[cat][2].slice(1)+'.';
  $('n').textContent=L.length?L.length+(L.length==1?' API':' API trovate'):'Nessun risultato. Prova un\'altra parola o togli i filtri.';
