@@ -1,0 +1,18 @@
+wikidata 20000
+mcp 38217
+olanda <HTTPError 401: 'Unauthorized'>
+ukgov 232
+francia 1000
+re3data 393
+smartapi 280
+biotools 418
+gbfs 1291
+gtfs 8206
+stac 66
+erddap 58
+oparl 2
+socrata <HTTPError 404: 'Not Found'>
+cataloghi 1514
+dateno JSONDecodeError('Unterminated string starting at: line 1 column 1148 (char 1147)')
+brasile <HTTPError 404: 'Not Found'>
+freepublic 1000
