@@ -201,8 +201,24 @@ def render(out, base, data, status, cats, selection=None, discovery_dir=None):
         paid_intro = "Solo fonti con accesso API a pagamento documentato. Non fanno parte del conteggio principale, e non sono state acquistate." if it else "Only sources with documented paid API access. They are outside the main count and have not been purchased."
         paid_links = "".join(f'<li><h3><a href="{esc(r["documentation"])}">{esc(r["name"])}</a></h3><p>{"Accesso API a pagamento" if it else "Paid API access"}</p></li>' for r in paid)
         save(lang, paid_path, altroot+"paid.html", paid_title, paid_intro, f'<h1>{paid_title}</h1><p>{paid_intro}</p><ul class="grid">{paid_links}</ul>')
+        free_path = root + "free.html"
+        free_title = "API con accesso gratuito documentato" if it else "APIs with documented free access"
+        free_intro = ("Schede con una fonte ufficiale verificata per il prezzo. Le quote, i termini commerciali e la redistribuzione sono distinti; nessuna garanzia di gratuità futura." if it else "Entries with a reviewed official pricing source. Quotas, commercial terms and redistribution are separate; future free access is not guaranteed.")
+        labels = {"free_access": ("Accesso gratuito", "Free access"), "free_tier": ("Piano gratuito con limiti", "Free plan with limits"), "noncommercial": ("Gratuito per uso non commerciale", "Free for non-commercial use")}
+        sections = []
+        reviewed = [r for r in items if r["pricing"]["pricing"] in labels]
+        for kind, label in labels.items():
+            subset = sorted((r for r in reviewed if r["pricing"]["pricing"] == kind), key=lambda r:r["name"].casefold())
+            cards = []
+            for r in subset:
+                p = r["pricing"]
+                notes = f'<p>{esc(p["notes"])}</p>' if it else ""
+                cards.append(f'<li><h3><a href="{esc(r["documentation"])}">{esc(r["name"])}</a></h3><p>{esc(r["description"][lang])}</p>{notes}<p class="meta">{esc(r["category"][lang])} · <a href="{esc(p["source"])}">{"Fonte ufficiale" if it else "Official source"}</a> · {esc(p["reviewed"])}</p></li>')
+            sections.append(f'<h2>{label[0 if it else 1]} ({len(subset)})</h2><ul class="grid">{"".join(cards)}</ul>')
+        unknown_text = f'{len(items)-len(reviewed)} ' + ("schede non ancora revisionate per il prezzo." if it else "entries not yet reviewed for pricing.")
+        save(lang, free_path, altroot+"free.html", free_title, free_intro, f'<h1>{free_title}</h1><p>{free_intro}</p><p>{unknown_text}</p><p><a href="{esc(base+paid_path)}">{paid_title}</a></p>{"".join(sections)}')
         heading = "Categorie di API e dati" if it else "API and data categories"
-        save(lang, root+"index.html", altroot+"index.html", heading, heading, f'<h1>{heading}</h1><p>{len(items)} {"schede del catalogo" if it else "catalogue entries"}</p><p><a href="{esc(base+paid_path)}">{paid_title}</a></p><ul class="grid">{"".join(catlinks)}</ul>')
+        save(lang, root+"index.html", altroot+"index.html", heading, heading, f'<h1>{heading}</h1><p>{len(items)} {"schede del catalogo" if it else "catalogue entries"}</p><p><a href="{esc(base+free_path)}">{free_title}</a> · <a href="{esc(base+paid_path)}">{paid_title}</a></p><ul class="grid">{"".join(catlinks)}</ul>')
         for r in selected:
             title = r["name"]
             notice = "L'esito riguarda l'ultimo esempio osservato; non garantisce disponibilità, gratuità futura o diritto di redistribuzione." if it else "The result refers to the last observed example; it is not a guarantee of availability, future free access or redistribution rights."
