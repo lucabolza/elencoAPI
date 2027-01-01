@@ -45,7 +45,7 @@ L = {"it": dict(loc="it-IT", st=dict(ok="Funziona", viva="API attiva", es="L'ese
 m = (Q / "modello.html").read_text(encoding="utf-8")
 js = lambda x: json.dumps(x, ensure_ascii=False).replace("</", "<\\/")
 for k, f in (("it", "index.html"), ("en", "en.html")):
-    v = dict(T[k], lang=k, icona=icona, cats=js(cats[k]), catsit=js(cats["it"]), catsen=js(cats["en"]), sin=js((Q / "sinonimi.txt").read_text(encoding="utf-8")), motore=(Q / "motore.js").read_text(encoding="utf-8"), testi=js(L[k]), slug=js([slug(c[0]) for c in cats["it"]]))
+    v = dict(T[k], scopri="Categorie indicizzate" if k == "it" else "Browse indexed categories", lang=k, icona=icona, cats=js(cats[k]), catsit=js(cats["it"]), catsen=js(cats["en"]), sin=js((Q / "sinonimi.txt").read_text(encoding="utf-8")), motore=(Q / "motore.js").read_text(encoding="utf-8"), testi=js(L[k]), slug=js([slug(c[0]) for c in cats["it"]]))
     for a in ("titolo", "descrizione", "cerca", "segnaposto", "cercalabel"): v[a] = html.escape(v[a])
     s = re.sub(r"@@(\w+)@@", lambda x: v[x[1]], m)
     (Q / f).write_text(s, encoding="utf-8")

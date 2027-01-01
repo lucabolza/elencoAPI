@@ -64,4 +64,44 @@ gli esempi di risposta richiedono verifica per fonte prima del riuso.
 
 Il controllo di rete accetta soltanto HTTP(S) su porte standard e indirizzi
 IP pubblici, anche nei redirect. Non sostituisce un ambiente di verifica
-isolato con egress controllato e DNS pinning.
+isolato con egress controllato; le connessioni HTTP(S) usano indirizzi numerici pubblici già verificati (DNS pinning).
+
+## API e MCP (gratuiti, senza credenziali Ronzapi)
+
+Dal sito pubblico: `api/v1/catalog.json`, `api/v1/index.json`,
+`api/v1/sources.json` e `api/v1/openapi.json`. Le pagine bilingui
+`discover/it/` e `discover/en/` hanno URL stabili e sitemap.
+Il catalogo JSON contiene metadati e non nuove copie delle risposte dei
+fornitori. L'attribuzione puntuale e le condizioni dei singoli provider
+non sono ancora verificate.
+
+Server MCP locale (Node.js 20+ e Python 3, nessuna dipendenza aggiuntiva):
+
+```bash
+python3 publish_catalog.py --out _sito
+node worker/stdio.mjs
+```
+
+Per un client MCP locale configurare il comando `node` e il percorso
+assoluto di `worker/stdio.mjs`. Strumenti: `search_apis`,
+`get_api_details`, `find_free_apis`, `check_api_status`,
+`search_mcp_servers`. Il termine "free" indica accesso dichiarato senza
+chiave, non una garanzia di gratuità o diritto di uso commerciale.
+Il servizio REST dinamico e MCP remoto sono predisposti: vedere
+[worker/DEPLOY.md](worker/DEPLOY.md). Non risultano ancora attivi su
+Cloudflare.
+
+Test offline:
+
+```bash
+python3 -m unittest discover -s tests -v
+python3 publish_catalog.py --out _sito
+node --test tests/worker.test.mjs
+```
+
+## Sostenibilità
+
+Priorità: catalogo e API pubblici gratuiti, correzioni collaborative,
+donazioni volontarie e in futuro schede sponsorizzate chiaramente
+identificate. Non vendere dati dei provider; nessun piano a pagamento,
+pubblicità o tracciamento viene attivato da questo aggiornamento.

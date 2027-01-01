@@ -7,24 +7,55 @@ on:
   push:
     branches: [main]
 
+# Network probes run with read-only repository access. Only the dedicated
+# GitHub jobs have permissions to write issues, commits or Pages deployments.
 permissions:
-  contents: write
-  pages: write
-  id-token: write
-  issues: write
+  contents: read
 
 concurrency:
   group: verifica
   cancel-in-progress: false
 
 jobs:
+  voti:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Raccoglie i voti GitHub
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 voti.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ronzapi-voti
+          path: voti.json
+          retention-days: 1
+          if-no-files-found: error
+
   verifica:
+    needs: voti
     runs-on: ubuntu-latest
     timeout-minutes: 75
+    permissions:
+      contents: read
+      pages: read
     outputs:
       pagine: ${{ steps.pagine.outputs.attive }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: ronzapi-voti
+          path: _voti
+      - run: cp _voti/voti.json voti.json
       - name: Test offline
         run: python3 -m unittest discover -s tests -v
       - name: Crea le pagine
@@ -41,19 +72,6 @@ jobs:
           sudo systemctl restart tor
           for i in $(seq 30); do curl -s --max-time 10 --socks5-hostname 127.0.0.1:9050 https://check.torproject.org/api/ip | grep -q '"IsTor":true' && break; sleep 4; done
           python3 -u tor.py
-      - name: Raccoglie i voti
-        continue-on-error: true
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: python3 voti.py
-      - name: Salva i risultati
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add stato.json stato_tor.json voti.json esempi.json index.html en.html sitemap.xml
-          git diff --cached --quiet || git commit -m "Aggiorna lo stato delle API"
-          git pull --rebase origin main
-          git push
       - name: Recupera l'archivio mondiale già pronto
         id: archivio
         uses: actions/cache@v4
@@ -64,10 +82,24 @@ jobs:
         if: steps.archivio.outputs.cache-hit != 'true'
         run: |
           mkdir -p _pacchetti
-          xargs -a pacchetti.txt -P 6 -I{} sh -c 'curl -fsSL --retry 3 -o "_pacchetti/$(basename "{}")" "{}"'
+          xargs -a pacchetti.txt -P 6 -I{} sh -c 'curl -fsSL --retry 3 -o "_pacchetti/$(basename "$1")" "$1"' _ "{}"
           python3 -u archivio.py _pacchetti _archivio 1500
           rm -rf _pacchetti
           du -sh _archivio
+      - name: Genera pagine e catalogo strutturato
+        run: |
+          mkdir _sito
+          cp index.html en.html api.json stato.json esempi.json tor.json stato_tor.json voti.json logo.svg _sito/
+          cp -r _archivio _sito/archivio
+          cp -r licenze _sito/licenze
+          python3 publish_catalog.py --out _sito
+          cp _sito/sitemap.xml sitemap.xml
+          node --test tests/worker.test.mjs
+          python3 -m py_compile *.py
+          # Safety margin for future migration to the free static-assets plan.
+          files=$(find _sito -type f | wc -l)
+          echo "Static files: $files"
+          if [ "$files" -gt 20000 ]; then echo "::warning::Cloudflare Free file limit exceeded; compact archive before migration"; fi
       - name: GitHub Pages è attivo?
         id: pagine
         env:
@@ -75,23 +107,67 @@ jobs:
         run: |
           if gh api "repos/${{ github.repository }}/pages" >/dev/null 2>&1; then
             echo "attive=si" >> "$GITHUB_OUTPUT"
-            mkdir _sito && cp index.html en.html api.json stato.json esempi.json tor.json stato_tor.json voti.json logo.svg sitemap.xml _sito/ && cp -r _archivio _sito/archivio && cp -r licenze _sito/licenze
           else
             echo "GitHub Pages non è attivo: salto la pubblicazione."
           fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ronzapi-results
+          retention-days: 1
+          if-no-files-found: error
+          path: |
+            stato.json
+            stato_tor.json
+            voti.json
+            esempi.json
+            index.html
+            en.html
+            sitemap.xml
       - if: steps.pagine.outputs.attive == 'si'
         uses: actions/upload-pages-artifact@v3
         with:
           path: _sito
 
-  pubblica:
+  salva:
     needs: verifica
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          name: ronzapi-results
+          path: _risultati
+      - name: Salva i risultati del solo commit verificato
+        env:
+          VERIFIED_SHA: ${{ github.sha }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$VERIFIED_SHA" || { echo "main changed; newer run will publish"; exit 1; }
+          for file in stato.json stato_tor.json voti.json esempi.json index.html en.html sitemap.xml; do
+            test -f "_risultati/$file"
+            cp "_risultati/$file" "$file"
+            git add -- "$file"
+          done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --cached --quiet; then
+            git commit -m "Aggiorna lo stato delle API"
+            git push origin HEAD:main
+          fi
+
+  pubblica:
+    needs: [verifica, salva]
     if: needs.verifica.outputs.pagine == 'si'
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - id: deploy
         uses: actions/deploy-pages@v4
-
