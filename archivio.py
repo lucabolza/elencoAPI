@@ -1,7 +1,7 @@
 """Crea l'archivio cercabile dai pacchetti di AgentPopulation (CC BY 4.0), senza bisogno di un server.
 
 Uso: python3 archivio.py CARTELLA_PACCHETTI CARTELLA_USCITA
-  d/N.bin   256 schede per file, compresse: indirizzo, titolo, servizio, paese, categoria, formato
+  d/N.bin   512 schede per file, compresse: indirizzo, titolo, servizio, paese, categoria, formato
   i/N.bin   indice delle parole, diviso in 4096 file: intestazione JSON, a capo, elenchi di schede (differenze in varint)
   info.json conteggi e campione controllato
 Le schede sono in ordine di qualità: prima i portali ufficiali, poi le mappe pubblicate da chiunque.
@@ -12,9 +12,10 @@ from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
+from netguard import urlopen
 
 QUI = Path(__file__).parent
-PARTI, BLOCCO = 4096, 256
+PARTI, BLOCCO = 4096, 512
 VIA = ("fandom.com", "wiki.gg", "miraheze.org")  # enciclopedie dei fan: non sono dati pubblici
 COMUNI = {"the", "of", "and", "for", "to", "in", "by", "http", "https", "www", "api", "json", "data", "di", "del", "della", "dei", "delle", "de", "la", "le", "el", "des", "du", "und", "der", "die"}
 
@@ -79,7 +80,7 @@ def leggi(cartella):
 def prova(url):
     try:
         q = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; Ronzapi/1.0; +https://github.com/lucabolza/elencoAPI)"})
-        with urllib.request.urlopen(q, timeout=20) as r:
+        with urlopen(q, timeout=20) as r:
             return bool(r.read(200).strip())
     except Exception:
         return False
@@ -107,10 +108,11 @@ if __name__ == "__main__":
         for w in sorted(ws):
             b = varint(indice[w]); testa[w] = [len(corpo), len(b)]; corpo += b
         (fuori / "i" / f"{p}.bin").write_bytes(gzip.compress(json.dumps(testa, ensure_ascii=False, separators=(",", ":")).encode() + b"\n" + bytes(corpo), 6, mtime=0))
-    info = {"n": n, "blocco": BLOCCO, "parti": PARTI, "paesi": dict(paesi.most_common()), "categorie": dict(categorie.most_common()), "formati": dict(formati.most_common())}
+    info = {"versione": 2, "n": n, "blocco": BLOCCO, "parti": PARTI, "paesi": dict(paesi.most_common()), "categorie": dict(categorie.most_common()), "formati": dict(formati.most_common())}
     if len(sys.argv) > 3:
-        campione = random.sample([l for l in righe if not l.endswith("\tmcp")], int(sys.argv[3]))
+        campione = random.sample([l for l in righe if not l.endswith("\tmcp")], min(int(sys.argv[3]), sum(not l.endswith("\tmcp") for l in righe)))
         with ThreadPoolExecutor(64) as g:
             vive = sum(g.map(prova, [l.split("\t")[0] for l in campione]))
         info.update(campione=len(campione), vive=vive, data=datetime.now(timezone.utc).isoformat(timespec="seconds")); print("campione", vive, "su", len(campione))
     (fuori / "info.json").write_text(json.dumps(info, ensure_ascii=False), encoding="utf-8")
+

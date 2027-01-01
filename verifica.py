@@ -8,6 +8,7 @@ Per ogni indirizzo salva [esito, dettaglio, millisecondi, storia]:
 La storia contiene gli ultimi 30 esiti, una lettera ciascuno: o, c, p, g.
 """
 import json, ssl, sys, threading, time, urllib.error, urllib.request
+from netguard import urlopen
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
@@ -17,7 +18,7 @@ from urllib.parse import urlparse
 QUI = Path(__file__).parent
 AGENTE = "Mozilla/5.0 (compatible; Ronzapi/1.0; +https://github.com/lucabolza/elencoAPI)"
 PROTETTA = {401, 402, 403, 405, 406, 407, 409, 412, 418, 421, 425, 429, 451, 503, 999}
-CHIAVE = {400, 401, 402, 403, 422, 429}
+CHIAVE = {401}
 MCP = 53  # categoria dei server per assistenti IA
 _host, _blocco = {}, threading.Lock()
 
@@ -30,13 +31,23 @@ def prova(url, tipo):
     with turno:
         inizio = time.time()
         try:
-            with urllib.request.urlopen(richiesta, timeout=20) as r:
-                inizio_testo = r.read(4096).lstrip()[:200].lower()
+            with urlopen(richiesta, timeout=20) as r:
+                corpo = r.read(8193)
+                inizio_testo = corpo.lstrip().lower()[:300]
+                content_type = r.headers.get("Content-Type", "").lower()
                 ms = round((time.time() - inizio) * 1000)
-                if tipo == "esempio" and inizio_testo.startswith((b"<!doctype html", b"<html")):
-                    return "giu", "pagina al posto dei dati", ms
-                if tipo == "chiave" and inizio_testo.startswith((b"<!doctype html", b"<html")):
-                    return "giu", "pagina al posto dei dati", ms
+                if tipo in ("esempio", "chiave"):
+                    if not corpo.strip():
+                        return "giu", "risposta vuota", ms
+                    if "text/html" in content_type or inizio_testo.startswith((b"<!doctype html", b"<html")):
+                        return "giu", "pagina al posto dei dati", ms
+                    if "json" in content_type and len(corpo) <= 8192:
+                        try:
+                            obj = json.loads(corpo)
+                        except (ValueError, UnicodeError):
+                            return "giu", "JSON non valido", ms
+                        if isinstance(obj, dict) and (obj.get("success") is False or obj.get("ok") is False or bool(obj.get("error"))):
+                            return "giu", "errore applicativo", ms
                 return "ok", r.status, ms
         except urllib.error.HTTPError as e:
             if tipo == "chiave" and e.code in CHIAVE:
@@ -49,21 +60,38 @@ def prova(url, tipo):
             return "giu", "timeout" if "timed out" in str(motivo) else "connessione", 0
 
 
+def mcp_response_valid(raw):
+    # JSON response or a complete SSE data event; do not treat an arbitrary
+    # page containing the word "serverInfo" as an MCP handshake.
+    candidates = [raw]
+    candidates += [line[5:].strip() for line in raw.splitlines() if line.startswith(b"data:")]
+    for item in candidates:
+        try:
+            obj = json.loads(item)
+            if isinstance(obj, dict) and obj.get("jsonrpc") == "2.0" and obj.get("id") == 1:
+                result = obj.get("result")
+                if isinstance(result, dict) and isinstance(result.get("serverInfo"), dict) and isinstance(result.get("protocolVersion"), str):
+                    return True
+        except (ValueError, UnicodeError):
+            pass
+    return False
+
+
 def prova_mcp(url):
     dati = json.dumps({"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {"protocolVersion": "2025-06-18", "capabilities": {}, "clientInfo": {"name": "ronzapi-check", "version": "1.0"}}}).encode()
     q = urllib.request.Request(url, data=dati, headers={"User-Agent": AGENTE, "Content-Type": "application/json", "Accept": "application/json, text/event-stream"})
     inizio = time.time()
     try:
-        with urllib.request.urlopen(q, timeout=20) as r:
+        with urlopen(q, timeout=20) as r:
             testo = b""
-            while len(testo) < 20000 and time.time() < inizio + 20 and b"serverInfo" not in testo:
+            while len(testo) < 20000 and time.time() < inizio + 20 and not mcp_response_valid(testo):
                 x = r.read1(4096)
                 if not x:
                     break
                 testo += x
-            return ("ok" if b"serverInfo" in testo else "giu"), r.status, round((time.time() - inizio) * 1000)
+            return ("ok" if mcp_response_valid(testo) else "giu"), r.status, round((time.time() - inizio) * 1000)
     except urllib.error.HTTPError as e:
-        return ("chiave" if e.code in (401, 403) else "protetta" if e.code == 429 else "giu"), e.code, 0
+        return ("chiave" if e.code == 401 else "protetta" if e.code in PROTETTA else "giu"), e.code, 0
     except Exception:
         return "giu", "connessione", 0
 
@@ -85,7 +113,7 @@ def main():
     voci.update({r[7]: "esempio" for r in righe if r[7]})
     file = QUI / "stato.json"
     prima = json.loads(file.read_text(encoding="utf-8"))["url"] if file.exists() else {}
-    with ThreadPoolExecutor(96) as gruppo:
+    with ThreadPoolExecutor(48) as gruppo:
         risultati = dict(gruppo.map(controlla, sorted(voci.items())))
     conteggio = Counter(e[0] for e in risultati.values())
     print(len(voci), dict(conteggio))
@@ -103,3 +131,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

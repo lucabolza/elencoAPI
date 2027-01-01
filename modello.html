@@ -94,7 +94,7 @@ const id=r=>r[1]+'|'+r[2],S0=u=>u&&V[u]?V[u][0]:'',EST=r=>r[0]==0&&[r[7],r[9],r[
 const F={'f-su':r=>['ok','viva','sito','chiave'].includes(st(r)),'f-nokey':r=>r[4]=='No','f-ok':r=>r[7]&&st(r)=='ok','f-rare':r=>r[6]==2,'f-pref':r=>pref.has(id(r))},on=new Set();
 let M=null,VT={},TOR=null;
 const MCP=53;
-const affid=r=>{const h=rec(r)[3]||'';return h.length>4?Math.round(100*[...h].filter(c=>c!='g').length/h.length):null};
+const affid=r=>{const h=rec(r)[3]||'';return h.length>4?Math.round(100*[...h].filter(c=>c=='o').length/h.length):null};
 let evid=null;const lum=t=>{const e=esc(t);return evid?e.replace(/[\p{L}\p{N}]+/gu,w=>evid.has(M.norma(w))?`<mark>${w}</mark>`:w):e};
 const media=k=>VT[k]?`<span>★ ${VT[k][0].toLocaleString(L.loc)} (${fmt(VT[k][1])} ${VT[k][1]==1?L.voto1:L.voti})</span>`:'';
 const vota=(nome,k)=>`<div class="voto" role="group" aria-label="${esc(L.vota+' '+nome)}">${[1,2,3,4,5].map(n=>`<a href="https://github.com/lucabolza/elencoAPI/issues/new?title=${encodeURIComponent(L.votot+' '+n+'/5: '+nome)}&body=${encodeURIComponent(L.votob+'\n\nscheda: '+k)}" target="_blank" rel="noopener" aria-label="${n} ${L.su5}">${n}★</a>`).join('')}<p>${L.votoi}</p></div>`;
@@ -143,24 +143,24 @@ function pannello(k){$('scn').textContent=scelte.size?`(${scelte.size})`:'';$('s
  const f=document.activeElement?.dataset?.cat;b.innerHTML=C.map((c,i)=>k[i]||scelte.has(i)?`<button data-cat="${i}" aria-pressed="${scelte.has(i)}">${esc(c[0])} <small>${fmt(k[i]||0)}</small></button>`:'').join('');if(f)b.querySelector(`[data-cat="${f}"]`)?.focus()}
 $('sc').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(b)cambia(+b.dataset.cat);if(e.target.id=='scx'){scelte.clear();draw()}});
 /* archivio: milioni di indirizzi in file statici compressi, si scaricano solo i pezzi che servono */
-let AI=null,ak=new Set(),ap='',alim=30,agiro=0,aid=[];const pezzi=new Map();
-const pezzo=u=>{if(!pezzi.has(u))pezzi.set(u,fetch('archivio/'+u).then(r=>{if(!r.ok)throw 0;return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()}).catch(e=>{pezzi.delete(u);throw e}));return pezzi.get(u)};
+let AI=null,ak=new Set(),ap='',alim=30,agiro=0,aid=[];const pezzi=new Map();const blocchiTesto=new Map();
+const pezzo=u=>{if(!pezzi.has(u))pezzi.set(u,fetch('archivio/'+u).then(r=>{if(!r.ok)throw 0;return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()}).catch(e=>{pezzi.delete(u);throw e}));const p=pezzi.get(u);pezzi.delete(u);pezzi.set(u,p);while(pezzi.size>48)pezzi.delete(pezzi.keys().next().value);return p};
 const fnv=s=>{let h=2166136261;for(const b of new TextEncoder().encode(s))h=Math.imul(h^b,16777619)>>>0;return h};
 async function elenco(w){const b=new Uint8Array(await pezzo('i/'+fnv(w)%AI.parti+'.bin')),f=b.indexOf(10),t=JSON.parse(new TextDecoder().decode(b.subarray(0,f)));return Object.hasOwn(t,w)?b.subarray(f+1+t[w][0],f+1+t[w][0]+t[w][1]):new Uint8Array(0)}
 const segna=(m,b,bit)=>{let p=-1,d=0,s=0;for(const x of b){d|=(x&127)<<s;if(x>127)s+=7;else{p+=d+1;m[p]|=bit;d=s=0}}};
-const scheda=async i=>{const n=Math.floor(i/AI.blocco),t=new TextDecoder().decode(await pezzo('d/'+n+'.bin')).split('\n');return t[i-n*AI.blocco].split('\t')};
+const scheda=async i=>{const n=Math.floor(i/AI.blocco);if(!blocchiTesto.has(n))blocchiTesto.set(n,pezzo('d/'+n+'.bin').then(b=>new TextDecoder().decode(b).split('\n')).catch(e=>{blocchiTesto.delete(n);throw e}));const p=blocchiTesto.get(n);blocchiTesto.delete(n);blocchiTesto.set(n,p);while(blocchiTesto.size>16)blocchiTesto.delete(blocchiTesto.keys().next().value);const t=await p;return t[i-n*AI.blocco].split('\t')};
 const nomePaese=c=>{if(!c)return L.mondo;if(c=='EU')return L.eu;try{return new Intl.DisplayNames([L.loc],{type:'region'}).of(c)}catch{return c}};
 async function disegnaAr(mantieni){const giro=++agiro;if(!mantieni)alim=30;
  try{if(!AI){$('arn').textContent=L.carico;AI=await fetch('archivio/info.json').then(r=>{if(!r.ok)throw 0;return r.json()})}}catch{$('arn').textContent=L.arno;return}
  $('arp').textContent=L.arp.replace('#',fmt(AI.n))+(AI.campione?' '+L.arc.replace('#',fmt(AI.campione)).replace('%',Math.round(100*AI.vive/AI.campione)):'');
  $('arc').innerHTML=Object.entries(AI.categorie).filter(x=>x[1]>99).map(([k,n])=>`<button data-k="${esc(k)}" aria-pressed="${ak.has(k)}">${esc(L.acat[k]||k)} <small>${fmt(n)}</small></button>`).join('');
- if(!$('arpa').options.length)$('arpa').innerHTML=`<option value="">${L.tuttip}</option>`+Object.entries(AI.paesi).filter(x=>x[0]&&x[1]>49).map(([c,n])=>[nomePaese(c),c,n]).sort((a,b)=>a[0].localeCompare(b[0])).map(x=>`<option value="${x[1]}">${esc(x[0])} (${fmt(x[2])})</option>`).join('');
+ if(!$('arpa').options.length)$('arpa').innerHTML=`<option value="">${L.tuttip}</option>`+Object.entries(AI.paesi).filter(x=>x[0]&&x[1]>49).map(([c,n])=>[nomePaese(c),c,n]).sort((a,b)=>a[0].localeCompare(b[0])).map(x=>`<option value="${esc(x[1])}">${esc(x[0])} (${fmt(x[2])})</option>`).join('');
  $('aria').hidden=!ak.has('AI servers');$('arpa').value=ap;const g=$('q').value.trim(),t=g?M.termini(g):{paesi:[],gruppi:[]},paesi=ap?[ap]:t.paesi;$('arn').textContent=L.carico;
  try{const G=t.gruppi.map(x=>x);if(paesi.length)G.push(paesi.map(x=>'cc:'+x));if(ak.size)G.push([...ak].map(x=>'k:'+x));let tipo='';
   if(!G.length){aid=null}else{const m=new Uint16Array(AI.n),dir=new Uint16Array(AI.n),L1=await Promise.all(G.map(a=>Promise.all(a.map(elenco))));if(giro!=agiro)return;L1.forEach((a,i)=>a.forEach((b,j)=>{segna(m,b,1<<i);if(!j&&i<t.gruppi.length)segna(dir,b,1<<i)}));
    const conta=x=>{let n=0;for(;x;x&=x-1)n++;return n},prima=()=>{const g=Array.from({length:t.gruppi.length+1},()=>[]);for(const i of aid)g[conta(dir[i])].push(i);aid=g.reverse().flat()};
    const pieno=(1<<G.length)-1;aid=[];for(let i=0;i<m.length;i++)if(m[i]==pieno)aid.push(i);
-   if(!aid.length&&t.gruppi.length){const fissi=pieno^((1<<t.gruppi.length)-1);let best=0;const nb=x=>{let n=0;for(;x;x&=x-1)n++;return n};for(const x of m)if((x&fissi)==fissi)best=Math.max(best,nb(x));if(best>nb(fissi)){for(let i=0;i<m.length;i++)if((m[i]&fissi)==fissi&&nb(m[i])==best)aid.push(i);tipo=L.vicinear}}if(t.gruppi.length)prima()}
+   if(!aid.length&&t.gruppi.length){const fissi=pieno^((1<<t.gruppi.length)-1);let best=0;const nb=x=>{let n=0;for(;x;x&=x-1)n++;return n};for(const x of m)if((x&fissi)==fissi)best=Math.max(best,nb(x));if(best>nb(fissi)){for(let i=0;i<m.length;i++)if((m[i]&fissi)==fissi&&nb(m[i])==best)aid.push(i);tipo=L.vicinear}}if(t.gruppi.length)prima();if(!ak.size&&/\b(treni?|ferrovie|railways?|trains?)\b/i.test(g)&&Object.hasOwn(AI.categorie,'Transport & Mobility')){const trasporti=new Uint8Array(AI.n);segna(trasporti,await elenco('k:Transport & Mobility'),1);if(giro!=agiro)return;const yes=[],no=[];for(const i of aid)(trasporti[i]?yes:no).push(i);aid=yes.concat(no)}}
   const tot=aid?aid.length:AI.n,R=await Promise.all(Array.from({length:Math.min(alim,tot)},(_,i)=>scheda(aid?aid[i]:i)));if(giro!=agiro)return;
   evid=new Set(t.gruppi.flat());$('arn').textContent=tot?tipo+fmt(tot)+' '+L.indirizzi+(paesi.length?' · '+paesi.map(nomePaese).join(', '):''):L.nulla;
   const u=s=>{try{return new URL(s).hostname}catch{return''}};
@@ -189,3 +189,4 @@ Promise.all([fetch('api.json').then(r=>{if(!r.ok)throw 0;return r.json()}),fetch
  $('num').innerHTML=[[D.length,L.n1],[k.ok,L.n2],[k.viva+k.chiave,L.n3],[k.giu,L.n4]].map(x=>`<span><b>${fmt(x[0])}</b>${x[1]}</span>`).join('')}
  $('w').hidden=true;route()}).catch(()=>{$('w').textContent=L.errore});
 }</script></body></html>
+

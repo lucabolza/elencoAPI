@@ -42,3 +42,26 @@ python3 -m http.server 8000
 [public-apis](https://github.com/public-apis/public-apis) e [public-api-lists](https://github.com/public-api-lists/public-api-lists), con licenza MIT (vedi `licenze/`), [marcelscruz/public-apis](https://github.com/marcelscruz/public-apis), anch'esso MIT, [FreeAPIList](https://github.com/freeapilist/freeapilist), MIT, [DataPortals](https://dataportals.org/), più fonti scelte a mano. Prima di usare un'API in un progetto commerciale, controllane le condizioni.
 
 Gli indirizzi in `tor.json` vengono in gran parte da [Real-World Onion Sites](https://github.com/alecmuffett/real-world-onion-sites) di Alec Muffett, licenza CC BY-SA 4.0: `tor.json` si può riusare con la stessa licenza.
+
+
+## Qualità dei controlli
+
+Il verificatore distingue gli esempi con risposta non vuota e senza errori
+applicativi evidenti dalle pagine di documentazione. Le risposte JSON brevi
+sono analizzate; le risposte grandi e di altri formati restano test di
+raggiungibilità, non una validazione completa dello schema o della licenza.
+Un 429 è un limite, non una prova di autenticazione richiesta.
+La percentuale mostrata è la quota di controlli positivi, non uno SLA.
+I server MCP sono verificati soltanto per handshake: non costituisce una
+verifica di sicurezza o di autorizzazione a invocare strumenti.
+
+L'archivio contiene indirizzi indicizzati, non milioni di API distinte e
+non implica assenza di autenticazione o diritto di redistribuzione.
+AgentPopulation (CC BY 4.0): dati riorganizzati, deduplicati e indicizzati;
+licenza: https://creativecommons.org/licenses/by/4.0/.
+Gli avvisi MIT delle fonti sono in `licenze/`. Altre licenze e permessi per
+gli esempi di risposta richiedono verifica per fonte prima del riuso.
+
+Il controllo di rete accetta soltanto HTTP(S) su porte standard e indirizzi
+IP pubblici, anche nei redirect. Non sostituisce un ambiente di verifica
+isolato con egress controllato e DNS pinning.
