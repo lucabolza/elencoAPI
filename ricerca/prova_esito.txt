@@ -1,0 +1,5 @@
+rarita 83 98
+candidati 8657
+dati 6463 Counter({'Transport & Mobility': 5137, 'Government & Open Data': 689, 'Science': 549, 'Hydrology & Oceans': 48, 'Navigation & Geo/Maps': 40})
+mcp candidati 23457
+mcp 12954

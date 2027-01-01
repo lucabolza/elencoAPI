@@ -1,0 +1,590 @@
+[
+[
+"NASA Deep Space Network",
+"https://eyes.nasa.gov/dsn/dsn.html",
+"https://eyes.nasa.gov/dsn/data/dsn.xml",
+"xml"
+],
+[
+"JPL Horizons: dov'è Voyager 1",
+"https://ssd-api.jpl.nasa.gov/doc/horizons.html",
+"https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND='-31'&OBJ_DATA='NO'&MAKE_EPHEM='YES'&EPHEM_TYPE='VECTORS'&CENTER='500@399'&START_TIME='2027-01-01'&STOP_TIME='2027-01-02'&STEP_SIZE='1d'",
+"json"
+],
+[
+"JPL Fireball",
+"https://ssd-api.jpl.nasa.gov/doc/fireball.html",
+"https://ssd-api.jpl.nasa.gov/fireball.api?limit=3",
+"json"
+],
+[
+"JPL Sentry",
+"https://ssd-api.jpl.nasa.gov/doc/sentry.html",
+"https://ssd-api.jpl.nasa.gov/sentry.api?ip-min=1e-3",
+"json"
+],
+[
+"JPL Passaggi ravvicinati",
+"https://ssd-api.jpl.nasa.gov/doc/cad.html",
+"https://ssd-api.jpl.nasa.gov/cad.api?dist-max=1LD&limit=3",
+"json"
+],
+[
+"SatNOGS Network",
+"https://network.satnogs.org/api/",
+"https://network.satnogs.org/api/observations/?format=json&status=good",
+"json"
+],
+[
+"SatNOGS DB",
+"https://db.satnogs.org/api/",
+"https://db.satnogs.org/api/satellites/?format=json&status=alive",
+null
+],
+[
+"Launch Library 2",
+"https://thespacedevs.com/llapi",
+"https://ll.thespacedevs.com/2.2.0/launch/upcoming/?limit=2",
+"json"
+],
+[
+"Global Meteor Network",
+"https://explore.globalmeteornetwork.org/",
+"https://explore.globalmeteornetwork.org/gmn_rest_api/meteor_summary?page=1",
+null
+],
+[
+"GraceDB",
+"https://gracedb.ligo.org/documentation/",
+"https://gracedb.ligo.org/api/superevents/?format=json&count=2",
+"json"
+],
+[
+"CERN Open Data",
+"https://opendata.cern.ch/docs/about",
+"https://opendata.cern.ch/api/records/?size=1",
+"json"
+],
+[
+"Orcasound",
+"https://live.orcasound.net/",
+"https://live.orcasound.net/api/json/feeds",
+"json"
+],
+[
+"Orcasound avvistamenti",
+"https://live.orcasound.net/reports",
+"https://live.orcasound.net/api/json/detections",
+"json"
+],
+[
+"OBIS",
+"https://api.obis.org/",
+"https://api.obis.org/v3/occurrence?scientificname=Orcinus%20orca&size=1",
+"json"
+],
+[
+"Movebank",
+"https://github.com/movebank/movebank-api-doc",
+"https://www.movebank.org/movebank/service/public/json?study_id=2911040&sensor_type=gps&max_events_per_individual=2",
+null
+],
+[
+"OEIS",
+"https://oeis.org/",
+"https://oeis.org/search?q=1,1,2,3,5,8&fmt=json",
+"json"
+],
+[
+"ANU Quantum Numbers",
+"https://qrng.anu.edu.au/",
+"https://qrng.anu.edu.au/API/jsonI.php?length=3&type=uint8",
+null
+],
+[
+"NIST Randomness Beacon",
+"https://csrc.nist.gov/projects/interoperable-randomness-beacons",
+"https://beacon.nist.gov/beacon/2.0/pulse/last",
+"json"
+],
+[
+"drand",
+"https://docs.drand.love/",
+"https://api.drand.sh/public/latest",
+"json"
+],
+[
+"Library of Congress",
+"https://www.loc.gov/apis/",
+"https://www.loc.gov/search/?q=leonardo&fo=json&c=2",
+"json"
+],
+[
+"Internet Archive",
+"https://archive.org/developers/",
+"https://archive.org/advancedsearch.php?q=apollo11&fl[]=identifier&rows=3&output=json",
+"json"
+],
+[
+"Wayback Machine",
+"https://archive.org/help/wayback_api.php",
+"https://archive.org/wayback/available?url=example.com",
+"json"
+],
+[
+"Common Crawl Index",
+"https://index.commoncrawl.org/",
+"https://index.commoncrawl.org/collinfo.json",
+"json"
+],
+[
+"RIPEstat",
+"https://stat.ripe.net/docs/data_api",
+"https://stat.ripe.net/data/routing-status/data.json?resource=193.0.0.0/21",
+"json"
+],
+[
+"RIPE Atlas",
+"https://atlas.ripe.net/docs/apis/",
+"https://atlas.ripe.net/api/v2/probes/?country_code=IT&page_size=2",
+"json"
+],
+[
+"PeeringDB",
+"https://www.peeringdb.com/apidocs/",
+"https://www.peeringdb.com/api/ix?country=IT&limit=3",
+"json"
+],
+[
+"Submarine Cable Map",
+"https://www.submarinecablemap.com/",
+"https://www.submarinecablemap.com/api/v3/cable/all.json",
+"json"
+],
+[
+"OONI",
+"https://api.ooni.io/",
+"https://api.ooni.io/api/v1/measurements?probe_cc=IT&limit=2",
+"json"
+],
+[
+"IODA",
+"https://api.ioda.inetintel.cc.gatech.edu/v2/",
+"https://api.ioda.inetintel.cc.gatech.edu/v2/entities/query?entityType=country&search=Italy",
+"json"
+],
+[
+"GDELT",
+"https://blog.gdeltproject.org/gdelt-doc-2-0-api-debuts/",
+"https://api.gdeltproject.org/api/v2/doc/doc?query=volcano&mode=artlist&format=json&maxrecords=3",
+null
+],
+[
+"Wikipedia, pagine più lette",
+"https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/",
+"https://wikimedia.org/api/rest_v1/metrics/pageviews/top/it.wikipedia/all-access/2026/12/25",
+"json"
+],
+[
+"Open Context",
+"https://opencontext.org/about/services",
+"https://opencontext.org/query/.json?rows=1",
+null
+],
+[
+"Pleiades",
+"https://pleiades.stoa.org/help/api",
+"https://pleiades.stoa.org/places/423025/json",
+"json"
+],
+[
+"Epigraphic Database Heidelberg",
+"https://edh.ub.uni-heidelberg.de/data/api",
+"https://edh.ub.uni-heidelberg.de/data/api/inschrift/suche?fo_antik=Roma&limit=1",
+null
+],
+[
+"Nomisma",
+"http://nomisma.org/documentation/apis/",
+"https://nomisma.org/apis/getNuds?uri=http://nomisma.org/id/denarius",
+null
+],
+[
+"Sefaria",
+"https://developers.sefaria.org/",
+"https://www.sefaria.org/api/v3/texts/Genesis.1.1",
+"json"
+],
+[
+"Vulcani dello Smithsonian",
+"https://volcano.si.edu/database/webservices.cfm",
+"https://webservices.volcano.si.edu/geoserver/GVP-VOTW/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=GVP-VOTW:Smithsonian_VOTW_Holocene_Volcanoes&maxFeatures=2&outputFormat=application/json",
+"json"
+],
+[
+"Raspberry Shake",
+"https://manual.raspberryshake.org/fdsn.html",
+"https://data.raspberryshake.org/fdsnws/station/1/query?level=network&format=text",
+"txt"
+],
+[
+"Macrostrat",
+"https://macrostrat.org/api",
+"https://macrostrat.org/api/geologic_units/map?lat=41.9&lng=12.5",
+"json"
+],
+[
+"Paleobiology Database",
+"https://paleobiodb.org/data1.2/",
+"https://paleobiodb.org/data1.2/taxa/list.json?name=Tyrannosaurus",
+"json"
+],
+[
+"GPlates Web Service",
+"https://gwsdoc.gplates.org/",
+"https://gws.gplates.org/reconstruct/reconstruct_points/?points=12.5,41.9&time=140&model=MULLER2019",
+"json"
+],
+[
+"Neotoma",
+"https://api.neotomadb.org/",
+"https://api.neotomadb.org/v2.0/data/sites?limit=2",
+"json"
+],
+[
+"NOAA Paleoclima",
+"https://www.ncei.noaa.gov/access/paleo-search/api",
+"https://www.ncei.noaa.gov/access/paleo-search/study/search.json?dataPublisher=NOAA&limit=1",
+"json"
+],
+[
+"Aurora boreale NOAA",
+"https://www.swpc.noaa.gov/products/aurora-30-minute-forecast",
+"https://services.swpc.noaa.gov/json/ovation_aurora_latest.json",
+"json"
+],
+[
+"Helioviewer",
+"https://api.helioviewer.org/docs/v2/",
+"https://api.helioviewer.org/v2/getClosestImage/?date=2026-12-01T00:00:00Z&sourceId=14",
+"json"
+],
+[
+"NASA EPIC",
+"https://epic.gsfc.nasa.gov/about/api",
+"https://epic.gsfc.nasa.gov/api/natural",
+"json"
+],
+[
+"NASA Immagini",
+"https://images.nasa.gov/docs/images.nasa.gov_api_docs.pdf",
+"https://images-api.nasa.gov/search?q=moon&page_size=2",
+"json"
+],
+[
+"Meteo di Marte",
+"https://mars.nasa.gov/msl/weather/",
+"https://mars.nasa.gov/rss/api/?feed=weather&category=msl&feedtype=json",
+"json"
+],
+[
+"Foto di Perseverance",
+"https://mars.nasa.gov/mars2020/multimedia/raw-images/",
+"https://mars.nasa.gov/rss/api/?feed=raw_images&category=mars2020&feedtype=json&num=2",
+"json"
+],
+[
+"Gaia Archive",
+"https://www.cosmos.esa.int/web/gaia-users/archive/programmatic-access",
+"https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=json&QUERY=SELECT+TOP+2+source_id,ra,dec+FROM+gaiadr3.gaia_source",
+"json"
+],
+[
+"ALeRCE",
+"https://alerce.science/",
+"https://api.alerce.online/ztf/v1/objects/?page_size=1",
+null
+],
+[
+"ConceptNet",
+"https://github.com/commonsense/conceptnet5/wiki/API",
+"https://api.conceptnet.io/c/it/gatto?limit=2",
+null
+],
+[
+"AlphaFold",
+"https://alphafold.ebi.ac.uk/api-docs",
+"https://alphafold.ebi.ac.uk/api/prediction/P69905",
+"json"
+],
+[
+"RCSB Protein Data Bank",
+"https://data.rcsb.org/",
+"https://data.rcsb.org/rest/v1/core/entry/4HHB",
+"json"
+],
+[
+"Allen Brain Atlas",
+"https://help.brain-map.org/display/api",
+"http://api.brain-map.org/api/v2/data/query.json?criteria=model::Gene,rma::options[num_rows$eq2]",
+"json"
+],
+[
+"NeuroMorpho",
+"https://neuromorpho.org/apiReference.html",
+"https://neuromorpho.org/api/neuron?page=0&size=1",
+null
+],
+[
+"Lichess Tablebase",
+"https://github.com/lichess-org/lila-tablebase",
+"https://tablebase.lichess.ovh/standard?fen=4k3/6KP/8/8/8/8/7p/8_w_-_-_0_1",
+"json"
+],
+[
+"Pwned Passwords",
+"https://haveibeenpwned.com/API/v3",
+"https://api.pwnedpasswords.com/range/21BD1",
+"txt"
+],
+[
+"ListenBrainz",
+"https://listenbrainz.readthedocs.io/",
+"https://api.listenbrainz.org/1/stats/sitewide/artists?count=3",
+"json"
+],
+[
+"adsb.lol",
+"https://api.adsb.lol/docs",
+"https://api.adsb.lol/v2/mil",
+"json"
+],
+[
+"Planespotters",
+"https://www.planespotters.net/photo/api",
+"https://api.planespotters.net/pub/photos/hex/4CA7B5",
+"json"
+],
+[
+"Rijksmuseum",
+"https://data.rijksmuseum.nl/",
+"https://data.rijksmuseum.nl/search/collection?creator=Rembrandt%20van%20Rijn",
+"json"
+],
+[
+"Wellcome Collection",
+"https://developers.wellcomecollection.org/",
+"https://api.wellcomecollection.org/catalogue/v2/works?query=alchemy&pageSize=1",
+"json"
+],
+[
+"Victoria and Albert Museum",
+"https://developers.vam.ac.uk/",
+"https://api.vam.ac.uk/v2/objects/search?q=leonardo&page_size=1",
+"json"
+],
+[
+"Obiettivi ONU",
+"https://unstats.un.org/sdgapi/swagger/",
+"https://unstats.un.org/sdgapi/v1/sdg/Goal/List",
+"json"
+],
+[
+"Premi Nobel",
+"https://www.nobelprize.org/about/developer-zone-2/",
+"https://api.nobelprize.org/2.1/laureates?limit=1",
+"json"
+],
+[
+"Compiler Explorer",
+"https://github.com/compiler-explorer/compiler-explorer/blob/main/docs/API.md",
+"https://godbolt.org/api/languages",
+"json"
+],
+[
+"Wandbox",
+"https://github.com/melpon/wandbox/blob/master/kennel/API.md",
+"https://wandbox.org/api/list.json",
+"json"
+],
+[
+"Software Heritage",
+"https://archive.softwareheritage.org/api/",
+"https://archive.softwareheritage.org/api/1/stat/counters/",
+null
+],
+[
+"Marginalia Search",
+"https://www.marginalia.nu/marginalia-search/api/",
+"https://api.marginalia.nu/public/search/archaeology?count=2",
+"json"
+],
+[
+"Wiby",
+"https://wiby.me/about/guide.html",
+"https://wiby.me/json/?q=cats",
+"json"
+],
+[
+"Mwmbl",
+"https://github.com/mwmbl/mwmbl",
+"https://api.mwmbl.org/search?s=rome",
+"json"
+],
+[
+"Bluesky pubblico",
+"https://docs.bsky.app/",
+"https://public.api.bsky.app/xrpc/app.bsky.actor.getProfile?actor=bsky.app",
+"json"
+],
+[
+"Acqua alta a Venezia",
+"https://dati.venezia.it/",
+"https://dati.venezia.it/sites/default/files/dataset/opendata/livello.json",
+"json"
+],
+[
+"Dial-A-Moon",
+"https://svs.gsfc.nasa.gov/help/#apis-dialamoon",
+"https://svs.gsfc.nasa.gov/api/dialamoon/2027-01-01T12:00",
+null
+],
+[
+"Tokamak GOLEM",
+"http://golem.fjfi.cvut.cz/",
+"http://golem.fjfi.cvut.cz/shots/0/",
+null
+],
+[
+"PocketWorld",
+"https://pocketworld.org/api",
+"https://pocketworld.org/api/live-summary",
+"json"
+],
+[
+"Sensor.Community",
+"https://github.com/opendata-stuttgart/meta/wiki/EN-APIs",
+"https://data.sensor.community/airrohr/v1/filter/area=41.9,12.5,5",
+"json"
+],
+[
+"Carbon Intensity UK",
+"https://carbonintensity.org.uk/",
+"https://api.carbonintensity.org.uk/intensity",
+"json"
+],
+[
+"Radio Browser",
+"https://api.radio-browser.info/",
+"https://de1.api.radio-browser.info/json/stations/topvote/2",
+"json"
+],
+[
+"Fruit fly FlyBase",
+"https://flybase.github.io/api/swagger-ui/",
+"https://api.flybase.org/api/v1.0/gene/summaries/auto/FBgn0000490",
+"json"
+],
+[
+"World Register of Marine Species",
+"https://www.marinespecies.org/rest/",
+"https://www.marinespecies.org/rest/AphiaRecordsByMatchNames?scientificnames[]=Delphinus%20delphis",
+"json"
+],
+[
+"Open Library of ancient Greek: Scaife",
+"https://scaife.perseus.org/",
+"https://scaife.perseus.org/library/json/",
+null
+],
+[
+"Corpus Corporum DraCor",
+"https://dracor.org/doc/api",
+"https://dracor.org/api/v1/corpora",
+"json"
+],
+[
+"Folger Digital Texts",
+"https://www.folgerdigitaltexts.org/api",
+"https://www.folgerdigitaltexts.org/Ham/synopsis",
+"txt"
+],
+[
+"Poesie PoetryDB",
+"https://poetrydb.org/",
+"https://poetrydb.org/title/Ozymandias/author,title.json",
+"json"
+],
+[
+"Wikimedia: modifiche in diretta",
+"https://wikitech.wikimedia.org/wiki/Event_Platform/EventStreams",
+"https://it.wikipedia.org/w/api.php?action=query&list=recentchanges&rclimit=2&format=json",
+"json"
+],
+[
+"Street art di Brooklyn: NYC Parks alberi",
+"https://tree-map.nycgovparks.org/",
+"https://data.cityofnewyork.us/resource/uvpi-gqnh.json?$limit=1",
+"json"
+],
+[
+"Bitcoin: nodi nel mondo",
+"https://bitnodes.io/api/",
+"https://bitnodes.io/api/v1/snapshots/latest/?field=total_nodes",
+"json"
+],
+[
+"Lunar: eclissi USNO",
+"https://aa.usno.navy.mil/data/api",
+"https://aa.usno.navy.mil/api/eclipses/solar/year?year=2027",
+"json"
+],
+[
+"USNO Sole e Luna",
+"https://aa.usno.navy.mil/data/api",
+"https://aa.usno.navy.mil/api/rstt/oneday?date=2027-01-01&coords=41.9,12.5",
+"json"
+],
+[
+"Numeri primi: FactorDB",
+"https://factordb.com/",
+"http://factordb.com/api?query=123456789",
+"json"
+],
+[
+"LMFDB",
+"https://www.lmfdb.org/api/",
+"https://www.lmfdb.org/api/ec_curvedata/?_format=json&_limit=1",
+"json"
+],
+[
+"KnotInfo House of Graphs",
+"https://houseofgraphs.org/",
+"https://houseofgraphs.org/api/graphs/74",
+"json"
+],
+[
+"Metaculus",
+"https://www.metaculus.com/api/",
+"https://www.metaculus.com/api2/questions/?limit=1",
+"json"
+],
+[
+"Nextstrain",
+"https://docs.nextstrain.org/",
+"https://nextstrain.org/charon/getAvailable",
+"json"
+],
+[
+"Ethnologia: Glottolog",
+"https://glottolog.org/",
+"https://glottolog.org/resource/languoid/id/stan1293.json",
+"json"
+],
+[
+"WALS, atlante delle lingue",
+"https://wals.info/",
+"https://wals.info/feature/81A.geojson",
+"json"
+]
+]
