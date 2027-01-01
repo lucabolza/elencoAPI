@@ -122,5 +122,11 @@ gratuito con limiti e gratuità non commerciale. La fonte e la data di
 revisione sono in `discovery/pricing_reviews.tsv` e nel catalogo JSON.
 Le voci non revisionate rimangono `unknown`, non vengono dichiarate gratuite.
 Il server REST/MCP predisposto accetta `pricing=free_access`, `free_tier`,
-`noncommercial` o `unknown` nella ricerca; il tool legacy `find_free_apis`
+`noncommercial`, `development_only` o `unknown` nella ricerca; il tool legacy `find_free_apis`
 continua a indicare soltanto l'assenza di chiave dichiarata.
+
+Il filtro prezzo distingue anche `development_only`: accesso di prova o
+sviluppo gratuito, ma produzione pubblica soggetta a piano distinto.
+Il sito non dichiara gratuite le risorse con prezzo non revisionato.
+Il rilascio su main riutilizza lo snapshot precedente; i controlli esterni
+completi avvengono tramite pianificazione notturna o esecuzione manuale.

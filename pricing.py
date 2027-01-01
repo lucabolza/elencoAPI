@@ -2,7 +2,7 @@
 import csv
 from urllib.parse import urlsplit
 
-PRICES = {"free_access", "free_tier", "noncommercial"}
+PRICES = {"free_access", "free_tier", "noncommercial", "development_only"}
 
 def pricing_reviews(directory):
     result = {}

@@ -121,3 +121,13 @@ present and was not duplicated. Official provider terms and quotas are
 linked from the bilingual free-access landing pages. No upstream accounts,
 API calls or subscriptions were created. English pages show provider
 sources and catalogue descriptions; the detailed pricing notes are Italian.
+
+## Education, safety and MCP (2027-01-01)
+
+Ten newly documented entries and eight pricing reviews. OpenF1 live,
+TheMealDB public app-store production and TheCocktailDB public production
+are recorded separately as paid offerings; their distinct free historical
+or development access remains in the catalogue. Metadata and official
+documentation only; no provider credentials, subscriptions, personal
+complaint records or MCP sessions were accessed. Newly discovered remote
+MCP servers await the next scheduled handshake.
