@@ -47,3 +47,39 @@ https://ror.readme.io/docs/basics; Statistics Denmark and Statistics Finland
 CC BY 4.0 with attribution; OpenAIRE anonymous access per
 https://graph.openaire.eu/faq; Openverse records report individual rights.
 These notices do not grant rights to upstream linked resources.
+
+## Global sports and football pass
+
+`sport_global_2027-01-01.tsv` inventories 29 distinct prospective sources,
+including football, odds, cricket, volleyball, esports, climbing, rugby,
+orienteering and sports facilities. Eight catalogue entries were added:
+seven documented interfaces and one static JSON feed (Openfootball).
+The Serie A sample was observed through GitHub repository retrieval, not
+an independent uptime measurement. All other entries have documentation
+evidence only; no keys, accounts, subscriptions or data downloads were
+obtained. The API-Sports volleyball product is distinct from its football
+interface. Singapore is already represented by the government portal.
+The remaining inventory is not counted in the catalogue. In particular,
+a free tier does not imply a redistributable or commercially licensed
+dataset. No changes were made to other projects or third-party services.
+
+## General discovery and category coverage
+
+`global_general_2027-01-01.tsv` covers food, recipes, tourism, transport,
+aviation, TV and legal streaming, health, education, dictionaries, culture,
+employment and other domains. Eight new documented interfaces are promoted
+to the catalogue; other candidates are documented separately or identified
+as already present. No credentials were obtained. The catalogue keeps the
+same 54 stable category IDs and names. Descriptions and search aliases are
+expanded for recipes, travel, aviation, rail, tourism, football and TV/streaming.
+
+The initial web search covers all 54 category IDs; the actual queries and
+first result links are logged in `category_coverage_2027-01-01.tsv`.
+A result is not validation, endorsement, or a new catalogue entry.
+Follow-up documentation review promotes seven additional entries, including
+public calendars, dictionaries, library metadata, classical music metadata,
+scientific dataset search and sandbox/test APIs. The general inventory
+therefore contains 35 rows, 15 of which are new catalogue entries. No
+protected content is downloaded or republished. Repeat category-by-category
+research with local-language and registry queries before making any claim
+of comprehensive coverage.

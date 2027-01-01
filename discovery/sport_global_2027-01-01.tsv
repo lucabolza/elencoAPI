@@ -1,0 +1,30 @@
+name	category	kind	official_documentation	endpoint	method	access	evidence	notes
+Openfootball — Football JSON	44	static_json	https://github.com/openfootball/football.json	https://raw.githubusercontent.com/openfootball/football.json/master/2025-26/it.1.json	GET	no_key_observed	response_observed	Serie A 2025/26 JSON osservato via lettura repository GitHub; pubblico dominio dichiarato; non live garantito.
+FutAPI — API Dados Futebol	44	api	https://www.apidadosfutebol.com/en-gb/docs/getting-started		GET	api_key_free_tier	documentation	BASIC 100 richieste/giorno per prototipi; nessuna sottoscrizione attivata; verificare eccedenze e licenza.
+The Odds API	44	api	https://the-odds-api.com/		GET	api_key_free_tier	documentation	500 crediti/mese; niente storico gratuito. https://the-odds-api.com/terms-and-conditions.html vieta redistribuzione come prodotto dati autonomo.
+API-Sports Volleyball	44	api	https://api-sports.io/documentation/volleyball/v1		GET	api_key_free_tier	documentation	Prodotto distinto da API-FOOTBALL; 100 richieste/giorno https://api-sports.io/sports/volleyball; nessuna attivazione.
+Disc Golf Buzz	44	api	https://discgolf.buzz/api-docs	https://discgolf.buzz/api/categories	GET	no_key_documented	documentation	Metadati; attribuzione per campi, cache, non rivendere dati; non scaricare media.
+Speedrun.com REST API	44	api	https://github.com/speedruncomorg/api	https://www.speedrun.com/api/v1	GET	no_key_documented	documentation	Gran parte delle letture anonime; non interrogare profili di persone; risorse soggette a rate limit.
+Data.Sports France	44	api	https://data.sports.gouv.fr/explore/dataset/clubs_cc/api/		GET	public_documentation	documentation	Statistiche aggregate di enti sportivi; verificare licenze per dataset e accesso effettivo.
+BC Parks Data API	44	api	https://open.canada.ca/data/en/dataset/fb1c834b-5a59-44f4-8ed9-6585e826f88d	https://bcparks.api.gov.bc.ca/graphql	POST	public_documentation	documentation	REST e GraphQL aperte secondo portale pubblico; verificare accesso effettivo.
+Schochastics football-data	44	dataset	https://github.com/schochastics/football-data		download	open_download	documentation	Oltre 1,2 milioni di risultati storici; non API; controllare licenza e provenienza upstream prima di impiego commerciale.
+International football results	44	dataset	https://github.com/martj42/international_results		download	open_download	documentation	Risultati nazionali; CC0 dichiarato; non API.
+StatsBomb Open Data	44	dataset	https://github.com/hudl/open-data		download	restricted	documentation	Eventi storici; condizioni di ricerca e attribuzione; non assumere permesso commerciale.
+Soccer match event dataset — Pappalardo/Wyscout	44	dataset	https://figshare.com/collections/Soccer_match_event_dataset/4415000		download	open_download	documentation	CC BY 4.0 dichiarata; eventi storici, Serie A inclusa; verificare metadata per singolo file.
+Football-Data.co.uk	44	dataset	https://www.football-data.co.uk/		download	restricted	documentation	Utilizzo personale privato; non integrare in un servizio commerciale senza consenso.
+ClubElo	44	candidate	http://clubelo.com/API		GET	unverified	documentation	Disponibilità dell'endpoint non confermata; non aggirare autenticazione.
+BDFutbol	44	candidate	https://www.bdfutbol.com/		GET	authentication_required	documentation	API con autenticazione, costi e licenza non confermati.
+Lega Serie A	44	candidate	https://www.legaseriea.it/			unverified	documentation	Nessuna API pubblica autorizzata accertata; non utilizzare endpoint interni.
+Cricsheet	44	dataset	https://cricsheet.org/downloads/		download	open_download	documentation	Cricket, dataset storici; verificare licenza del formato e attribuzione; non API.
+Metrica Sports sample data	44	dataset	https://github.com/metrica-sports/sample-data		download	unverified	documentation	Tracking di esempio; permesso commerciale non accertato.
+Tennis Match Charting Project	44	dataset	https://github.com/JeffSackmann/tennis_MatchChartingProject		download	restricted	documentation	Disponibilità e licenza non commerciale da verificare; non usare mirror non autorizzati.
+FIBA GDAP	44	candidate	https://gdap-portal.fiba.basketball/		GET	authentication_required	documentation	Accesso con sottoscrizione; gratuità non accertata.
+GRID Open Access	44	candidate	https://grid.gg/			restricted	documentation	Esport, accesso ricerca secondo programma; nessuna riutilizzazione commerciale presunta.
+IOF Eventor	44	candidate	https://eventor.orienteering.sport/api/documentation		GET	authentication_required	documentation	API ufficiale orientamento; evitare endpoint privati e dati personali.
+OpenBeta	44	candidate	https://github.com/OpenBeta/openbeta-graphql	https://api.openbeta.io	POST	unverified	documentation	GraphQL arrampicata; accesso e licenza dati per impiego specifico da verificare.
+World Cube Association	44	dataset	https://docs.worldcubeassociation.org/knowledge_base/wca_data_overview		download	open_download	documentation	Export dei risultati giornaliero; non API pubblica ufficiale generalizzata. Non copiare dati personali.
+Sport Singapore	44	existing_platform	https://data.gov.sg/datasets?query=sportsg&resultId=d_9b87bab59d036a60fad2a91530e10773		GET	no_key_documented	documentation	Impianti sportivi su data.gov.sg già catalogata; non contare due volte.
+Hong Kong LCSD	44	dataset	https://data.gov.hk/en-data/dataset/hk-lcsd-csdi-sports-centres		download	open_download	documentation	Localizzazione centri sportivi; verifica licenza e formato; non contare singoli dataset come API.
+Norway Anleggsregisteret	44	dataset	https://data.norge.no/en/datasets/e493b1c8-57ea-33c2-a7ee-7094b47d78e4/anleggsregisteret		download	open_download	documentation	Impianti sportivi e ricreativi; NLOD 2.0; nessuna API registrata.
+nflverse	44	dataset	https://nflverse.nflverse.com/		download	open_download	documentation	NFL play-by-play e pacchetti; licenza software MIT non prova licenza dei dati sottostanti.
+World Rugby	44	candidate	https://www.world.rugby/			restricted	documentation	Condizioni non commerciali; non interrogare endpoint interni o non documentati.
