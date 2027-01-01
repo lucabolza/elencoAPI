@@ -8,12 +8,16 @@ permissions:
 jobs:
   cerca:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix: {parte: [0, 1, 2, 3, 4, 5]}
     steps:
       - uses: actions/checkout@v4
         with: {ref: ricerca-esempi}
-      - run: python3 ricerca/cerca.py
+      - run: python3 -u ricerca/cerca.py ${{ matrix.parte }} 6
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add ricerca/trovati.json && git commit -m "Esempi trovati" && git push
+          git add ricerca/trovati-${{ matrix.parte }}.json && git commit -m "Esempi trovati, parte ${{ matrix.parte }}"
+          for i in 1 2 3 4 5 6 7 8; do git pull --rebase origin ricerca-esempi && git push && break; sleep $((RANDOM % 10 + 2)); done

@@ -1,5 +1,5 @@
 """Cerca, nella documentazione pubblica di ogni API, un indirizzo GET di esempio che restituisca dati veri."""
-import html, json, re, sys, threading, time, urllib.error, urllib.request
+import html, json, os, re, sys, threading, time, urllib.error, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.parse import urljoin, urlparse, parse_qsl, urlencode, unquote
@@ -33,6 +33,15 @@ def reg(h):
 lucchetti, guardia = {}, threading.Lock()
 
 
+def leggi(r, limite, fine):
+    b = b""
+    while len(b) < limite and time.time() < fine:
+        x = r.read1(65536)
+        if not x: break
+        b += x
+    return b
+
+
 def scarica(u, limite=1_500_000, t=12, accept="*/*"):
     h = urlparse(u).netloc
     with guardia:
@@ -42,7 +51,7 @@ def scarica(u, limite=1_500_000, t=12, accept="*/*"):
         t0 = time.time()
         try:
             with urllib.request.urlopen(q, timeout=t) as r:
-                return r.status, r.headers.get("Content-Type", ""), r.read(limite), round((time.time() - t0) * 1000), r.url
+                return r.status, r.headers.get("Content-Type", ""), leggi(r, limite, t0 + t), round((time.time() - t0) * 1000), r.url
         except urllib.error.HTTPError as e:
             try:
                 b = e.read(20000)
@@ -229,15 +238,21 @@ def lavora(r):
 
 
 if __name__ == "__main__":
-    t0 = time.time(); ris = []; fine = 0
-    ex = ThreadPoolExecutor(120)
+    from collections import Counter
+    from concurrent.futures import as_completed, TimeoutError as Scaduto
+    parte, parti = int(sys.argv[1]), int(sys.argv[2])
+    mie = R[parte::parti]; t0 = time.time(); ris = []
     def prot(r):
         try: return lavora(r)
         except Exception as e: return r[1], r[2], {"tipo": "errore", "testo": repr(e)[:200]}
-    for x in ex.map(prot, R):
-        fine += 1
-        if x[2]: ris.append(x)
-        if fine % 200 == 0: print(fine, len(ris), round(time.time() - t0), flush=True)
-    (QUI / "trovati.json").write_text("[\n" + ",\n".join(json.dumps(x, ensure_ascii=False) for x in ris) + "\n]\n", encoding="utf-8")
-    from collections import Counter
-    print(Counter((x[2]["tipo"]) for x in ris))
+    ex = ThreadPoolExecutor(64); fut = [ex.submit(prot, r) for r in mie]; n = 0
+    try:
+        for f in as_completed(fut, timeout=1500):
+            x = f.result(); n += 1
+            if x[2]: ris.append(x)
+            if n % 50 == 0: print(n, len(ris), round(time.time() - t0), flush=True)
+    except Scaduto:
+        print("tempo scaduto, completate", n, "su", len(mie))
+    (QUI / f"trovati-{parte}.json").write_text(json.dumps(ris, ensure_ascii=False), encoding="utf-8")
+    print(n, Counter(x[2]["tipo"] for x in ris), flush=True)
+    os._exit(0)
