@@ -1,5 +1,5 @@
 {
-"data": "2027-01-01T00:44:23+00:00",
+"data": "2027-01-01T00:57:41+00:00",
 "url": {
 "http://acnhapi.com/": [
 "ok",
@@ -102,8 +102,8 @@
 404
 ],
 "http://data.gov.ro/": [
-"protetta",
-503
+"giu",
+"timeout"
 ],
 "http://data.ratp.fr/api/v1/console/datasets/1.0/search/": [
 "ok",
@@ -718,8 +718,8 @@
 200
 ],
 "https://api.aakhilv.me": [
-"giu",
-"certificato"
+"protetta",
+401
 ],
 "https://api.adanos.org/docs": [
 "ok",
@@ -1054,8 +1054,8 @@
 200
 ],
 "https://api.semanticscholar.org/": [
-"ok",
-200
+"protetta",
+429
 ],
 "https://api.slack.com/": [
 "ok",
@@ -1770,8 +1770,8 @@
 200
 ],
 "https://boxerbook.com/developers": [
-"ok",
-200
+"protetta",
+429
 ],
 "https://brainshop.ai/": [
 "protetta",
@@ -4614,8 +4614,8 @@
 200
 ],
 "https://faceapi.hirak.site/": [
-"protetta",
-401
+"giu",
+"certificato"
 ],
 "https://fairbill.nuttakul-sv.workers.dev/": [
 "ok",
@@ -5062,8 +5062,8 @@
 200
 ],
 "https://getpantry.cloud/": [
-"ok",
-200
+"giu",
+"timeout"
 ],
 "https://getparceldata.com/api": [
 "ok",
@@ -6286,8 +6286,8 @@
 200
 ],
 "https://iplocation.hirak.site/": [
-"ok",
-200
+"protetta",
+401
 ],
 "https://iplogs.com/docs": [
 "ok",
@@ -7470,8 +7470,8 @@
 200
 ],
 "https://nubra.io/products/api/docs/": [
-"ok",
-200
+"giu",
+"connessione"
 ],
 "https://numbers.sg/developers/": [
 "ok",
@@ -7510,8 +7510,8 @@
 404
 ],
 "https://ocr.hirak.site/": [
-"protetta",
-401
+"ok",
+200
 ],
 "https://ocr.space/ocrapi": [
 "ok",
@@ -7522,8 +7522,8 @@
 503
 ],
 "https://octopart.com/api/v4/reference": [
-"protetta",
-403
+"ok",
+200
 ],
 "https://oddsbench.xyz/api/": [
 "ok",
@@ -10106,8 +10106,8 @@
 200
 ],
 "https://translate.hirak.site/": [
-"ok",
-200
+"giu",
+"certificato"
 ],
 "https://transmitly.io/docs/api-reference": [
 "ok",
@@ -10258,8 +10258,8 @@
 200
 ],
 "https://unicum.gg/docs": [
-"protetta",
-403
+"ok",
+200
 ],
 "https://unique.domains/api": [
 "ok",
@@ -10734,8 +10734,8 @@
 403
 ],
 "https://wiki.drivet.xyz/en/url-shortener/add-links": [
-"giu",
-"certificato"
+"ok",
+200
 ],
 "https://wiki.guildwars2.com/wiki/API:Main": [
 "protetta",
