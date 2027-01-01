@@ -14,6 +14,9 @@ def apri(u,data=None,h={},t=15,mx=300000):
             b+=x
         return b,r.headers
 def dati(u):
+    try:return _dati(u)
+    except Exception:return None
+def _dati(u):
     try:b,h=apri(u)
     except Exception as e:return None
     if h.get('Content-Encoding')=='gzip':b=gzip.decompress(b)

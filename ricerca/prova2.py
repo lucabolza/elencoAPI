@@ -16,3 +16,4 @@ for v in V:
 U=list(U.values());print('candidati',len(U),flush=True)
 with ThreadPoolExecutor(150) as g:f=list(g.map(lambda c:dati(c[0]),U))
 ok=[c+[x] for c,x in zip(U,f) if x];json.dump(ok,open('ricerca/dati2_ok.json','w'),ensure_ascii=False,indent=0);print('ok',len(ok),collections.Counter(c[4] for c in ok),collections.Counter(c[3] for c in ok).most_common(25))
+# riprova
