@@ -22,6 +22,7 @@ Le API gratuite che ronzano ancora: un catalogo in italiano e inglese, controlla
 - **Viva, serve la chiave:** l'API risponde e chiede la registrazione.
 - **Sito attivo:** risponde la pagina del servizio, ma l'API non è stata chiamata.
 - **Limita i controlli:** il sito blocca i controlli automatici.
+- **Da verificare dall'Italia:** il controllo parte dall'estero e alcuni siti pubblici italiani non rispondono fuori dall'Italia.
 - **L'esempio non risponde / Non risponde:** il controllo non è riuscito.
 
 ## Provarlo sul proprio computer
@@ -33,4 +34,4 @@ python3 -m http.server 8000
 
 ## Fonti
 
-[public-apis](https://github.com/public-apis/public-apis) e [public-api-lists](https://github.com/public-api-lists/public-api-lists), con licenza MIT (vedi `licenze/`), più una selezione di fonti italiane. Prima di usare un'API in un progetto commerciale, controllane le condizioni.
+[public-apis](https://github.com/public-apis/public-apis) e [public-api-lists](https://github.com/public-api-lists/public-api-lists), con licenza MIT (vedi `licenze/`), [marcelscruz/public-apis](https://github.com/marcelscruz/public-apis), anch'esso MIT, più fonti scelte a mano. Prima di usare un'API in un progetto commerciale, controllane le condizioni.
