@@ -6672,5 +6672,10 @@
 "https://api.uis.unesco.org/api/public/data/indicators?indicator=LR.AG15T99&geoUnit=ITA":["ok", 200, 28, "oo"],
 "https://ows.globalfloods.eu/glofas-ows/ows.py?service=WMS&version=1.3.0&request=GetCapabilities":["ok", 200, 855, "oo"],
 "https://api.scorecard.dev/projects/github.com/ossf/scorecard":["ok", 200, 24, "oo"],
-"https://api.github.com/advisories?per_page=1":["giu", "connessione", 0, "og"]
+"https://api.github.com/advisories?per_page=1":["giu", "connessione", 0, "og"],
+"https://developer.trimet.org/ws_docs/":["ok", 200, 93, "o"],
+"https://opendata.smhi.se/metfcst/snow1gv1":["ok", 200, 676, "o"],
+"https://www.api.gov.uk/dft/national-public-transport-access-nodes-naptan-and-national-public-transport-gazetteer-nptg-api/":["ok", 200, 272, "o"],
+"https://www.gov.uk/guidance/find-and-use-bus-open-data":["ok", 200, 432, "o"],
+"https://www.insee.fr/fr/information/1302169?question=comment-utiliser-l-api-melodi":["ok", 200, 793, "o"]
 }}
