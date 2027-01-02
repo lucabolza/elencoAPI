@@ -7,7 +7,7 @@ server=ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,directory=os.
 threading.Thread(target=server.serve_forever,daemon=True).start()
 url=f'http://127.0.0.1:{server.server_port}'
 with sync_playwright() as p:
- browser=p.chromium.launch()
+ browser=p.chromium.launch(executable_path=os.environ.get('RONZAPI_CHROMIUM'))
  for width,height in [(320,640),(360,800),(390,844),(430,932),(768,1024),(1440,900)]:
   for lang in ['index.html','en.html']:
    page=browser.new_page(viewport={'width':width,'height':height},is_mobile=width<701,has_touch=width<701)
@@ -37,11 +37,19 @@ with sync_playwright() as p:
    page.locator('#project-submit').click()
    assert page.locator('#project-result .project-component').count()>=4
    assert page.locator('#project-copy').is_visible()
+   page.locator('#project-code-title').click()
+   page.locator('#project-language').select_option('Python')
+   assert 'requests.get' in page.locator('#project-code-text').inner_text()
+   page.locator('#project-code-title').click()
    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1'),(width,lang,'project overflow')
    page.locator('#project-title').click()
    page.locator('#q').fill('treni senza chiave' if lang=='index.html' else 'trains without key')
    page.locator('#l li').first.wait_for()
    assert page.locator('#l li').count()>=2
+   page.locator('#l [data-a=related]').first.click()
+   assert page.locator('#l .related-panel').first.is_visible()
+   assert page.locator('#l .related-panel [data-related-compare]').count()>0
+   page.locator('#l [data-a=related]').first.click()
    compare=page.locator('#l [data-a=compare]')
    for i in range(min(4,compare.count())): compare.nth(i).click()
    assert '(4/4)' in page.locator('#cmp h2').inner_text()
@@ -54,6 +62,16 @@ with sync_playwright() as p:
     page.locator('#compare-reset').click()
    else:page.locator('#cmp [data-clear]').click()
    assert not page.locator('#cmp').is_visible()
+   if width in (390,1440):
+    # The only outbound trial request is intercepted: test rendering without hitting providers in CI.
+    page.route('https://api.tvmaze.com/search/shows?q=gomorra',lambda route:route.fulfill(status=200,content_type='application/json',headers={'Access-Control-Allow-Origin':'*'},body='[{"id":123}]'))
+    page.locator('#q').fill('TVMaze')
+    trial=page.locator('#l [data-a=trial]').first
+    trial.wait_for();trial.click()
+    page.locator('.trial-send').click()
+    page.locator('.trial-result').wait_for()
+    assert '123' in page.locator('.trial-result').inner_text()
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1'),(width,lang,'trial overflow')
    assert not errors,errors
    print(width,lang,'OK')
    page.close()

@@ -122,3 +122,13 @@ test("project planner recognises separate components, with strict free filters",
  const m=await rpc({jsonrpc:"2.0",id:2,method:"tools/call",params:{name:"plan_project",arguments:{q:"calcio e meteo",free_only:true}}},load);
  assert.ok(m.result.structuredContent.components.some(c=>c.id==="football"));
 });
+test("related APIs prioritize shared topics, exclude source and expose match basis",async()=>{
+ const {relatedCandidates}=await import("../taxonomy.mjs");
+ const a={id:"a",name:"A",kind:"api",category_id:48,topics:["rail"]};
+ const list=[a,{id:"b",name:"B",kind:"api",category_id:48,topics:[]},{id:"c",name:"C",kind:"api",category_id:27,topics:["rail"]},{id:"d",name:"D",kind:"mcp",category_id:48,topics:["rail"]}];
+ assert.deepEqual(relatedCandidates(list,a).map(x=>[x.id,x.match_basis]),[["c","shared_topics"],["b","same_category"]]);
+ const source=index.items.find(r=>r.name==="Digitraffic");
+ const r=await (await call(new Request("https://ronzapi.example/api/v1/alternatives/"+source.id+"?limit=5"))).json();
+ assert.ok(r.items.length>0&&r.items.length<=5);assert.ok(r.items[0].match_topics.length>0);
+ assert.ok(r.items.every(x=>x.id!==source.id&&x.kind===source.kind));
+});

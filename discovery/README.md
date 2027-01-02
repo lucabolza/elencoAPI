@@ -131,3 +131,6 @@ or development access remains in the catalogue. Metadata and official
 documentation only; no provider credentials, subscriptions, personal
 complaint records or MCP sessions were accessed. Newly discovered remote
 MCP servers await the next scheduled handshake.
+
+## Public-source pass — 2027-01-02
+Five documented catalogue entries (SMHI SNOW, UK NaPTAN/NPTG, UK BODS, INSEE Melodi, TriMet), plus FinHub as a candidate only. No provider payload, keys, or subscriptions obtained. Documentation does not establish a successful API call; feed-specific access and reuse rules remain separate. Existing providers were matched by exact identity before adding pricing and scoped licensing evidence. Crossref abstracts, Finna linked resources and Eurostat exceptions are explicitly excluded from broad reuse claims. No license was inferred from a site's availability.

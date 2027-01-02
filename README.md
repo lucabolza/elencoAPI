@@ -135,7 +135,7 @@ completi avvengono tramite pianificazione notturna o esecuzione manuale.
 
 ### Aggiornamento 2027: ricerca, confronto e licenze
 - Confronta fino a quattro voci dalla pagina principale; la ricerca REST e MCP condivide il motore del sito.
-- REST dinamica (Worker): `GET /api/v1/compare?ids=id1,id2`, `GET /api/v1/alternatives/{id}?limit=10`; le alternative sono candidati della stessa categoria, non equivalenze garantite.
+- REST dinamica (Worker): `GET /api/v1/compare?ids=id1,id2`, `GET /api/v1/alternatives/{id}?limit=10`; le alternative privilegiano argomenti condivisi, poi la categoria; restituiscono il motivo della corrispondenza, non equivalenze garantite.
 - MCP: `compare_apis`, `find_documented_free_apis` e `find_alternatives`. Il precedente `find_free_apis` conserva la semantica senza chiave; non implica gratuità commerciale.
 - Le licenze dei dati sono distinte dai prezzi, dall'autenticazione e dalle licenze del software. Le evidenze sono registrate in `discovery/license_reviews.tsv`; le licenze sconosciute non sono un'autorizzazione alla redistribuzione.
 - I payload di esempio sono pubblicabili solo dopo revisione esplicita in `discovery/sample_reviews.tsv`; il catalogo e i link ai provider restano disponibili. Le candidature non ancora approvate sono in `discovery/review_2027-01-02.tsv`.
@@ -156,3 +156,9 @@ garantisce compatibilità o diritti commerciali.
 - Il piano può essere copiato in JSON; i candidati senza gratuità documentata
   sono esclusi per impostazione predefinita. I piani freemium possono avere
   eccedenze fatturate: controllare i termini prima di usare i servizi.
+
+### Strumenti per sviluppatori
+
+- Schede: **API simili** ordina per argomenti condivisi e categoria, con confronto aggiungibile fino a quattro voci.
+- **Prova qui** è disponibile soltanto per tre esempi pubblici selezionati (Digitraffic, StatFin, TVMaze). GET esplicito dal browser, senza proxy, chiavi o credenziali, nessun redirect, timeout di 8 secondi, limite risposta 32 KB. Il fornitore riceve l’IP del visitatore. CORS e condizioni del fornitore restano applicabili.
+- Project Builder: codice di partenza REST Ronzapi in cURL, JavaScript, Python, Java, Go, C# e PHP. Non integra automaticamente i provider.

@@ -18,3 +18,18 @@ export function projectPlan(tax,items,query,{freeOnly=true,noKey=false,limit=3}=
   });
   return {query,free_only:freeOnly,no_key:noKey,components,notice:"Topic matches are suggestions, not guaranteed compatibility. Free tiers have quotas and may charge overages; free access does not confer commercial or redistribution rights. Review quotas and terms at the provider links."};
 }
+
+// Rank related resources by shared topics first, then category and evidence.
+// A match is a discovery hint, never a claim of interchangeable functionality.
+export function relatedCandidates(items, source, limit=6) {
+  const topics=new Set(source.topics||[]), free=new Set(["free_access","free_tier"]);
+  const score=r=>{
+    const shared=(r.topics||[]).filter(t=>topics.has(t));
+    const same=r.category_id===source.category_id;
+    return {shared,same,rank:shared.length*100+(same?20:0)+(free.has(r.pricing)?5:0)+(r.auth==="none"?2:0)+(r.state==="ok"?2:0)+(r.data_license&&r.data_license!=="unverified"?1:0)};
+  };
+  return items.filter(r=>r.id!==source.id&&r.kind===source.kind).map(r=>({r,...score(r)}))
+    .filter(x=>x.shared.length||x.same)
+    .sort((a,b)=>b.rank-a.rank||a.r.name.localeCompare(b.r.name)||a.r.id.localeCompare(b.r.id))
+    .slice(0,limit).map(({r,shared,same})=>({...r,match_topics:shared,match_basis:shared.length?"shared_topics":"same_category",same_category:same}));
+}

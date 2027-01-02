@@ -1,0 +1,7 @@
+name	category	kind	official_documentation	endpoint	method	access	evidence	notes
+SMHI SNOW weather forecast	52	api	https://opendata.smhi.se/metfcst/snow1gv1		GET	no_key_documented	documentation	Swedish national operational weather forecast model; see coverage and specific terms.
+UK NaPTAN & NPTG	48	api	https://www.api.gov.uk/dft/national-public-transport-access-nodes-naptan-and-national-public-transport-gazetteer-nptg-api/		GET	unknown	documentation	Public transport stops and localities in England, Scotland and Wales; not live departures.
+UK Bus Open Data Service	48	api	https://www.gov.uk/guidance/find-and-use-bus-open-data		GET	unknown	documentation	Timetables, locations and fares for local buses in England; access and formats depend on feed.
+INSEE Melodi	28	api	https://www.insee.fr/fr/information/1302169?question=comment-utiliser-l-api-melodi		GET	no_key_documented	documentation	French official statistics and metadata; public access, 30 requests per minute.
+TriMet Portland	48	api	https://developer.trimet.org/ws_docs/		GET	key_documented	documentation	Portland transit arrivals, vehicles and alerts; application ID required.
+Finnish National Satellite Data Centre FinHub	40	candidate	https://nsdc.fmi.fi/services/service_finhub_overview		GET	account_documented	documentation	Search and download Sentinel satellite products; free registration and Sentinel terms.

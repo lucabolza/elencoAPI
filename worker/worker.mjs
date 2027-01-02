@@ -1,6 +1,6 @@
 /** Read-only catalogue service. No network access except the fixed static asset binding. */
 import creaMotore from "../motore.js";
-import {projectPlan} from "../taxonomy.mjs";
+import {projectPlan,relatedCandidates} from "../taxonomy.mjs";
 const engines = new WeakMap();
 export function warmSearch(index) {
   if (!engines.has(index)) {
@@ -84,7 +84,9 @@ async function alternatives(load,id,limit=10){
   const index=await load("index");
   limit=bounded(limit,"limit",10,50);
   if(limit<1)throw new InputError("Invalid limit");
-  return {id,items:search(index,{category:item.category.en,kind:item.kind,limit:Math.min(50,limit+1)}).items.filter(r=>r.id!==id).slice(0,limit),notice:"Same-category candidates; functional equivalence not verified."};
+  const source=index.items.find(r=>r.id===id);
+  if(!source)throw new InputError("Entry not in search index");
+  return {id,items:relatedCandidates(index.items,source,limit),notice:"Shared-topic and same-category suggestions; equivalence, coverage and rights are not verified."};
 }
 const readOnly={readOnlyHint:true,destructiveHint:false,idempotentHint:true,openWorldHint:false};
 const schema=(p,required=[])=>({type:"object",properties:p,required,additionalProperties:false});
@@ -92,7 +94,7 @@ const tools=[
   {name:"plan_project",description:"Suggest catalogue sources grouped by detected topics; no provider calls and no guaranteed commercial rights.",inputSchema:schema({q:properties.q,free_only:{type:"boolean"},no_key:{type:"boolean"}},["q"]),annotations:readOnly},
   {name:"compare_apis",description:"Compare recorded catalogue metadata for 2–4 APIs.",inputSchema:schema({ids:{type:"array",minItems:2,maxItems:4,uniqueItems:true,items:{type:"string",maxLength:100}}},["ids"]),annotations:readOnly},
   {name:"find_documented_free_apis",description:"Find reviewed free access or limited free tiers; commercial and reuse rights remain separate.",inputSchema:schema({q:properties.q,category:properties.category,pricing:{enum:["free_access","free_tier"]},limit:properties.limit,offset:properties.offset}),annotations:readOnly},
-  {name:"find_alternatives",description:"Find same-category candidates, not verified functional replacements.",inputSchema:schema({id:{type:"string",maxLength:100},limit:properties.limit},["id"]),annotations:readOnly},
+  {name:"find_alternatives",description:"Find related candidates prioritizing shared topics, then category; equivalence is not verified.",inputSchema:schema({id:{type:"string",maxLength:100},limit:properties.limit},["id"]),annotations:readOnly},
   {name:"search_apis",description:"Search Ronzapi catalogue metadata, not upstream APIs.",inputSchema:schema(properties),annotations:readOnly},
   {name:"get_api_details",description:"Get reported access, documentation, and recorded check status by catalogue ID.",inputSchema:schema({id:{type:"string",maxLength:100}},["id"]),annotations:readOnly},
   {name:"find_free_apis",description:"Find entries reported to require no API key. Pricing and provider terms are not verified.",inputSchema:schema({q:properties.q,category:properties.category,limit:properties.limit,offset:properties.offset}),annotations:readOnly},
@@ -209,7 +211,7 @@ export function dynamicOpenApi(origin){
     "/api/v1/stats":get("Snapshot counts"),"/api/v1/categories":get("Categories"),
     "/api/v1/apis/{id}":get("Entry details",[id]),
     "/api/v1/compare":get("Compare 2–4 comma-separated catalogue identifiers",[param("ids",{type:"string",example:"id1,id2"},"query",true)]),
-    "/api/v1/alternatives/{id}":get("Same-category candidates; equivalence not guaranteed",[id,param("limit",properties.limit)])}};
+    "/api/v1/alternatives/{id}":get("Related candidates by topic/category; equivalence not guaranteed",[id,param("limit",properties.limit)])}};
 }
 export function handler(load) {
   return async request=>{

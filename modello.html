@@ -17,6 +17,8 @@ h1,h2,h3{font-family:Fredoka,system-ui,sans-serif;font-weight:600;line-height:1.
 a{color:inherit}p{margin:0}button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 :focus-visible{outline:3px solid var(--blu);outline-offset:2px}[hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.related-panel,.trial-panel{display:grid;gap:8px;min-width:0;max-width:100%}.related-panel .project-component{display:grid;gap:4px}.related-panel button,.trial-panel button,#project-language{min-height:44px;font:inherit}.trial-panel code{overflow-wrap:anywhere;white-space:normal}.trial-panel pre{max-height:300px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}.trial-panel pre[hidden]{display:none}
 </style></head><body>
 <style>
 header{background:var(--miele);color:#241a06;position:relative;overflow:hidden;padding-block:16px 28px}
@@ -137,7 +139,7 @@ footer{background:#241a06;color:#fff3d2;padding-block:32px 44px;font-size:15px}f
 @media(max-width:350px){#cats{grid-template-columns:1fr}#ral{grid-template-columns:1fr}#num b{font-size:19px}}
 </style>
 <main class="in"><p id="w" role="status">@@carico@@</p><div id="num"></div>
-<details id="project-builder" hidden><summary id="project-title"></summary><form id="project-form"><label id="project-label" for="project-query"></label><textarea id="project-query" maxlength="200" rows="2" required></textarea><div class="project-options"><label><input id="project-free" type="checkbox" checked><span id="project-free-label"></span></label><label><input id="project-nokey" type="checkbox"><span id="project-key-label"></span></label></div><button id="project-submit" type="submit"></button></form><div id="project-result" aria-live="polite"></div><button id="project-copy" hidden type="button"></button><details id="project-code" hidden><summary id="project-code-title"></summary><pre id="project-code-text"></pre><button id="project-code-copy" type="button"></button></details></details>
+<details id="project-builder" hidden><summary id="project-title"></summary><form id="project-form"><label id="project-label" for="project-query"></label><textarea id="project-query" maxlength="200" rows="2" required></textarea><div class="project-options"><label><input id="project-free" type="checkbox" checked><span id="project-free-label"></span></label><label><input id="project-nokey" type="checkbox"><span id="project-key-label"></span></label></div><button id="project-submit" type="submit"></button></form><div id="project-result" aria-live="polite"></div><button id="project-copy" hidden type="button"></button><details id="project-code" hidden><summary id="project-code-title"></summary><label for="project-language" id="project-language-label"></label><select id="project-language"></select><pre id="project-code-text"></pre><button id="project-code-copy" type="button"></button></details></details>
 <div id="prova" hidden><span>@@prova_t@@</span>@@prova_b@@</div>
 <section id="ra" hidden><h2>@@rarita@@</h2><p>@@ra_p@@</p><div id="ral"></div><button id="raa">@@ra_t@@</button><button id="rac">@@ra_c@@</button></section>
 <details id="sc" hidden><summary>@@sc_t@@ <span id="scn"></span></summary><div class="scelte" role="group" aria-label="@@categorie@@"></div><button id="scx">@@sc_x@@</button></details>
@@ -191,7 +193,7 @@ const CMP={title:EN?"Compare APIs":"Confronta API",add:EN?"Compare":"Confronta",
 function renderCompare(){
  const rows=[...compared].map(k=>D.find(r=>id(r)===k)).filter(Boolean);$('cmp').hidden=!rows.length;$('compare-dock').hidden=!rows.length;$('compare-jump').textContent=CMP.title+' ('+rows.length+'/4)';$('compare-reset').textContent=EN?'Clear':'Svuota';
  if(!rows.length){$('cmp').textContent='';return}
- const fields=[[EN?'Access':'Accesso',r=>L.auth[r[4]]||CMP.unknown],[EN?'Price':'Prezzo',r=>priceText[price(r)?.pricing]||CMP.unknown],[EN?'Status':'Stato',r=>L.st[st(r)]||CMP.unknown],[EN?'Response time':'Tempo risposta',r=>st(r)==='ok'&&r[7]&&rec(r)[2]?fmt(rec(r)[2])+' ms':CMP.unknown],[EN?'Browser access':'Accesso browser',r=>r[5]?L.browser:CMP.unknown],[EN?'Data licence':'Licenza dati',r=>licence(r)?.data_license||CMP.unknown],[EN?'Provider terms':'Condizioni fornitore',r=>CMP.unknown]];
+ const fields=[[EN?'Access':'Accesso',r=>L.auth[r[4]]||CMP.unknown],[EN?'Price':'Prezzo',r=>priceText[price(r)?.pricing]||CMP.unknown],[EN?'Status':'Stato',r=>L.st[st(r)]||CMP.unknown],[EN?'Response time':'Tempo risposta',r=>st(r)==='ok'&&r[7]&&rec(r)[2]?fmt(rec(r)[2])+' ms':CMP.unknown],[EN?'Browser access':'Accesso browser',r=>r[5]?L.browser:CMP.unknown],[EN?'Data licence':'Licenza dati',r=>licence(r)?licence(r).data_license+' — '+licence(r).notes:CMP.unknown],[EN?'Pricing conditions':'Condizioni prezzo',r=>price(r)?.notes||CMP.unknown],[EN?'Provider terms':'Condizioni fornitore',r=>CMP.unknown]];
  $('cmp').innerHTML='<h2 tabindex="-1">'+CMP.title+' ('+rows.length+'/4)</h2><p>'+CMP.limit+'</p><div class="scroll"><table><thead><tr><th scope="col">'+(EN?'Criterion':'Criterio')+'</th>'+rows.map(r=>'<th scope="col"><a href="'+safe(r[2])+'" target="_blank" rel="noopener">'+esc(r[1])+'</a><button type="button" data-remove="'+r.i+'">'+CMP.remove+'</button></th>').join('')+'</tr></thead><tbody>'+fields.map(([n,f])=>'<tr><th scope="row">'+esc(n)+'</th>'+rows.map(r=>'<td>'+esc(f(r))+'</td>').join('')+'</tr>').join('')+'</tbody></table></div><p>'+CMP.notice+'</p><button type="button" data-clear="1">'+CMP.clear+'</button>';
 }
 $('cmp').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.clear)compared.clear();else if(b.dataset.remove!==undefined)compared.delete(id(D[+b.dataset.remove]));renderCompare();syncCompareButtons()});
@@ -202,8 +204,48 @@ const media=k=>VT[k]?`<span>★ ${VT[k][0].toLocaleString(L.loc)} (${fmt(VT[k][1
 const vota=(nome,k)=>`<div class="voto" role="group" aria-label="${esc(L.vota+' '+nome)}">${[1,2,3,4,5].map(n=>`<a href="https://github.com/lucabolza/elencoAPI/issues/new?title=${encodeURIComponent(L.votot+' '+n+'/5: '+nome)}&body=${encodeURIComponent(L.votob+'\n\nscheda: '+k)}" target="_blank" rel="noopener" aria-label="${n} ${L.su5}">${n}★</a>`).join('')}<p>${L.votoi}</p></div>`;
 function riga(r){const s=st(r),v=rec(r);return `<li data-i="${r.i}"><div class="t"><h3>${lum(r[1])}</h3><button class="st" data-a="pref" aria-pressed="${pref.has(id(r))}" aria-label="${esc(L.pref+' '+r[1])}">${pref.has(id(r))?'♥':'♡'}</button></div>
 <div class="m">${s?`<span class="s ${s}">${L.st[s]}</span>`:''}${r[4]?`<span>${L.auth[r[4]]||esc(r[4])}</span>`:''}${priceBadge(r)}${licence(r)?`<a href="${safe(licence(r).source)}" target="_blank" rel="noopener">${esc(licence(r).data_license)}</a>`:''}${r[7]&&s=='ok'&&v[2]?`<span>${fmt(v[2])} ms</span>`:''}${r[5]?`<span>${L.browser}</span>`:''}${media(r[2])}${cat<0?`<span>${esc(C[r[0]][0])}</span>`:''}</div>
-<p>${lum(r[D0])}</p>${r[0]==MCP?`<code class="u">${esc(r[9])}</code>`:''}<div class="a">${r[0]==MCP?`<button class="p" data-a="cmcp">${L.copiai}</button>`:''}${r[7]?`<button class="p" data-a="cod" aria-expanded="false">${L.codice}</button><a href="${safe(r[7])}" target="_blank" rel="noopener">${L.prova}</a>`:''}<a href="${safe(r[2])}" target="_blank" rel="noopener">${L.doc}</a><a href="https://github.com/lucabolza/elencoAPI/issues/new?title=${encodeURIComponent(L.segn+': '+r[1])}" target="_blank" rel="noopener">${L.segnala}</a><button data-a="compare" aria-pressed="${compared.has(id(r))}" ${!compared.has(id(r))&&compared.size>=4?"disabled":""}>${CMP.add}</button><button data-a="vota" aria-expanded="false">${L.vota}</button></div></li>`}
+<p>${lum(r[D0])}</p>${r[0]==MCP?`<code class="u">${esc(r[9])}</code>`:''}<div class="a">${r[0]==MCP?`<button class="p" data-a="cmcp">${L.copiai}</button>`:''}${r[7]?`<button class="p" data-a="cod" aria-expanded="false">${L.codice}</button><a href="${safe(r[7])}" target="_blank" rel="noopener">${L.prova}</a>`:''}<a href="${safe(r[2])}" target="_blank" rel="noopener">${L.doc}</a><a href="https://github.com/lucabolza/elencoAPI/issues/new?title=${encodeURIComponent(L.segn+': '+r[1])}" target="_blank" rel="noopener">${L.segnala}</a><button data-a="compare" aria-pressed="${compared.has(id(r))}" ${!compared.has(id(r))&&compared.size>=4?"disabled":""}>${CMP.add}</button><button data-a="related" aria-expanded="false">${EN?"Related APIs":"API simili"}</button>${approvedTrials.has(r[7])?`<button data-a="trial" aria-expanded="false">${EN?"Try here":"Prova qui"}</button>`:""}<button data-a="vota" aria-expanded="false">${L.vota}</button></div></li>`}
 const ling={curl:u=>`curl '${u.replace(/'/g,"%27")}'`,JavaScript:u=>`const r = await fetch(${JSON.stringify(u)});\nconst data = await r.json();\nconsole.log(data);`,Python:u=>`import requests\n\nr = requests.get(${JSON.stringify(u)}, timeout=10)\nr.raise_for_status()\nprint(r.json())`,Java:u=>`var client = java.net.http.HttpClient.newHttpClient();\nvar req = java.net.http.HttpRequest.newBuilder(\n    java.net.URI.create(${JSON.stringify(u)})).build();\nvar res = client.send(req,\n    java.net.http.HttpResponse.BodyHandlers.ofString());\nSystem.out.println(res.body());`,Go:u=>`resp, err := http.Get(${JSON.stringify(u)})\nif err != nil { log.Fatal(err) }\ndefer resp.Body.Close()\nbody, err := io.ReadAll(resp.Body)\nif err != nil { log.Fatal(err) }\nfmt.Println(string(body))`,'C#':u=>`using var client = new HttpClient();\nConsole.WriteLine(await client.GetStringAsync(${JSON.stringify(u)}));`,PHP:u=>`<?php\n$json = file_get_contents('${u.replace(/'/g,"%27")}');\nprint_r(json_decode($json, true));`};
+const approvedTrials=new Set([
+ 'https://rata.digitraffic.fi/api/v1/metadata/train-types',
+ 'https://pxdata.stat.fi/PXWeb/api/v1/en/StatFin/',
+ 'https://api.tvmaze.com/search/shows?q=gomorra'
+]);
+function compactRow(r){return {id:String(r.i),name:r[1],category_id:r[0],kind:r[0]===MCP?'mcp':'api',topics:r.topics,auth:r[4]==='No'?'none':'unknown',state:pstate(r),pricing:price(r)?.pricing||'unknown',data_license:licence(r)?.data_license||'unverified'};}
+function showRelated(li,r,b){
+ const previous=li.querySelector('.related-panel');if(previous){previous.remove();b.setAttribute('aria-expanded','false');return;}
+ const panel=document.createElement('div');panel.className='x related-panel';b.setAttribute('aria-expanded','true');
+ const related=relatedCandidates(D.map(compactRow),compactRow(r),5);
+ panel.innerHTML='<h4>'+tx('Risorse correlate','Related resources')+'</h4><p>'+tx('Suggerimenti per argomento o categoria, non sostituti verificati.','Topic or category suggestions, not verified replacements.')+'</p>'+related.map(x=>{
+  const item=D[Number(x.id)];const topics=x.match_topics.map(t=>TAX.topics.find(y=>y.id===t)).filter(Boolean).map(y=>EN?y.en:y.it).join(', ');
+  return '<div class="project-component"><a href="'+safe(item[2])+'" target="_blank" rel="noopener">'+esc(item[1])+'</a><small>'+esc(topics||tx('Stessa categoria','Same category'))+' · '+esc(priceText[x.pricing]||CMP.unknown)+'</small><button type="button" data-related-compare="'+item.i+'">'+CMP.add+'</button></div>';
+ }).join('');
+ panel.addEventListener('click',e=>{const el=e.target.closest('[data-related-compare]');if(!el)return;const item=D[Number(el.dataset.relatedCompare)];if(compared.has(id(item)))compared.delete(id(item));else if(compared.size<4)compared.add(id(item));else{el.textContent=CMP.limit;return;}renderCompare();syncCompareButtons();el.textContent=compared.has(id(item))?CMP.remove:CMP.add;});
+ li.append(panel);
+}
+async function runTrial(li,r,b){
+ if(!approvedTrials.has(r[7]))return;
+ const prev=li.querySelector('.trial-panel');if(prev){prev.remove();b.setAttribute('aria-expanded','false');return;}
+ const panel=document.createElement('div');panel.className='x trial-panel';
+ panel.innerHTML='<p>'+tx('Richiesta GET diretta al fornitore, nessuna credenziale. Il fornitore riceve il tuo IP. Limiti e attribuzioni si applicano.','Direct GET to the provider, no credentials. The provider receives your IP. Limits and attribution apply.')+'</p><code>'+esc(r[7])+'</code><button type="button" class="trial-send">'+tx('Invia una richiesta','Send one request')+'</button><p class="trial-status" role="status"></p><pre class="trial-result" hidden></pre>';
+ li.append(panel);b.setAttribute('aria-expanded','true');
+ const btn=panel.querySelector('.trial-send'),status=panel.querySelector('.trial-status'),result=panel.querySelector('.trial-result');
+ btn.addEventListener('click',async()=>{
+  if(btn.disabled)return;btn.disabled=true;const start=performance.now(),ac=new AbortController(),timeout=setTimeout(()=>ac.abort(),8000);
+  status.textContent=tx('Richiesta in corso…','Sending request…');result.hidden=true;result.textContent='';
+  try{
+   const response=await fetch(r[7],{method:'GET',mode:'cors',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',signal:ac.signal,cache:'no-store'});
+   status.textContent='HTTP '+response.status+' · '+Math.round(performance.now()-start)+' ms';
+   if(!response.ok&&response.status===429)return;
+   if(!response.body)return;
+   const reader=response.body.getReader(),decoder=new TextDecoder();let total=0,text='',truncated=false;
+   while(true){const {done,value}=await reader.read();if(done)break;const room=32768-total;text+=decoder.decode(value.subarray(0,room),{stream:true});total+=Math.min(value.length,room);if(value.length>room||total>=32768){truncated=true;await reader.cancel();break;}}
+   text+=decoder.decode();if(!truncated){try{text=JSON.stringify(JSON.parse(text),null,2)}catch{}}
+   result.textContent=text.slice(0,65536)+(truncated?'\n… '+tx('Risposta troncata a 32 KB','Response truncated at 32 KB'):'');result.hidden=false;
+  }catch{status.textContent=tx('Richiesta non riuscita: rete, CORS o timeout. Usa la documentazione o il codice di esempio.','Request failed: network, CORS or timeout. Use the documentation or the sample code.');}
+  finally{clearTimeout(timeout);btn.disabled=false;}
+ });
+}
 let scelto='curl';try{scelto=localStorage.getItem('ronzapi-codice')||'curl'}catch{}
 const testo=(u,k,t)=>{let s=(ling[k]||ling.curl)(u);if(t!='json')s=s.replace('await r.json()','await r.text()').replace('r.json()','r.text').replace('print_r(json_decode($json, true))','echo $json');return s};
 async function apri(li,r,b){const g=li.querySelector('.x');if(g){g.remove();b.setAttribute('aria-expanded','false');return}
@@ -211,7 +253,7 @@ async function apri(li,r,b){const g=li.querySelector('.x');if(g){g.remove();b.se
  const e=(await E)[r[7]]||{f:r.f},d=document.createElement('div');if(li.querySelector('.x'))return;d.className='x'+(e.t?' due':'');
  const dis=()=>{d.innerHTML=`<div><div class="g">${Object.keys(ling).map(k=>`<button data-l="${k}" aria-pressed="${k==scelto}">${k}</button>`).join('')}</div><pre style="margin-top:8px">${esc(testo(r[7],scelto,e.f||'json'))}</pre><div class="a"><button data-c="1">${L.copia}</button></div></div>${e.t?`<div><h4 style="min-height:44px;display:flex;align-items:center">${L.risposta}</h4><pre style="margin-top:8px">${esc(e.t)}</pre></div>`:''}`};
  dis();d.addEventListener('click',async v=>{const k=v.target.dataset;if(k.l){scelto=k.l;try{localStorage.setItem('ronzapi-codice',scelto)}catch{}dis()}if(k.c){try{await navigator.clipboard.writeText(testo(r[7],scelto,e.f||'json'));v.target.textContent=L.copiato}catch{v.target.textContent=L.nocopia}}});li.append(d)}
-let groupId="",topicId="",topicCounts={},lastPlan=null;
+let groupId="",topicId="",topicCounts={},lastPlan=null,projectUrl="";
 const tx=(it,en)=>EN?en:it;
 $('taxonomy-title').textContent=tx('Esplora per settore','Browse by sector');
 $('topic-label').textContent=tx('Oppure scegli un argomento specifico','Or choose a specific topic');
@@ -222,7 +264,10 @@ $('project-free-label').textContent=tx('Solo gratuità documentata','Documented 
 $('project-key-label').textContent=tx('Senza chiave','No key');
 $('project-submit').textContent=tx('Trova le fonti per il progetto','Find sources for the project');
 $('project-copy').textContent=tx('Copia il piano JSON','Copy plan JSON');
-$('project-code-title').textContent=tx('Codice iniziale JavaScript (REST Ronzapi)','Starter JavaScript (Ronzapi REST)');
+$('project-code-title').textContent=tx('Codice iniziale (REST Ronzapi)','Starter code (Ronzapi REST)');
+$('project-language-label').textContent=tx('Linguaggio','Language');$('project-language').innerHTML=Object.keys(ling).map(k=>'<option>'+esc(k)+'</option>').join('');$('project-language').value='JavaScript';
+function updateProjectCode(){if(projectUrl)$('project-code-text').textContent=ling[$('project-language').value](projectUrl);}
+$('project-language').addEventListener('change',updateProjectCode);
 $('project-code-copy').textContent=tx('Copia codice','Copy code');
 const pstate=r=>({ok:'ok',viva:'ok',sito:'unknown',chiave:'authentication_required',protetta:'limited',giu:'unreachable'}[st(r)]||'unknown');
 function buildTopics(){
@@ -244,7 +289,7 @@ $('project-form').addEventListener('submit',e=>{
  $('project-copy').hidden=$('project-code').hidden=!lastPlan.components.length;
  const url=new URL('https://ronzapi.lukabolza.workers.dev/api/v1/project');
  url.search=new URLSearchParams({q,free_only:String(lastPlan.free_only),no_key:String(lastPlan.no_key)});
- $('project-code-text').textContent=tx('// Elenca fonti consigliate: integra i provider solo dopo aver verificato le loro condizioni.','// List suggested sources: integrate providers only after checking their terms.')+'\nconst response = await fetch('+JSON.stringify(url.toString())+');\nif (!response.ok) throw new Error("Ronzapi: " + response.status);\nconst plan = await response.json();\nfor (const part of plan.components) {\n  console.log(part.id, part.items);\n}';
+ projectUrl=url.toString();updateProjectCode();
  $('project-result').innerHTML=lastPlan.components.length?lastPlan.components.map(c=>'<div class="project-component"><h3>'+esc(EN?c.en:c.it)+'</h3><small>'+c.eligible+' '+tx('candidati compatibili con i filtri','candidates matching filters')+'</small>'+(c.items.length?'<ul>'+c.items.map(r=>'<li><a href="'+safe(r.documentation)+'" target="_blank" rel="noopener">'+esc(r.name)+'</a><small>'+esc(priceText[r.pricing]||CMP.unknown)+' · '+esc(r.auth)+' · '+esc(r.data_license==='unverified'?CMP.unknown:r.data_license)+'</small><small>'+esc(r.description?.[EN?'en':'it']||'')+'</small>'+(r.pricing_note?'<small>'+esc(r.pricing_note)+'</small>':'')+'</li>').join('')+'</ul>':'<p>'+tx('Nessuna fonte verificata con questi vincoli. Puoi ampliare i filtri, ma verifica prezzo e condizioni.','No documented candidates under these constraints. Broaden filters if needed, but verify pricing and terms.')+'</p>')+'</div>').join('')+'<p class="meta">'+tx('Suggerimenti per argomento, non garanzia di compatibilità commerciale. I piani gratuiti possono prevedere costi oltre quota: verifica limiti e condizioni sui siti ufficiali.','Topic suggestions, not a guarantee of commercial compatibility. Free tiers may charge overages: check quotas and terms at official links.')+'</p>':tx('Nessun argomento riconosciuto. Prova voli, treni, calcio, ricette, cinema o meteo.','No topic recognised. Try flights, trains, football, recipes, movies or weather.');
 });
 $('project-copy').addEventListener('click',()=>copia(JSON.stringify(lastPlan,null,2),$('project-copy')));
@@ -324,7 +369,7 @@ $('caso').addEventListener('click',()=>{let A=D.filter(r=>F['f-ok'](r)&&(cat<0||
 $('f-price').addEventListener('change',()=>{lim=30;if(D.length)draw()});
 $('f-license').addEventListener('change',()=>{lim=30;if(D.length)draw()});
 for(const k in F)$(k).addEventListener('click',()=>{on.has(k)?on.delete(k):on.add(k);$(k).setAttribute('aria-pressed',on.has(k));lim=30;if(D.length)draw()});
-$('l').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const li=b.closest('li'),r=D[li.dataset.i];if(b.dataset.a=='compare'){if(compared.has(id(r)))compared.delete(id(r));else if(compared.size<4)compared.add(id(r));renderCompare();syncCompareButtons();return}if(b.dataset.a=='cod')return apri(li,r,b);if(b.dataset.a=='cmcp')return copia(r[9],b);if(b.dataset.a=='vota')return mostraVoto(li,b,r[1],r[2]);
+$('l').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const li=b.closest('li'),r=D[li.dataset.i];if(b.dataset.a=='compare'){if(compared.has(id(r)))compared.delete(id(r));else if(compared.size<4)compared.add(id(r));renderCompare();syncCompareButtons();return}if(b.dataset.a=='related')return showRelated(li,r,b);if(b.dataset.a=='trial')return runTrial(li,r,b);if(b.dataset.a=='cod')return apri(li,r,b);if(b.dataset.a=='cmcp')return copia(r[9],b);if(b.dataset.a=='vota')return mostraVoto(li,b,r[1],r[2]);
  const k=id(r);pref.has(k)?pref.delete(k):pref.add(k);b.setAttribute('aria-pressed',pref.has(k));b.textContent=pref.has(k)?'♥':'♡';try{localStorage.setItem('ronzapi-preferite',JSON.stringify([...pref]))}catch{}});
 Promise.all([fetch('api.json').then(r=>{if(!r.ok)throw 0;return r.json()}),fetch('stato.json').then(r=>r.ok?r.json():{}).catch(()=>({})),fetch('voti.json').then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([j,v,vt])=>{VT=vt;
  D=j;V=v.url||{};D.forEach((r,i)=>{r.i=i});buildTopics();M=creaMotore(D,CI.map((c,i)=>({it:c[0],dit:c[1],en:CE[i][0],den:CE[i][1]})),SINONIMI);$('q').value=new URLSearchParams(location.search).get('q')||'';
