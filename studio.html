@@ -2,6 +2,19 @@
 <p>{{INTRO}}</p>
 <style>
 .studio-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:1.2rem 0}.studio-tabs button[aria-pressed=true],.studio-primary{background:#e5b443;color:#211909;font-weight:800}.studio-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px}.studio-card{border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0;overflow-wrap:anywhere}.studio-card h3{margin:0 0 6px}.studio-card p{margin:6px 0}.studio-card button,.studio-card a{min-height:44px}.studio-card a{display:inline-flex;align-items:center}.studio-controls{display:flex;flex-wrap:wrap;gap:8px}.studio-controls>*{flex:1;min-width:min(100%,140px)}.studio-filter{display:flex;align-items:center;gap:7px;min-height:44px}.studio-filter input{min-height:auto}.studio-metric{font-size:1.8rem;font-weight:800;line-height:1.2}.studio-history{display:flex;gap:3px;flex-wrap:wrap;margin:8px 0}.studio-history span{width:12px;height:20px;border-radius:3px;background:#888;border:1px solid CanvasText}.studio-history [data-state=o]{background:#228455}.studio-history [data-state=c]{background:#e4af3c}.studio-history [data-state=g]{background:#c84946}.studio-history [data-state=p]{background:#6374a8}.studio-scroll{overflow:auto;max-width:100%}.studio-scroll table{border-collapse:collapse;min-width:100%}.studio-scroll th,.studio-scroll td{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid var(--line);min-width:150px}.studio-scroll th:first-child{min-width:115px}.studio-status{min-height:1.6em}.studio-textarea{font:inherit;width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:Canvas;color:CanvasText;resize:vertical}.studio-card details summary{cursor:pointer;min-height:44px;padding:8px 0}#studio-result{margin-top:14px} @media(max-width:600px){.studio-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Prevent native select intrinsic widths and nested grid tracks overflowing touch viewports. */
+#studio,#studio-panel,#studio-result,#studio-panel form,#studio-controls{min-width:0;width:100%;max-width:100%}
+#studio-panel form{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+#studio-panel form label{min-width:0;max-width:100%;overflow-wrap:anywhere}
+#studio-panel :is(input:not([type=checkbox]),select,textarea){display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box;font-size:16px}
+#studio-panel .studio-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#studio-panel .studio-controls>*{min-width:0;max-width:100%;width:100%}
+#studio-panel .studio-filter{display:grid;grid-template-columns:24px minmax(0,1fr);align-items:center;gap:8px;min-height:44px}
+#studio-panel .studio-filter input{width:20px;height:20px;min-height:0;margin:0}
+#studio-panel button[type=submit]{display:block;position:relative;width:100%;min-height:48px;box-sizing:border-box;touch-action:manipulation}
+#studio .studio-card{min-width:0;max-width:100%}
+@media(max-width:600px){#studio-panel .studio-controls{grid-template-columns:minmax(0,1fr)}}
 </style>
 <div id="studio" data-base="{{BASE}}">
 <nav class="studio-tabs" id="studio-tabs" aria-label="Studio"></nav>
