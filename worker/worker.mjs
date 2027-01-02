@@ -86,7 +86,7 @@ async function alternatives(load,id,limit=10){
   if(limit<1)throw new InputError("Invalid limit");
   const source=index.items.find(r=>r.id===id);
   if(!source)throw new InputError("Entry not in search index");
-  return {id,items:relatedCandidates(index.items,source,limit),notice:"Shared-topic and same-category suggestions; equivalence, coverage and rights are not verified."};
+  return {id,items:relatedCandidates(index.items,source,limit).map(({_n,_d,_c,...entry})=>entry),notice:"Shared-topic and same-category suggestions; equivalence, coverage and rights are not verified."};
 }
 const readOnly={readOnlyHint:true,destructiveHint:false,idempotentHint:true,openWorldHint:false};
 const schema=(p,required=[])=>({type:"object",properties:p,required,additionalProperties:false});

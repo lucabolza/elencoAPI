@@ -131,4 +131,5 @@ test("related APIs prioritize shared topics, exclude source and expose match bas
  const r=await (await call(new Request("https://ronzapi.example/api/v1/alternatives/"+source.id+"?limit=5"))).json();
  assert.ok(r.items.length>0&&r.items.length<=5);assert.ok(r.items[0].match_topics.length>0);
  assert.ok(r.items.every(x=>x.id!==source.id&&x.kind===source.kind));
+ assert.ok(r.items.every(x=>!Object.keys(x).some(k=>["_n","_d","_c"].includes(k))));
 });

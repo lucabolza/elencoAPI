@@ -5,3 +5,9 @@ UK Bus Open Data Service	48	api	https://www.gov.uk/guidance/find-and-use-bus-ope
 INSEE Melodi	28	api	https://www.insee.fr/fr/information/1302169?question=comment-utiliser-l-api-melodi		GET	no_key_documented	documentation	French official statistics and metadata; public access, 30 requests per minute.
 TriMet Portland	48	api	https://developer.trimet.org/ws_docs/		GET	key_documented	documentation	Portland transit arrivals, vehicles and alerts; application ID required.
 Finnish National Satellite Data Centre FinHub	40	candidate	https://nsdc.fmi.fi/services/service_finhub_overview		GET	account_documented	documentation	Search and download Sentinel satellite products; free registration and Sentinel terms.
+Bank of Canada Valet	12	api	https://www.bankofcanada.ca/valet-api-how-to/		GET	no_key_documented	documentation	No cost or registration; provider terms apply.
+Sveriges Riksbank	12	api	https://www.riksbank.se/en-gb/statistics/interest-rates-and-exchange-rates/retrieving-interest-rates-and-exchange-rates-via-api/		GET	no_key_documented	documentation	Free source for indicative rates, not transactions.
+Central Bank of Chile BDE	23	api	https://si3.bcentral.cl/estadisticas/Principal1/Web_Services/index_API_sec1_en.htm		GET	key_documented	documentation	Free account, activation and token required.
+Australian Bureau of Statistics Data API	28	api	https://www.abs.gov.au/statistics/application-programming-interfaces-apis/data-api-user-guide		GET	unknown	documentation	SDMX GET API guide; access conditions need further review.
+Spain INE JSON	28	api	https://www.ine.es/dyngs/DAB/en/index.htm?cid=1099		GET	unknown	documentation	Official JSON interface; dataset-specific terms need review.
+Ireland CSO PxStat	28	api	https://www.cso.ie/en/databases/userguides/pxstatuserguide/		GET	unknown	documentation	Official open data portal; access conditions need further review.

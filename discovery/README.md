@@ -134,3 +134,11 @@ MCP servers await the next scheduled handshake.
 
 ## Public-source pass — 2027-01-02
 Five documented catalogue entries (SMHI SNOW, UK NaPTAN/NPTG, UK BODS, INSEE Melodi, TriMet), plus FinHub as a candidate only. No provider payload, keys, or subscriptions obtained. Documentation does not establish a successful API call; feed-specific access and reuse rules remain separate. Existing providers were matched by exact identity before adding pricing and scoped licensing evidence. Crossref abstracts, Finna linked resources and Eurostat exceptions are explicitly excluded from broad reuse claims. No license was inferred from a site's availability.
+
+## Official statistical and central-bank sources — 2027-01-02
+Six documented catalogue interfaces (Canada Valet, Riksbank, Chile BDE,
+Australia ABS, Spain INE and Ireland CSO). Five additional free-access
+reviews including existing BLS and ONS entries; ABS, INE and CSO pricing
+remains unverified until explicitly confirmed. No accounts or data
+downloads. Riksbank rates are indicative only, and the Chile API requires
+account activation and an API token. Catalogue metadata only.
