@@ -64,12 +64,16 @@ with sync_playwright() as p:
    assert not page.locator('#cmp').is_visible()
    if width in (390,1440):
     # The only outbound trial request is intercepted: test rendering without hitting providers in CI.
-    page.route('https://api.tvmaze.com/search/shows?q=gomorra',lambda route:route.fulfill(status=200,content_type='application/json',headers={'Access-Control-Allow-Origin':'*'},body='[{"id":123}]'))
+    page.route('https://**',lambda route:route.abort())
+    page.route('https://api.tvmaze.com/**',lambda route:route.fulfill(status=200,content_type='application/json',headers={'Access-Control-Allow-Origin':'*'},body='[{"id":123}]'))
     page.locator('#q').fill('TVMaze')
-    trial=page.locator('#l [data-a=trial]').first
+    # Wait for the debounced search to replace the previous railway results.
+    card=page.locator('#l li').filter(has=page.get_by_role('heading',name='TVMaze',exact=True))
+    trial=card.locator('[data-a=trial]')
     trial.wait_for();trial.click()
     page.locator('.trial-send').click()
-    page.locator('.trial-result').wait_for()
+    try: page.locator('.trial-result').wait_for(timeout=12000)
+    except Exception: raise AssertionError(page.locator('.trial-status').inner_text())
     assert '123' in page.locator('.trial-result').inner_text()
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1'),(width,lang,'trial overflow')
    assert not errors,errors
