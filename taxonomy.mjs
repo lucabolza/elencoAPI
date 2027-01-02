@@ -33,3 +33,37 @@ export function relatedCandidates(items, source, limit=6) {
     .sort((a,b)=>b.rank-a.rank||a.r.name.localeCompare(b.r.name)||a.r.id.localeCompare(b.r.id))
     .slice(0,limit).map(({r,shared,same})=>({...r,match_topics:shared,match_basis:shared.length?"shared_topics":"same_category",same_category:same}));
 }
+
+// History is the ordered sequence of recorded observations, not time-weighted uptime.
+export function healthEvidence(r) {
+  const history=String(r.history??r.test?.history??"").slice(-30).replace(/[^ocgp]/g,"");
+  const counts={ok:0,authentication_required:0,unreachable:0,limited:0};
+  const states={o:"ok",c:"authentication_required",g:"unreachable",p:"limited"};
+  for(const s of history)counts[states[s]]++;
+  return {kind:r.test_kind??r.test?.kind??"unknown",state:r.state??r.test?.state??"unknown",
+    latency_ms:r.latency_ms??r.test?.latency_ms??null,observations:history.length,history,counts,
+    success_ratio:history.length?Math.round(counts.ok/history.length*1000)/10:null,
+    notice:"Observation success percentage, not uptime; documentation reachability does not establish API availability."};
+}
+export function healthOverview(items,snapshot) {
+  const kinds={},states={},coverage={total:items.length,recorded:0,documented_free:0,documented_license:0};
+  for(const r of items){
+    const h=healthEvidence(r), k=kinds[h.kind]??={total:0,ok:0,authentication_required:0,unreachable:0,limited:0,unknown:0};
+    k.total++;k[h.state]=(k[h.state]??0)+1;states[h.state]=(states[h.state]??0)+1;
+    if(h.observations)coverage.recorded++;
+    if(["free_access","free_tier"].includes(r.pricing))coverage.documented_free++;
+    if(r.data_license&&r.data_license!=="unverified")coverage.documented_license++;
+  }
+  return {snapshot,coverage,kinds,states,notice:"Date of last full catalogue check; individual observations may differ. No realtime SLA, commercial permission or cost guarantee."};
+}
+export function zeroCostPlan(tax,items,query,{allowTiers=false,noKey=false,requireLicense=false}={}){
+  const types=new Set(allowTiers?["free_access","free_tier"]:["free_access"]);
+  const eligible=items.filter(r=>types.has(r.pricing)&&(!requireLicense||(r.data_license&&r.data_license!=="unverified")));
+  const plan=projectPlan(tax,eligible,query,{freeOnly:true,noKey});
+  const detected=plan.components.length,covered=plan.components.filter(c=>c.items.length).length;
+  return {...plan,allow_tiers:allowTiers,require_documented_data_license:requireLicense,
+    coverage:{detected,covered,missing:plan.components.filter(c=>!c.items.length).map(c=>c.id)},
+    components:plan.components.map(c=>({...c,eligible:c.eligible,total:items.filter(r=>r.topics?.includes(c.id)).length,
+      items:c.items.map(r=>({...r,review_required:["provider_terms","usage_limits",...(r.data_license==="unverified"?["data_license"]:[]),...(r.pricing==="free_tier"?["overages"]:[])]}))})),
+    notice:"No paid access class selected. Actual zero cost is not guaranteed: verify provider quotas, eligibility, overages and commercial/redistribution terms. Documented data licence is not a commercial-use guarantee."};
+}

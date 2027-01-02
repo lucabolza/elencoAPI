@@ -32,7 +32,7 @@ test("MCP initialize, tool discovery and tool calls",async()=>{
  const init=await (await call(rpcRequest("initialize",{protocolVersion:"2025-11-25"}))).json();
  assert.equal(init.result.protocolVersion,"2025-11-25");
  const listed=await (await call(rpcRequest("tools/list"))).json();
- assert.equal(listed.result.tools.length,9);
+ assert.equal(listed.result.tools.length,12);
  const res=await (await call(rpcRequest("tools/call",{name:"find_free_apis",arguments:{q:"weather",limit:2}}))).json();
  assert.ok(res.result.structuredContent.items.every(x=>x.auth==="none"));
  const mcp=await rpc({jsonrpc:"2.0",id:2,method:"tools/call",params:{name:"search_mcp_servers",arguments:{limit:2}}},load);
@@ -132,4 +132,25 @@ test("related APIs prioritize shared topics, exclude source and expose match bas
  assert.ok(r.items.length>0&&r.items.length<=5);assert.ok(r.items[0].match_topics.length>0);
  assert.ok(r.items.every(x=>x.id!==source.id&&x.kind===source.kind));
  assert.ok(r.items.every(x=>!Object.keys(x).some(k=>["_n","_d","_c"].includes(k))));
+});
+
+test("health history is bounded and separates documentation",async()=>{
+ const h=await (await call(new Request("https://ronzapi.example/api/v1/health"))).json();
+ assert.equal(h.coverage.total,index.count);assert.ok(h.kinds.documentation.total>0);
+ const src=index.items.find(r=>r.history?.length);assert.ok(src);
+ const item=await (await call(new Request("https://ronzapi.example/api/v1/health/"+src.id))).json();
+ assert.equal(item.observations,src.history.length);assert.ok(item.observations<=30);
+ assert.equal(Object.values(item.counts).reduce((a,b)=>a+b,0),item.observations);
+ const reply=await rpc({jsonrpc:"2.0",id:2,method:"tools/call",params:{name:"get_catalogue_health",arguments:{}}},load);
+ assert.equal(reply.result.structuredContent.coverage.total,index.count);
+});
+test("zero cost plan excludes unknowns and limited tiers by default",async()=>{
+ const path="https://ronzapi.example/api/v1/zero-cost?q=voli%20treni%20meteo";
+ const a=await (await call(new Request(path))).json();
+ assert.ok(a.coverage.detected>=3);assert.ok(a.components.flatMap(c=>c.items).every(r=>r.pricing==="free_access"));
+ const b=await (await call(new Request(path+"&allow_tiers=true&require_documented_license=true"))).json();
+ assert.ok(b.components.flatMap(c=>c.items).every(r=>["free_access","free_tier"].includes(r.pricing)&&r.data_license!=="unverified"));
+ assert.equal((await call(new Request(path+"&allow_tiers=yes"))).status,400);
+ const rpcResult=await rpc({jsonrpc:"2.0",id:2,method:"tools/call",params:{name:"plan_zero_cost",arguments:{q:"calcio"}}},load);
+ assert.ok(rpcResult.result.structuredContent.coverage.detected>0);
 });

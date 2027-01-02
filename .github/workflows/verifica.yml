@@ -118,6 +118,7 @@ jobs:
           python3 -m pip install playwright==1.62.0
           python3 -m playwright install --with-deps chromium
           python3 tests/mobile_browser.py
+          python3 tests/studio_browser.py
       - name: GitHub Pages è attivo?
         id: pagine
         env:

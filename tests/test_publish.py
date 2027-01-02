@@ -19,17 +19,19 @@ class PublishTests(unittest.TestCase):
             self.assertEqual(result["count"],1)
             item=result["items"][0]
             self.assertEqual(item["test"]["kind"],"example")
+            self.assertEqual(item["test"]["history"],"o")
+            self.assertTrue((out/"discover/it/studio.html").exists())
             self.assertEqual(item["provider_license"],"unverified")
             self.assertNotIn("https://example.com/example",json.dumps(result))
             path=out/"discover/it"/(item["id"]+".html")
             self.assertTrue(path.exists())
             self.assertIn("&lt;script&gt;",path.read_text())
             self.assertNotIn("<script>",path.read_text())
-            self.assertEqual(len(ElementTree.parse(out/"sitemap.xml").getroot()),16)
+            self.assertEqual(len(ElementTree.parse(out/"sitemap.xml").getroot()),18)
             status["url"].clear()
             publish_catalog.render(out,"https://example.com/",rows,status,cats,selection=[item["id"]])
             self.assertTrue(path.exists())
-            self.assertEqual(len(ElementTree.parse(out/"sitemap.xml").getroot()),16)
+            self.assertEqual(len(ElementTree.parse(out/"sitemap.xml").getroot()),18)
     def test_discovery_evidence_and_paid_inventory(self):
         cats={"it":[["Test","Descrizione","Idea"]],"en":[["Test","Description","Idea"]]}
         rows=[[0,"Public example","https://example.com/doc","test","No","",0,"","Description",""],

@@ -173,7 +173,7 @@ def records(data, status, categories, discovery=None, pricing=None, licenses=Non
         evidence = discovery.get((cat, name, docs), {"resource_type": "mcp" if kind == "mcp" else "unmapped", "level": "unmapped", "access": "unknown", "inventory": None})
         price = pricing.get((cat, name, docs), {"pricing": "unknown"})
         licence = licenses.get((cat, name, docs))
-        result.append({"id": ident, "name": name, "category_id": cat, "category": {"it": categories["it"][cat][0], "en": categories["en"][cat][0]}, "kind": kind, "description": {"it": it, "en": en}, "documentation": docs, "auth": AUTH.get(auth, "unknown"), "auth_verified": False, "cors": "reported_yes" if cors else "unknown", "example_available": bool(example), "test": {"kind": test_kind, "state": state, "last_snapshot": status.get("data") if last else None, "latency_ms": last[2] if last and state == "ok" else None}, "provider_license": "unverified", "data_license": licence or {"data_license":"unverified"}, "provenance": evidence["inventory"] or "unmapped", "resource_type": evidence["resource_type"], "discovery_evidence": evidence, "pricing": price, "featured": bool(featured)})
+        result.append({"id": ident, "name": name, "category_id": cat, "category": {"it": categories["it"][cat][0], "en": categories["en"][cat][0]}, "kind": kind, "description": {"it": it, "en": en}, "documentation": docs, "auth": AUTH.get(auth, "unknown"), "auth_verified": False, "cors": "reported_yes" if cors else "unknown", "example_available": bool(example), "test": {"kind": test_kind, "state": state, "last_snapshot": status.get("data") if last else None, "latency_ms": last[2] if last and state == "ok" else None, "history": "".join(c for c in last[3][-30:] if c in "ocgp") if len(last)>3 and isinstance(last[3],str) else ""}, "provider_license": "unverified", "data_license": licence or {"data_license":"unverified"}, "provenance": evidence["inventory"] or "unmapped", "resource_type": evidence["resource_type"], "discovery_evidence": evidence, "pricing": price, "featured": bool(featured)})
     return result
 
 
@@ -291,7 +291,7 @@ def render(out, base, data, status, cats, selection=None, discovery_dir=None):
     dump(out, "api/v1/paid-candidates.json", {"version": "1", "count": len(paid), "items": paid,
          "notice": "Documented paid API access candidates, separate from the main catalogue; no account or subscription acquired."})
     # A lightweight index of IDs and text for offline browsing; no secrets or payloads.
-    index = [{"id": r["id"], "name": r["name"], "category": r["category"], "category_id": r["category_id"], "kind": r["kind"], "auth": r["auth"], "state": r["test"]["state"], "test_kind": r["test"]["kind"], "resource_type": r["resource_type"], "evidence": r["discovery_evidence"]["level"], "access_evidence": r["discovery_evidence"]["access"], "pricing": r["pricing"]["pricing"], "pricing_note":r["pricing"].get("notes",""), "pricing_source":r["pricing"].get("source"), "description": r["description"], "documentation": r["documentation"], "cors": r["cors"], "latency_ms": r["test"]["latency_ms"], "featured": r["featured"], "topics":r["topics"], "data_license":r["data_license"]["data_license"]} for r in items]
+    index = [{"id": r["id"], "name": r["name"], "category": r["category"], "category_id": r["category_id"], "kind": r["kind"], "auth": r["auth"], "state": r["test"]["state"], "test_kind": r["test"]["kind"], "history": r["test"]["history"], "resource_type": r["resource_type"], "evidence": r["discovery_evidence"]["level"], "access_evidence": r["discovery_evidence"]["access"], "pricing": r["pricing"]["pricing"], "pricing_note":r["pricing"].get("notes",""), "pricing_source":r["pricing"].get("source"), "description": r["description"], "documentation": r["documentation"], "cors": r["cors"], "latency_ms": r["test"]["latency_ms"], "featured": r["featured"], "topics":r["topics"], "data_license":r["data_license"]["data_license"]} for r in items]
     for r in index:
         r["_n"] = normalize(r["name"])
         r["_d"] = normalize(r["description"]["it"]+" "+r["description"]["en"])
@@ -300,6 +300,16 @@ def render(out, base, data, status, cats, selection=None, discovery_dir=None):
     search_config = {"synonyms": (ROOT / "sinonimi.txt").read_text(encoding="utf-8"),
                      "taxonomy": taxonomy, "categories": [{"it": it[0], "dit": it[1], "en": en[0], "den": en[1]} for it, en in zip(cats["it"], cats["en"])]}
     dump(out, "api/v1/index.json", {"version": "1", "snapshot": status.get("data"), "count": len(index), "items": index, "search_config": search_config})
+    # Studio uses the same pure rules as the Worker; no third-party calls.
+    write(out, "discover/motore.mjs", (ROOT / "motore.js").read_text(encoding="utf-8").replace("if (typeof module != 'undefined') module.exports = creaMotore;", "export default creaMotore;"))
+    write(out, "discover/studio.mjs", (ROOT / "studio.mjs").read_text(encoding="utf-8"))
+    write(out, "discover/taxonomy.mjs", (ROOT / "taxonomy.mjs").read_text(encoding="utf-8"))
+    for lang in ("it", "en"):
+        it = lang == "it"
+        heading = "Ronzapi Studio" 
+        intro = "Cerca, confronta e pianifica API con evidenze su gratuità, licenze e controlli." if it else "Search, compare and plan APIs with documented pricing, licences and checks."
+        body = (ROOT / "studio.html").read_text(encoding="utf-8").replace("{{BASE}}", esc(base)).replace("{{INTRO}}", esc(intro))
+        save(lang, f"discover/{lang}/studio.html", f"discover/{'en' if it else 'it'}/studio.html", heading, intro, body)
     # Versioned public files work on static hosting without a Worker.
     paths = {}
     for filename, summary in (("catalog.json", "Full catalogue metadata"), ("index.json", "Search index"), ("sources.json", "Source and terms notice"), ("quality.json", "Evidence and category quality summary"), ("paid-candidates.json", "Separate paid API candidates"), ("taxonomy.json", "Stable categories, thematic groups and topics")):
@@ -314,7 +324,7 @@ def render(out, base, data, status, cats, selection=None, discovery_dir=None):
         links = "".join(f'<li><a href="{esc(base+"api/v1/"+f)}">{esc(f)}</a></li>' for f in ("catalog.json", "index.json", "sources.json", "quality.json", "paid-candidates.json", "taxonomy.json", "openapi.json"))
         paid_info = ("Le API a pagamento documentate sono separate dal catalogo principale; i costi non accertati restano da verificare." if it else "Documented paid API candidates are separate from the main catalogue; unconfirmed costs require review.")
         remote = ("Anteprima REST su Cloudflare Free (snapshot, non sincronizzato automaticamente): " if it else "Cloudflare Free REST preview (snapshot, not automatically synchronized): ") + '<a href="https://ronzapi.lukabolza.workers.dev/api/v1/stats">REST stats</a> · <a href="https://ronzapi.lukabolza.workers.dev/api/v1/dynamic-openapi.json">OpenAPI REST</a> · <a href="https://ronzapi.lukabolza.workers.dev/playground">API Playground</a> · <a href="https://ronzapi.lukabolza.workers.dev/api/v1/search?q=meteo">REST search</a> · <a href="https://ronzapi.lukabolza.workers.dev/mcp">MCP endpoint (POST)</a>. ' + ("MCP remoto: compatibilità con i client ancora da verificare." if it else "Remote MCP: client compatibility remains to be verified.")
-        save(lang, path, alt, title, intro, f'<h1>{title}</h1><p>{intro}</p><ul>{links}</ul><p>{paid_info}</p><p>{remote}</p><p><a href="https://github.com/lucabolza/elencoAPI">GitHub · README</a></p>')
+        save(lang, path, alt, title, intro, f'<h1>{title}</h1><p>{intro}</p><ul>{links}</ul><p>{paid_info}</p><p><a href="{esc(base+f'discover/{lang}/studio.html')}">Ronzapi Studio</a></p><p>{remote}</p><p><a href="https://github.com/lucabolza/elencoAPI">GitHub · README</a></p>')
     # Use the same URLs as the actual static deployment. GitHub Pages project paths
     # cannot publish a host-root robots.txt; this file is effective after migration.
     write(out, "robots.txt", f"User-agent: *\nAllow: /\nSitemap: {base}sitemap.xml\n")

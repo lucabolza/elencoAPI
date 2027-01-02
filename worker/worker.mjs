@@ -1,6 +1,6 @@
 /** Read-only catalogue service. No network access except the fixed static asset binding. */
 import creaMotore from "../motore.js";
-import {projectPlan,relatedCandidates} from "../taxonomy.mjs";
+import {projectPlan,relatedCandidates,zeroCostPlan,healthOverview,healthEvidence} from "../taxonomy.mjs";
 const engines = new WeakMap();
 export function warmSearch(index) {
   if (!engines.has(index)) {
@@ -76,7 +76,7 @@ async function compare(load, ids) {
   if (!Array.isArray(ids)||ids.length<2||ids.length>4||new Set(ids).size!==ids.length) throw new InputError("Provide 2–4 distinct IDs");
   const items=await Promise.all(ids.map(id=>lookup(load,id)));
   if(items.some(x=>!x))throw new InputError("Entry not found");
-  return {items:items.map(r=>({id:r.id,name:r.name,category:r.category,auth:r.auth,cors:r.cors,pricing:r.pricing,provider_license:r.provider_license,data_license:r.data_license,test:r.test,documentation:r.documentation})),notice:"Comparison of recorded metadata only. Unknown does not mean free or licensed."};
+  return {items:items.map(r=>({id:r.id,name:r.name,category:r.category,auth:r.auth,cors:r.cors,pricing:r.pricing,resource_type:r.resource_type,discovery_evidence:r.discovery_evidence,health:healthEvidence(r),provider_license:r.provider_license,data_license:r.data_license,test:r.test,documentation:r.documentation})),notice:"Comparison of recorded metadata only. Unknown does not mean free or licensed."};
 }
 async function alternatives(load,id,limit=10){
   const item=await lookup(load,id);
@@ -90,7 +90,11 @@ async function alternatives(load,id,limit=10){
 }
 const readOnly={readOnlyHint:true,destructiveHint:false,idempotentHint:true,openWorldHint:false};
 const schema=(p,required=[])=>({type:"object",properties:p,required,additionalProperties:false});
+const zeroProps={q:properties.q,allow_tiers:{type:"boolean"},no_key:{type:"boolean"},require_documented_license:{type:"boolean"}};
 const tools=[
+  {name:"plan_zero_cost",description:"Plan with documented free access, optionally free tiers; coverage gaps and terms to review are returned. No cost guarantee.",inputSchema:schema(zeroProps,["q"]),annotations:readOnly},
+  {name:"get_catalogue_health",description:"Summarise recorded checks by probe type. No live calls or SLA.",inputSchema:schema({}),annotations:readOnly},
+  {name:"get_api_health",description:"Return up to 30 recorded observations, last state and latency. Observation ratio is not uptime.",inputSchema:schema({id:{type:"string",maxLength:100}},["id"]),annotations:readOnly},
   {name:"plan_project",description:"Suggest catalogue sources grouped by detected topics; no provider calls and no guaranteed commercial rights.",inputSchema:schema({q:properties.q,free_only:{type:"boolean"},no_key:{type:"boolean"}},["q"]),annotations:readOnly},
   {name:"compare_apis",description:"Compare recorded catalogue metadata for 2–4 APIs.",inputSchema:schema({ids:{type:"array",minItems:2,maxItems:4,uniqueItems:true,items:{type:"string",maxLength:100}}},["ids"]),annotations:readOnly},
   {name:"find_documented_free_apis",description:"Find reviewed free access or limited free tiers; commercial and reuse rights remain separate.",inputSchema:schema({q:properties.q,category:properties.category,pricing:{enum:["free_access","free_tier"]},limit:properties.limit,offset:properties.offset}),annotations:readOnly},
@@ -118,10 +122,21 @@ async function plan(load,args){
  const i=await load("index");
  return projectPlan(i.search_config.taxonomy,i.items,q,{freeOnly:flag(args.free_only,true),noKey:flag(args.no_key,false)});
 }
+async function zeroPlan(load,args){
+  const q=text(args.q,"q",200);
+  if(!q)throw new InputError("Provide a project description");
+  const i=await load("index");
+  return zeroCostPlan(i.search_config.taxonomy,i.items,q,{allowTiers:flag(args.allow_tiers,false),noKey:flag(args.no_key,false),requireLicense:flag(args.require_documented_license,false)});
+}
+async function overview(load){const i=await load("index");return healthOverview(i.items,i.snapshot);}
+async function apiHealth(load,id){const r=await lookup(load,id);if(!r)throw new InputError("Entry not found");return {id:r.id,name:r.name,snapshot:r.test.last_snapshot,...healthEvidence(r)};}
 async function callTool(load,name,args) {
   if (!plain(args)) throw new InputError("Invalid arguments");
   const tool=tools.find(t=>t.name===name);
   if (!tool || Object.keys(args).some(k=>!has(tool.inputSchema.properties,k)) || tool.inputSchema.required.some(k=>!has(args,k))) throw new InputError("Invalid tool or arguments");
+  if(name==="plan_zero_cost")return zeroPlan(load,args);
+  if(name==="get_catalogue_health")return overview(load);
+  if(name==="get_api_health")return apiHealth(load,args.id);
   if (name==="plan_project") return plan(load,args);
   if (name==="compare_apis") return compare(load,args.ids);
   if (name==="find_alternatives") return alternatives(load,args.id,args.limit);
@@ -207,6 +222,9 @@ export function dynamicOpenApi(origin){
   return {openapi:"3.1.0",info:{title:"Ronzapi Dynamic Catalogue API",version:"1.1.0",description:"Read-only metadata, not proxy access to providers. Price, authentication and licence are distinct. A snapshot is not a live upstream test."},servers:[{url:origin}],paths:{
     "/api/v1/search":get("Search bilingual catalogue",Object.entries(properties).map(([k,v])=>param(k,v))),
     "/api/v1/project":get("Plan a project by topic",[param("q",properties.q,"query",true),param("free_only",{type:"boolean",default:true}),param("no_key",{type:"boolean",default:false})]),
+    "/api/v1/zero-cost":get("Plan with documented free access, optional limited free tiers",Object.entries(zeroProps).map(([k,v])=>param(k,v,"query",k==="q"))),
+    "/api/v1/health":get("Recorded catalogue health by probe type"),
+    "/api/v1/health/{id}":get("Up to 30 recorded observations (not uptime)",[id]),
     "/api/v1/taxonomy":get("Sector and topic taxonomy with counts"),
     "/api/v1/stats":get("Snapshot counts"),"/api/v1/categories":get("Categories"),
     "/api/v1/apis/{id}":get("Entry details",[id]),
@@ -246,6 +264,13 @@ export function handler(load) {
     if(request.method!=="GET")return rest({error:"GET required"},405);
     try {
       if(path==="/api/v1/dynamic-openapi.json") return rest(dynamicOpenApi(url.origin));
+      if(path==="/api/v1/zero-cost"){
+        const args=Object.fromEntries(url.searchParams);
+        if(Object.keys(args).some(k=>!has(zeroProps,k)))throw new InputError("Unknown parameter");
+        return rest(await zeroPlan(load,args));
+      }
+      if(path==="/api/v1/health")return rest(await overview(load));
+      if(path.startsWith("/api/v1/health/"))return rest(await apiHealth(load,path.slice("/api/v1/health/".length)));
       if(path==="/api/v1/project") {
         const args=Object.fromEntries(url.searchParams);
         if(Object.keys(args).some(k=>!["q","free_only","no_key"].includes(k)))throw new InputError("Unknown parameter");
